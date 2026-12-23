@@ -25,7 +25,7 @@ h1{font-size:1.45rem;line-height:1.25}h1::first-letter{text-transform:uppercase}
 h2{font-size:.95rem;display:flex;gap:.5rem;align-items:center}h2 i{color:var(--primary)}
 h3{font-size:.9rem;margin-top:.5rem}h4{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 small{font-size:.76rem}.muted{color:var(--muted);font-size:.84rem}.tiny{font-size:.72rem}.big{font-size:1.7rem;font-weight:700;line-height:1.2}
-ul{padding-left:1.1rem}ul.plain,ul.acts,ul.checks{list-style:none;padding:0}ul.plain li{padding:.3rem 0;border-bottom:1px solid var(--line)}ul.plain li:last-child{border:0}
+ul{padding-left:1.1rem}ul.plain,ul.acts,ul.checks{list-style:none;padding:0}ul.plain li{padding:.65rem 0;line-height:1.55;border-bottom:1px solid var(--line)}ul.plain li:last-child{border:0}
 .row{display:flex;gap:.5rem;align-items:center}.row.wrap{flex-wrap:wrap}.row.between{justify-content:space-between}.row.end{justify-content:flex-end}.row.two>*{flex:1;min-width:0}.grow{flex:1;min-width:0}.center{text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:500;text-decoration:none;color:var(--ink)}
 @media (hover:hover){.btn:hover:not(:disabled){background:var(--soft)}}
@@ -57,7 +57,7 @@ body.panel-open #strip .hide-s{display:none}
 .hello p,.muted{margin:0}.hello p{color:var(--muted)}.hello p::first-letter,.panel-head b::first-letter{text-transform:uppercase}
 .grid-home{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
 @media(min-width:760px){.grid-home .span2{grid-column:span 2}}
-@media(min-width:920px){.grid-home .week-card{grid-row:span 2}}
+@media(min-width:920px){.grid-home{grid-auto-flow:row dense}.grid-home .week-card{grid-row:span 2}}
 .gauge{height:9px;border-radius:99px;background:var(--soft);overflow:hidden}.gauge i{display:block;height:100%;background:var(--primary)}.gauge i.full{background:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.55rem}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;display:flex;flex-direction:column}.stat b{font-size:1.5rem;color:var(--primary)}.stat em{font-style:normal;font-size:.7rem;color:var(--muted)}
 .alert{display:flex;gap:.65rem;padding:.65rem .8rem;border-radius:12px;font-size:.83rem;align-items:flex-start}.alert p{margin:0}.alert.bad{background:color-mix(in srgb,var(--bad) 11%,var(--surface));color:var(--bad)}.alert.tip{background:var(--soft)}.alert>i{margin-top:.2rem}
@@ -84,8 +84,8 @@ body.panel-open #strip .hide-s{display:none}
 /* Calendrier */
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px}.seg button{padding:.38rem .8rem;border-radius:9px;font-size:.82rem;font-weight:500}.seg button.on{background:var(--surface);color:var(--primary);box-shadow:0 1px 3px rgb(0 0 0/.14)}.seg.wide button{flex:1;padding-inline:.3rem}
 .month-wrap{display:grid;gap:.85rem;grid-template-columns:minmax(0,1fr);align-items:start}
-.month-side{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-@media(min-width:1200px){body:not(.panel-open) .month-wrap{grid-template-columns:minmax(0,1fr) 250px}body:not(.panel-open) .month-side{grid-template-columns:1fr}}
+.month-side{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media(min-width:1200px){body:not(.panel-open) .month-wrap{grid-template-columns:minmax(0,1fr) 300px}body:not(.panel-open) .month-side{grid-template-columns:1fr}}
 .month{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));gap:5px}
 .dow{text-align:center;font-weight:600;font-size:.75rem;color:var(--muted);text-transform:capitalize;padding:.2rem 0}
 .wk{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:var(--soft);line-height:1.2}.wk small{font-size:.58rem;color:var(--muted)}.wk b{color:var(--primary)}.wk em{font-style:normal;font-size:.62rem;font-weight:600}.wk em.h31{color:#0f8b8d}
@@ -309,6 +309,94 @@ body.editor #nav,body.editor #planBtn,body.editor #avatar,body.editor #burger,bo
   .mcell .warn{position:absolute;top:3px;left:3px;font-size:.55rem}
   .day-card h2::first-letter{text-transform:uppercase}
 }
+/* Vue Jour */
+.daystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
+.daystrip button{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.5rem .1rem;border-radius:14px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.daystrip small{font-size:.68rem;text-transform:capitalize;color:var(--muted)}.daystrip b{font-size:1.1rem;line-height:1.2}.daystrip i{font-size:.75rem;color:var(--h)}
+.daystrip button.today b{color:var(--primary);text-decoration:underline;text-underline-offset:3px}.daystrip button.on{border:2px solid var(--primary);background:var(--soft)}
+.flow{list-style:none;padding:0;display:flex;flex-direction:column}
+.flow li{display:grid;grid-template-columns:3.4rem 2rem minmax(0,1fr);gap:.6rem;align-items:start;position:relative;padding-bottom:.9rem}.flow li:last-child{padding-bottom:0}
+.flow li:not(:last-child)::before{content:'';position:absolute;left:calc(5rem - 1px);top:2rem;bottom:0;width:2px;background:var(--line)}
+.flow time{font-weight:700;font-size:.85rem;padding-top:.35rem;text-align:right;overflow-wrap:anywhere}
+.flow .dot{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on);font-size:.72rem}
+.flow li.edge .dot{background:var(--soft);color:var(--primary)}.flow li.cut .dot{background:color-mix(in srgb,var(--bad) 16%,var(--surface));color:var(--bad)}
+.flow button{display:flex;flex-direction:column;text-align:left;padding:.3rem 0;min-width:0}.flow button b{overflow-wrap:anywhere;line-height:1.3}.flow button small{color:var(--muted)}
+/* Ma situation */
+.seniority{display:flex;gap:.45rem;align-items:center;font-weight:600;font-size:.85rem;color:var(--primary);margin:0}.seniority:empty{display:none}
+.job{border:1px solid var(--line);border-radius:14px;background:var(--surface)}.job.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--soft)}
+.job-coef{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:0 .8rem .7rem;font-size:.78rem}.job-coef .pick button{padding:.3rem .8rem}.job-coef .pick button.on{padding:calc(.3rem - 1px) calc(.8rem - 1px)}
+.rhythm-hero{display:flex;align-items:center;gap:.9rem;padding:.85rem;border-radius:16px;background:var(--soft)}.rhythm-hero>b{font-size:1.7rem;min-width:4.6rem;height:4.6rem;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on)}.rhythm-hero.h31>b{background:#0f8b8d;color:#fff}
+.rhythm-hero div{display:flex;flex-direction:column}.rhythm-hero span{color:var(--muted);font-size:.84rem}
+.weeks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem}@media(max-width:520px){.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.weeks li{position:relative;display:flex;flex-direction:column;align-items:center;padding:.45rem .2rem;border-radius:12px;border:1px solid var(--line);border-bottom:4px solid var(--primary)}.weeks li.h31{border-bottom-color:#0f8b8d}.weeks li.cur{background:var(--soft)}
+.weeks small,.weeks em{font-size:.66rem;color:var(--muted);font-style:normal}.weeks b{font-size:1.05rem}.weeks i{position:absolute;top:4px;right:4px;font-size:.6rem;color:var(--primary)}
+.hist{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.hist li{display:flex;align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem}.hist li.tl-now{border-color:var(--primary);background:var(--soft)}.hist li.tl-past{opacity:.6}
+.hist-date{display:flex;flex-direction:column;align-items:center;min-width:3.2rem;line-height:1.15;border-right:1px solid var(--line);padding-right:.7rem}.hist-date b{font-size:1.35rem}.hist-date small{font-size:.68rem;text-transform:uppercase;color:var(--muted)}
+.hist .grow{display:flex;flex-direction:column}.hist em{font-style:normal;font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--primary)}.hist .grow span{font-size:.8rem;color:var(--muted)}
+.sp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:.5rem;align-items:end}@media(max-width:620px){.sp-form{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-form .btn{grid-column:1/-1}}
+.sp-list{list-style:none;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.sp-list li{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:12px;padding:.55rem .7rem}.sp-list li.past{opacity:.6}
+.sp-list .grow{display:flex;flex-direction:column;gap:.25rem}.sp-list .grow span{display:flex;flex-wrap:wrap;gap:.25rem}.sp-list .grow i{font-style:normal;font-size:.68rem;padding:.05rem .4rem;border-radius:99px;background:var(--soft)}
+.pick-sum b{color:var(--primary)}
+.pm-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.25rem}@media(max-width:760px){.pm-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pm-months button{position:relative;border:1px solid var(--line);border-radius:9px;padding:.35rem 0;font-size:.74rem;text-transform:capitalize}.pm-months button.on{background:var(--primary);color:var(--on);border-color:var(--primary)}
+.pm-months b{position:absolute;top:-6px;right:-3px;min-width:16px;height:16px;border-radius:99px;background:#d07c0c;color:#fff;font-size:.6rem;display:grid;place-items:center}
+.pm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.pd-h{text-align:center;font-size:.66rem;color:var(--muted);text-transform:capitalize}
+.pm-grid button{aspect-ratio:1;min-width:0;max-height:52px;width:100%;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:.82rem;font-weight:500;padding:0}
+.pm-grid button.excl{background:color-mix(in srgb,var(--ink) 17%,var(--surface));border-color:transparent}
+.pm-grid button.ferie{color:#d0342c;font-weight:700;box-shadow:inset 0 -3px 0 #d0342c}
+.pm-grid button.sun{opacity:.4}.pm-grid button.busy{border:1.5px solid var(--primary)}.pm-grid button.today{outline:2px solid var(--primary);outline-offset:-1px}
+.pm-grid button.leave{background:var(--h);border-color:var(--h);color:#fff;font-weight:700;opacity:1}.pm-grid button.leave.excl{box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 30%,var(--surface))}
+.pm-grid button.bad{outline:2px solid var(--bad);outline-offset:1px}
+.pm-key{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.74rem}.pm-key li{display:flex;align-items:center;gap:.35rem}.pm-key i{width:14px;height:14px;border-radius:4px}.k-cx{background:#d07c0c}.k-c4{background:#7a4fc9}.k-fc{background:#cf3f76}.k-excl{background:color-mix(in srgb,var(--ink) 17%,var(--surface))}.k-ferie{border-bottom:3px solid #d0342c;background:var(--soft)}
+.excl-box{display:flex;gap:.65rem;padding:.65rem .8rem;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,var(--surface));font-size:.82rem}.excl-box>i{color:var(--muted);margin-top:.2rem}.excl-box p{margin:0}
+/* Accueil : « À ne pas oublier » */
+.memo{list-style:none;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.memo li{display:flex}
+.memo-row{flex:1;display:flex;align-items:center;gap:1rem;text-align:left;padding:1rem;border-radius:16px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.memo-when{flex:none;width:4.2rem;height:4.2rem;border-radius:14px;background:var(--soft);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}.memo-when b{font-size:1.5rem}.memo-when small{font-size:.66rem}.memo-when>i{font-size:1.3rem}
+.memo-txt{display:flex;flex-direction:column;gap:.3rem;min-width:0}.memo-txt b{line-height:1.35}.memo-txt b i{color:var(--primary);margin-right:.15rem}.memo-txt small{color:var(--muted);line-height:1.45;font-size:.8rem}
+@media (hover:hover){button.memo-row:hover{border-color:var(--primary);background:var(--soft)}}
+/* Vue Jour : repères */
+.day-hero{border-top:6px solid var(--h);gap:1.1rem}.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.hero-stats>div{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1rem .2rem;border-radius:16px;background:color-mix(in srgb,var(--h) 11%,var(--surface))}.hero-stats small{color:var(--muted);text-transform:uppercase;font-size:.66rem;letter-spacing:.06em}.hero-stats b{font-size:clamp(1.3rem,6vw,2rem);line-height:1.1;white-space:nowrap}.hero-stats .net{background:var(--soft)}.hero-stats .net b{color:var(--primary)}
+/* Ma situation : onglets et cartes aérées */
+.sit{width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.sit>.card{padding:1.4rem;gap:1.1rem}@media(max-width:760px){.sit>.card{padding:1.15rem;gap:1rem}}
+.sit-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.sit-tabs button{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.8rem .2rem;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.82rem;min-width:0}.sit-tabs i{font-size:1.15rem;color:var(--primary)}.sit-tabs button.on{background:var(--primary);border-color:var(--primary);color:var(--on)}.sit-tabs button.on i{color:var(--on)}
+.modes .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.modes .pick button{justify-content:center;text-align:center;min-height:3.2rem}@media(max-width:560px){.modes .pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sit .alt-recap{gap:.6rem}.sit .alt-row{padding:.75rem .8rem}@media(max-width:480px){.sit .alt-row{flex-direction:column;align-items:stretch;text-align:center;gap:.5rem}}
+/* Paie */
+.pay-next{align-items:center;text-align:center;gap:.5rem!important;background:var(--soft);border-color:transparent;padding:1.8rem 1.2rem!important}
+.pay-next>small{text-transform:uppercase;font-size:.72rem;letter-spacing:.08em;font-weight:700;color:var(--primary)}.pay-next strong{font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.2}.pay-next strong::first-letter{text-transform:uppercase}
+.pay-when{padding:.3rem .9rem;border-radius:99px;background:var(--primary);color:var(--on);font-weight:600;font-size:.85rem;margin:.2rem 0 .4rem}.pay-next p{margin:0}
+.pay-todo{padding:1rem 1.1rem;font-size:.9rem}
+.pay-year{margin:0;font-size:.8rem;color:var(--muted);letter-spacing:.08em}
+.pay-list{list-style:none;padding:0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.pay-list li{display:flex;align-items:center;gap:1.1rem;padding:1rem;border:1px solid var(--line);border-radius:16px;flex-wrap:wrap}.pay-list li.adv{background:var(--soft)}
+.pl-date{flex:none;width:4.2rem;height:4.2rem;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.adv .pl-date{background:var(--surface)}.pl-date b{font-size:1.5rem;color:var(--primary)}.pl-date small{font-size:.7rem;text-transform:capitalize;color:var(--muted)}
+.pl-info{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:9rem}.pl-info strong{font-size:1.02rem}.pl-info strong::first-letter{text-transform:uppercase}.pl-info span{font-size:.8rem;color:var(--muted)}
+.pay-list em{font-style:normal;font-size:.76rem;font-weight:700;padding:.3rem .65rem;border-radius:99px;background:var(--primary);color:var(--on)}
+details.more>summary{padding:.7rem 0;font-weight:600;cursor:pointer}details.more[open]>summary{margin-bottom:.5rem}details.more>.pay-year{margin:.8rem 0 .5rem}
+.m13{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.m13 li{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;padding:1rem .5rem;border-radius:16px;background:var(--soft)}.m13 b{font-size:1.5rem;color:var(--primary)}.m13 span{font-size:.78rem;line-height:1.4}
+/* Poste occupé */
+.jobs{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start;text-align:left}
+.job>button{display:flex;align-items:center;gap:.8rem;text-align:left;width:100%;padding:.9rem}.job>button>span:last-child{display:flex;flex-direction:column;gap:.2rem;min-width:0}.job>button b{font-weight:600;line-height:1.35}.job>button small{color:var(--muted)}
+.job-ico{flex:none;width:2.7rem;height:2.7rem;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:1.05rem}.job.on .job-ico{background:var(--primary);color:var(--on)}
+/* Rythme, changements, semaines spéciales, congés : plus d'air */
+.sit .rhythm-hero{padding:1.2rem;gap:1.2rem}.sit .weeks{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.sit .weeks li{padding:.8rem .3rem;gap:.2rem}.sit .weeks b{font-size:1.3rem}.sit .weeks small,.sit .weeks em{font-size:.74rem}
+.sit .hist{gap:.7rem}.sit .hist li{padding:1rem}.sit .sp-list{gap:.7rem}.sit .sp-list li{padding:.85rem 1rem}
+.sit .pick-sum{gap:.6rem}.sit .pick-sum>div{padding:.85rem .7rem;text-align:center}.sit .pick-sum b{font-size:1.6rem}
+.sit .pm-months{grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem}.sit .pm-months button{padding:.65rem 0;font-size:.8rem}
+.sit .pm-key{gap:.6rem 1.2rem}.sit .excl-box{padding:.9rem 1rem;line-height:1.55}
+.pm-row{display:grid;gap:1.6rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.pm h4{text-align:center;margin-bottom:.6rem}
+@media(max-width:700px){.pm-row{grid-template-columns:minmax(0,1fr)}.pm-row>.pm{display:none}.pm-row[data-pos="0"]>:nth-child(1),.pm-row[data-pos="1"]>:nth-child(2){display:block}}
+/* Jours fériés et paie sous le calendrier */
+.notes{list-style:none;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.notes li{display:flex;align-items:flex-start;gap:.9rem;padding:.9rem;border:1px solid var(--line);border-radius:16px}
+.notes .pl-date{width:3.6rem;height:3.6rem}.notes .pl-date b{font-size:1.35rem}.notes li.past{background:var(--soft);border-color:transparent}.notes li.past .pl-date{background:var(--surface)}
+.note-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;flex:1;min-width:0;padding-top:.15rem}.note-txt strong{line-height:1.4;font-size:.95rem}.note-txt small{color:var(--muted);font-size:.8rem}
+.note-txt em{font-style:normal;font-size:.74rem;font-weight:700;line-height:1.4;padding:.25rem .65rem;border-radius:10px;background:var(--primary);color:var(--on)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{:root,:root[data-mode=dark]{--surface:#fff;--ink:#222;--bg:#fff;--soft:#f4f0f1;--line:#ddd;--muted:#555;--shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:inline}.card,.kpi{break-inside:avoid}.card.full{break-inside:auto}#nav,#top,#strip,#panel,.no-print,.cal-bar,#drawer,#drawerShade,#toasts{display:none!important}body{background:#fff}#view{padding:0;margin:0}#minutes:not([hidden]){position:static}#minutes:not([hidden])~*{display:none}body:has(#minutes:not([hidden])) #app{display:none}}
 </style>
@@ -515,7 +603,7 @@ const TR = {
 'To plan': ['Por planificar', 'Por planear', 'Da pianificare', 'Nog te plannen', 'Noch zu planen'],
 /* Accueil */
 'My week': ['Mi semana', 'A minha semana', 'La mia settimana', 'Mijn week', 'Meine Woche'],
-'scheduled': ['programadas', 'programadas', 'programmate', 'ingepland', 'eingeplant'],
+
 '{0} of {1} days planned': ['{0} de {1} días planificados', '{0} de {1} dias planeados', '{0} di {1} giorni pianificati', '{0} van {1} dagen gepland', '{0} von {1} Tagen geplant'],
 'Next leave': ['Próximas vacaciones', 'Próximas férias', 'Prossime ferie', 'Volgend verlof', 'Nächster Urlaub'],
 'No leave booked yet': ['Aún no hay vacaciones puestas', 'Ainda não há férias marcadas', 'Ancora nessuna richiesta di ferie', 'Nog geen verlof ingepland', 'Noch kein Urlaub eingetragen'],
@@ -535,7 +623,7 @@ const TR = {
 'My {0}': ['Mi mes de {0}', 'O meu mês de {0}', 'Il mio mese di {0}', 'Mijn {0}', 'Mein {0}'],
 'On shift': ['De turno', 'De serviço', 'In turno', 'Gewerkt', 'Im Dienst'],
 'Activities': ['Reuniones y actividades', 'Reuniões e atividades', 'Riunioni e attività', 'Activiteiten', 'Aktivitäten'],
-'planned span': ['de horario previsto', 'de horário previsto', 'di orario previsto', 'ingepland', 'eingeplant'],
+
 'No hours entered this month.': ['No hay horarios este mes.', 'Sem horários este mês.', 'Nessun orario inserito questo mese.', 'Deze maand nog geen uren ingevuld.', 'Diesen Monat noch keine Zeiten erfasst.'],
 'Full report': ['Ver el informe completo', 'Ver o relatório completo', 'Vedi il report completo', 'Volledig rapport', 'Ganzen Bericht ansehen'],
 'My leave': ['Mis vacaciones', 'As minhas férias', 'Le mie ferie', 'Mijn verlof', 'Mein Urlaub'],
@@ -559,7 +647,7 @@ const TR = {
 'None this month.': ['Ninguno este mes.', 'Nenhum este mês.', 'Nessuno questo mese.', 'Geen deze maand.', 'Keine in diesem Monat.'],
 'New rhythm from Sunday {0}': ['Nuevo ritmo a partir del domingo {0}', 'Novo ritmo a partir de domingo, {0}', 'Nuovo ritmo da domenica {0}', 'Nieuw ritme vanaf zondag {0}', 'Neuer Rhythmus ab Sonntag, {0}'],
 'Week 53 then week 1: two odd weeks in a row. Check your rhythm from {0}.': ['Semana 53 y luego semana 1: dos semanas impares seguidas. Revisa tu ritmo a partir del {0}.', 'Semana 53 e depois semana 1: duas semanas ímpares seguidas. Confirme o seu ritmo a partir de {0}.', 'Settimana 53 e poi settimana 1: due settimane dispari di fila. Controlla il tuo ritmo dal {0}.', 'Week 53 en dan week 1: twee oneven weken na elkaar. Controleer je ritme vanaf {0}.', 'Woche 53 und dann Woche 1: zwei ungerade Wochen hintereinander. Prüfen Sie Ihren Rhythmus ab {0}.'],
-'Schedule': ['Programa', 'Programa', 'Programma', 'Programma', 'Programm'],
+
 'Nothing planned.': ['Nada previsto.', 'Nada previsto.', 'Niente in programma.', 'Niets gepland.', 'Nichts geplant.'],
 'This month is already empty.': ['Este mes ya está vacío.', 'Este mês já está vazio.', 'Questo mese è già vuoto.', 'Deze maand is al leeg.', 'Dieser Monat ist schon leer.'],
 'Clear month?': ['¿Vaciar el mes?', 'Limpar o mês?', 'Svuotare il mese?', 'Maand wissen?', 'Monat leeren?'],
@@ -652,7 +740,7 @@ Object.assign(TR, {
 'Balance on 31 October: {0} (8–9 → 1 C4; 10+ → 2)': ['Saldo a 31 de octubre: {0} (8–9 → 1 C4; 10 o más → 2)', 'Saldo a 31 de outubro: {0} (8–9 → 1 C4; 10 ou mais → 2)', 'Saldo al 31 ottobre: {0} (8–9 → 1 C4; 10 o più → 2)', 'Saldo op 31 oktober: {0} (8–9 → 1 C4; 10+ → 2)', 'Saldo am 31. Oktober: {0} (8–9 → 1 C4; ab 10 → 2)'],
 'Paid days between 1 November and 30 April: {0} (3 for 1 C4, 5 for 2)': ['Vacaciones entre el 1 de noviembre y el 30 de abril: {0} (3 para 1 C4, 5 para 2)', 'Férias entre 1 de novembro e 30 de abril: {0} (3 para 1 C4, 5 para 2)', 'Ferie tra il 1° novembre e il 30 aprile: {0} (3 per 1 C4, 5 per 2)', 'Verlof tussen 1 november en 30 april: {0} (3 voor 1 C4, 5 voor 2)', 'Urlaubstage zwischen 1. November und 30. April: {0} (3 für 1 C4, 5 für 2)'],
 '3rd C4: main leave of 10+ days outside {0} → {1}': ['3.er C4: vacaciones principales de 10 días o más fuera del periodo {0} → {1}', '3.º C4: férias principais de 10 dias ou mais fora do período {0} → {1}', '3° C4: ferie principali di almeno 10 giorni fuori dal periodo {0} → {1}', '3e C4: hoofdverlof van minstens 10 dagen buiten {0} → {1}', '3. C4: Haupturlaub ab 10 Tagen außerhalb von {0} → {1}'],
-'3rd C4: window not published for this year (set it in “My situation”).': ['3.er C4: fechas no publicadas este año (indícalas en “Mi situación”).', '3.º C4: datas não publicadas este ano (indique-as em “A minha situação”).', '3° C4: date non pubblicate per quest’anno (inseriscile in “La mia situazione”).', '3e C4: periode voor dit jaar niet bekend (vul in bij “Mijn gegevens”).', '3. C4: Zeitraum für dieses Jahr nicht veröffentlicht (unter “Meine Angaben” eintragen).'],
+
 'Earned': ['Generados', 'Adquiridos', 'Maturati', 'Opgebouwd', 'Erworben'],
 'statutory': ['legales', 'legais', 'di legge', 'wettelijk', 'gesetzlich'],
 'company': ['de empresa', 'da empresa', 'aziendali', 'van het bedrijf', 'betrieblich'],
@@ -747,7 +835,7 @@ Object.assign(TR, {
 'Paid days taken, not in calendar': ['Vacaciones ya disfrutadas y no anotadas', 'Férias já gozadas, fora do calendário', 'Ferie già godute non in calendario', 'Opgenomen verlof dat niet in de agenda staat', 'Genommene Urlaubstage, nicht im Kalender'],
 'C4 taken, not in calendar': ['Días C4 disfrutados, no anotados', 'Dias C4 gozados, fora do calendário', 'Giorni C4 goduti non in calendario', 'Opgenomen C4, niet in de agenda', 'Genommene C4, nicht im Kalender'],
 'Paid days acquired per payslip (empty = computed)': ['Vacaciones generadas según mi nómina (vacío = cálculo automático)', 'Férias adquiridas segundo o recibo (vazio = cálculo automático)', 'Ferie maturate secondo la busta paga (vuoto = calcolo automatico)', 'Opgebouwd verlof volgens mijn loonstrook (leeg = automatisch)', 'Erworbene Urlaubstage laut Abrechnung (leer = automatisch)'],
-'Summer window excluded for 3rd C4': ['Periodo de verano excluido para el 3.er C4', 'Período de verão excluído para o 3.º C4', 'Periodo estivo escluso per il 3° C4', 'Uitgesloten zomerperiode voor de 3e C4', 'Ausgeschlossener Sommerzeitraum für den 3. C4'],
+
 'New period from Sunday {0}.': ['Nuevo periodo a partir del domingo {0}.', 'Novo período a partir de domingo, {0}.', 'Nuovo periodo da domenica {0}.', 'Nieuwe periode vanaf zondag {0}.', 'Neuer Zeitraum ab Sonntag, {0}.'],
 'Invalid dates.': ['Fechas no válidas.', 'Datas inválidas.', 'Date non valide.', 'Ongeldige data.', 'Ungültige Daten.'],
 'Backup': ['Copia de seguridad', 'Cópia de segurança', 'Backup', 'Back-up', 'Sicherung'],
@@ -784,7 +872,7 @@ Object.assign(TR, {
 '<b>{0}</b> day(s) on shift ({1} office, {2} remote), <b>{3}</b> leave day(s), <b>{4}</b> holiday(s) off{5}.': ['<b>{0}</b> día(s) de turno ({1} en oficina, {2} en remoto), <b>{3}</b> día(s) de vacaciones, <b>{4}</b> festivo(s) libre(s){5}.', '<b>{0}</b> dia(s) de serviço ({1} no escritório, {2} em teletrabalho), <b>{3}</b> dia(s) de férias, <b>{4}</b> feriado(s) de folga{5}.', '<b>{0}</b> giorno/i in turno ({1} in ufficio, {2} da remoto), <b>{3}</b> giorno/i di ferie, <b>{4}</b> festivo/i non lavorato/i{5}.', '<b>{0}</b> werkdag(en) ({1} op kantoor, {2} thuis), <b>{3}</b> verlofdag(en), <b>{4}</b> vrije feestdag(en){5}.', '<b>{0}</b> Dienstag(e) ({1} im Büro, {2} im Homeoffice), <b>{3}</b> Urlaubstag(e), <b>{4}</b> freie(r) Feiertag(e){5}.'],
 'Nothing entered for this period yet.': ['Aún no hay nada en este periodo.', 'Ainda não há registos neste período.', 'Ancora niente in questo periodo.', 'Nog niets ingevuld voor deze periode.', 'Für diesen Zeitraum ist noch nichts erfasst.'],
 'June → May': ['Junio → mayo', 'Junho → maio', 'Giugno → maggio', 'Juni → mei', 'Juni → Mai'],
-'Hours on site': ['Amplitud horaria', 'Amplitude horária', 'Ore di presenza', 'Aanwezigheid', 'Anwesenheitszeit'],
+
 '{0} a day': ['{0} al día', '{0} por dia', '{0} al giorno', '{0} per dag', '{0} pro Tag'],
 'Holidays off': ['Festivos libres', 'Feriados de folga', 'Festivi non lavorati', 'Vrije feestdagen', 'Freie Feiertage'],
 'Holidays worked': ['Festivos trabajados', 'Feriados trabalhados', 'Festivi lavorati', 'Gewerkte feestdagen', 'Gearbeitete Feiertage'],
@@ -977,7 +1065,7 @@ Object.assign(TR, {
 'Current': ['En curso', 'Em curso', 'In corso', 'Nu', 'Aktuell'],
 'Past': ['Pasado', 'Passado', 'Passato', 'Voorbij', 'Vergangen'],
 'Pattern change': ['Cambio de ritmo', 'Mudança de ritmo', 'Cambio di ritmo', 'Ritmewijziging', 'Rhythmuswechsel'],
-'from': ['desde el', 'desde', 'dal', 'vanaf', 'ab'],
+
 'From the week of': ['A partir de la semana del', 'A partir da semana de', 'Dalla settimana del', 'Vanaf de week van', 'Ab der Woche vom'],
 'Plan a change': ['Prever un cambio', 'Prever uma mudança', 'Pianifica un cambio', 'Wijziging plannen', 'Wechsel planen'],
 'Special 39h weeks': ['Semanas especiales de 39 h', 'Semanas especiais de 39h', 'Settimane speciali di 39 ore', 'Speciale weken van 39 uur', 'Sonderwochen mit 39 Std.'],
@@ -998,9 +1086,9 @@ Object.assign(TR, {
 'My next paydays': ['Mis próximas nóminas', 'Os meus próximos ordenados', 'I miei prossimi stipendi', 'Mijn volgende loondagen', 'Meine nächsten Zahltage'],
 'The next pay calendar is not in the app yet.': ['El próximo calendario de nóminas aún no está en la app.', 'O próximo calendário de ordenados ainda não está na aplicação.', 'Il prossimo calendario delle paghe non è ancora nell’app.', 'De volgende loonkalender staat nog niet in de app.', 'Der nächste Gehaltskalender ist noch nicht in der App.'],
 'Get hours and absences approved by your manager before <b>{0}</b>.': ['Pide a tu responsable que valide horas y ausencias antes del <b>{0}</b>.', 'Peça à chefia que valide horas e ausências antes de <b>{0}</b>.', 'Fai approvare ore e assenze dal responsabile entro <b>{0}</b>.', 'Laat je uren en afwezigheden vóór <b>{0}</b> door je leidinggevende goedkeuren.', 'Lassen Sie Stunden und Abwesenheiten vor dem <b>{0}</b> von der Führungskraft genehmigen.'],
-'See later paydays': ['Ver las siguientes nóminas', 'Ver os ordenados seguintes', 'Vedi gli stipendi successivi', 'Latere loondagen tonen', 'Spätere Zahltage anzeigen'],
-'13th month: you become eligible on {0}, after one year of service.': ['Paga 13: tendrás derecho a partir del {0}, tras un año de antigüedad.', '13.º mês: terá direito a partir de {0}, após um ano de antiguidade.', 'Tredicesima: ne avrai diritto dal {0}, dopo un anno di anzianità.', '13e maand: je hebt er recht op vanaf {0}, na een dienstjaar.', '13. Gehalt: Anspruch ab {0}, nach einem Jahr Betriebszugehörigkeit.'],
-'13th month: 6/12 in June, a 5/12 advance on 10 December, the 1/12 balance with December pay. Nothing to do.': ['Paga 13: 6/12 en junio, anticipo de 5/12 el 10 de diciembre y el 1/12 restante con la nómina de diciembre. No tienes que hacer nada.', '13.º mês: 6/12 em junho, adiantamento de 5/12 a 10 de dezembro e o 1/12 restante com o ordenado de dezembro. Não tem de fazer nada.', 'Tredicesima: 6/12 a giugno, acconto di 5/12 il 10 dicembre e saldo di 1/12 con lo stipendio di dicembre. Non devi fare nulla.', '13e maand: 6/12 in juni, een voorschot van 5/12 op 10 december en de resterende 1/12 met het decemberloon. Je hoeft niets te doen.', '13. Gehalt: 6/12 im Juni, 5/12 Abschlag am 10. Dezember, 1/12 Rest mit dem Dezembergehalt. Sie müssen nichts tun.'],
+
+
+
 'The calendar may change. The crediting date depends on your bank.': ['El calendario puede cambiar. La fecha de abono depende de tu banco.', 'O calendário pode mudar. A data do crédito depende do seu banco.', 'Il calendario può cambiare. La data di accredito dipende dalla tua banca.', 'De kalender kan wijzigen. De bijschrijfdatum hangt af van je bank.', 'Der Kalender kann sich ändern. Die Gutschrift hängt von Ihrer Bank ab.'],
 'Get hours and absences approved': ['Validar horas y ausencias', 'Validar horas e ausências', 'Far approvare ore e assenze', 'Uren en afwezigheid laten goedkeuren', 'Stunden und Abwesenheiten genehmigen lassen'],
 'collection period ends {0}': ['fin del periodo de recogida: {0}', 'fim do período de recolha: {0}', 'fine del periodo di rilevazione: {0}', 'einde verwerkingsperiode: {0}', 'Ende des Erfassungszeitraums: {0}'],
@@ -1076,6 +1164,13 @@ Object.assign(TR, {
 Object.assign(TR, {
   'Put moved circles back on their tables': ['Devolver a las mesas los círculos movidos', 'Repor nas mesas os círculos movidos', 'Rimetti sui tavoli i cerchi spostati', 'Verplaatste rondjes terug op tafel', 'Verschobene Kreise auf die Tische zurücksetzen']
 });
+
+Object.assign(TR, {
+  'File for GitHub': ['Archivo para GitHub', 'Ficheiro para o GitHub', 'File per GitHub', 'Bestand voor GitHub', 'Datei für GitHub'],
+  'Upload it to GitHub next to index.html. After each change, download it again and replace the old one.': ['Súbelo a GitHub junto a index.html. Después de cada cambio, vuelve a descargarlo y sustituye el anterior.', 'Carregue-o no GitHub junto de index.html. Depois de cada alteração, descarregue-o novamente e substitua o anterior.', 'Caricalo su GitHub accanto a index.html. Dopo ogni modifica, scaricalo di nuovo e sostituisci quello vecchio.', 'Zet het op GitHub naast index.html. Download het na elke wijziging opnieuw en vervang het oude.', 'Laden Sie sie neben index.html auf GitHub hoch. Laden Sie sie nach jeder Änderung erneut herunter und ersetzen Sie die alte.']
+});
+Object.assign(TR, {"Woman":["Mujer","Mulher","Donna","Vrouw","Frau"],"Man":["Hombre","Homem","Uomo","Man","Mann"],"Your coefficient":["Su coeficiente","O seu coeficiente","Il suo coefficiente","Uw coëfficiënt","Ihr Koeffizient"],"Upcoming contract: starts {0}.":["Contrato próximo: empieza el {0}.","Contrato futuro: começa a {0}.","Contratto futuro: inizia il {0}.","Toekomstig contract: start op {0}.","Künftiger Vertrag: Beginn am {0}."],"Length of service: under a month":["Antigüedad: menos de un mes","Antiguidade: menos de um mês","Anzianità: meno di un mese","Dienstjaren: minder dan een maand","Betriebszugehörigkeit: unter einem Monat"],"{0} years":["{0} años","{0} anos","{0} anni","{0} jaar","{0} Jahre"],"1 year":["1 año","1 ano","1 anno","1 jaar","1 Jahr"],"{0} mo.":["{0} meses","{0} meses","{0} mesi","{0} mnd.","{0} Mon."],"Length of service: {0}":["Antigüedad: {0}","Antiguidade: {0}","Anzianità: {0}","Dienstjaren: {0}","Betriebszugehörigkeit: {0}"],"days":["días","dias","giorni","dagen","Tage"],"Next payday":["Próxima paga","Próximo pagamento","Prossimo stipendio","Volgende uitbetaling","Nächste Zahlung"],"worked":["trabajadas","trabalhadas","lavorate","gewerkt","gearbeitet"],"of planned work":["de trabajo previstas","de trabalho planeadas","di lavoro previste","gepland werk","geplante Arbeit"],"Start of day":["Inicio de la jornada","Início do dia","Inizio giornata","Begin van de dag","Arbeitsbeginn"],"End of day":["Fin de la jornada","Fim do dia","Fine giornata","Einde van de dag","Arbeitsende"],"Day timeline":["Desarrollo del día","Desenrolar do dia","Svolgimento della giornata","Verloop van de dag","Tagesablauf"],"3rd C4: window not published for this year.":["3.er C4: periodo no publicado para este año.","3.º C4: período não publicado para este ano.","3º C4: periodo non pubblicato per quest’anno.","3e C4: periode voor dit jaar niet gepubliceerd.","3. C4: Zeitraum für dieses Jahr nicht veröffentlicht."],"Main leave: at least 10 days in a row between 1 May and 31 October.":["Vacaciones principales: al menos 10 días seguidos entre el 1 de mayo y el 31 de octubre.","Férias principais: pelo menos 10 dias seguidos entre 1 de maio e 31 de outubro.","Ferie principali: almeno 10 giorni consecutivi tra il 1º maggio e il 31 ottobre.","Hoofdverlof: minstens 10 dagen achter elkaar tussen 1 mei en 31 oktober.","Haupturlaub: mindestens 10 Tage am Stück zwischen 1. Mai und 31. Oktober."],"Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.":["Saldo a 31 de octubre de 8 o 9 días: 1 C4; 10 o más: 2 C4.","Saldo a 31 de outubro de 8 ou 9 dias: 1 C4; 10 ou mais: 2 C4.","Saldo al 31 ottobre di 8 o 9 giorni: 1 C4; 10 o più: 2 C4.","Saldo op 31 oktober van 8 of 9 dagen: 1 C4; 10 of meer: 2 C4.","Saldo am 31. Oktober von 8 oder 9 Tagen: 1 C4; ab 10: 2 C4."],"Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.":["Entre el 1 de noviembre y el 30 de abril, haber tomado 3 días para usar 1 C4, 5 para usar 2.","Entre 1 de novembro e 30 de abril, gozar 3 dias para usar 1 C4, 5 para usar 2.","Tra il 1º novembre e il 30 aprile, aver preso 3 giorni per usare 1 C4, 5 per usarne 2.","Tussen 1 november en 30 april 3 dagen opnemen voor 1 C4, 5 dagen voor 2.","Zwischen 1. November und 30. April 3 Tage nehmen für 1 C4, 5 Tage für 2."],"3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.":["3.er C4: vacaciones principales de 10 días a 4 semanas fuera del periodo de exclusión del verano.","3.º C4: férias principais de 10 dias a 4 semanas fora do período de exclusão do verão.","3º C4: ferie principali da 10 giorni a 4 settimane fuori dal periodo estivo escluso.","3e C4: hoofdverlof van 10 dagen tot 4 weken buiten de uitgesloten zomerperiode.","3. C4: Haupturlaub von 10 Tagen bis 4 Wochen außerhalb des ausgeschlossenen Sommerzeitraums."],"Book the remaining 4 weeks before the statutory C4.":["El resto de las 4 semanas se solicita antes de los C4 legales.","O remanescente das 4 semanas marca-se antes dos C4 legais.","Il residuo delle 4 settimane si prenota prima dei C4 legali.","Plan eerst het resterende deel van de 4 weken, dan de wettelijke C4.","Den Rest der 4 Wochen vor den gesetzlichen C4 buchen."],"Take C4 before the following 31 May; from age 55 they can go to the CET.":["Los C4 se toman antes del 31 de mayo siguiente; a partir de los 55 años pueden ir al CET.","Gozar os C4 antes de 31 de maio seguinte; a partir dos 55 anos podem ir para o CET.","I C4 vanno presi entro il 31 maggio successivo; dai 55 anni possono andare sul CET.","C4 opnemen vóór de volgende 31 mei; vanaf 55 jaar kunnen ze naar de CET.","C4 bis zum folgenden 31. Mai nehmen; ab 55 können sie aufs CET."],"Sex":["Sexo","Sexo","Sesso","Geslacht","Geschlecht"],"Job title":["Puesto","Função","Mansione","Functie","Stelle"],"This week (no. {0})":["Esta semana (n.º {0})","Esta semana (n.º {0})","Questa settimana (n. {0})","Deze week (nr. {0})","Diese Woche (Nr. {0})"],"{0} working days · {1} rest days":["{0} días de trabajo · {1} de descanso","{0} dias de trabalho · {1} de descanso","{0} giorni di lavoro · {1} di riposo","{0} werkdagen · {1} rustdagen","{0} Arbeitstage · {1} Ruhetage"],"Next six weeks":["Las próximas seis semanas","As próximas seis semanas","Le prossime sei settimane","De volgende zes weken","Die nächsten sechs Wochen"],"No special week saved.":["Ninguna semana especial guardada.","Nenhuma semana especial guardada.","Nessuna settimana speciale salvata.","Geen speciale week opgeslagen.","Keine Sonderwoche gespeichert."],"Previous period":["Periodo anterior","Período anterior","Periodo precedente","Vorige periode","Voriger Zeitraum"],"booked or taken":["solicitados o disfrutados","marcados ou gozados","prenotati o goduti","gepland of opgenomen","gebucht oder genommen"],"C4 left / earned":["C4 restantes / adquiridos","C4 restantes / adquiridos","C4 residui / maturati","C4 over / opgebouwd","C4 übrig / erworben"],"Tap days to book":["Toco los días para solicitar","Toco nos dias para marcar","Tocco i giorni per prenotare","Tik op dagen om te plannen","Tage antippen zum Buchen"],"3rd C4 excluded window":["Periodo de exclusión del 3.er C4","Período de exclusão do 3.º C4","Periodo escluso per il 3º C4","Uitgesloten periode 3e C4","Ausschlusszeitraum 3. C4"],"Excluded window":["Periodo de exclusión","Período de exclusão","Periodo di esclusione","Uitsluitingsperiode","Ausschlusszeitraum"],"Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.":["Lo fija la norma y no se puede modificar. Se pueden tomar días sueltos: solo unas vacaciones principales de 10 días seguidos dentro no cuentan para el 3.er C4.","É fixado pela regra e não se altera. Dias soltos são possíveis: só férias principais de 10 dias seguidos nesse período não contam para o 3.º C4.","È fissato dalla regola e non si modifica. I giorni sparsi sono possibili: solo un congedo principale di 10 giorni di fila al suo interno non conta per il 3º C4.","Vastgelegd door de regel en niet aanpasbaar. Losse dagen kunnen: alleen hoofdverlof van 10 dagen achter elkaar daarbinnen telt niet voor de 3e C4.","Durch die Regel festgelegt und nicht änderbar. Einzelne Tage sind möglich: nur ein Haupturlaub von 10 Tagen am Stück darin zählt nicht für das 3. C4."],"The excluded dates for this period are not published yet.":["Las fechas de exclusión de este periodo aún no se han comunicado.","As datas de exclusão deste período ainda não foram comunicadas.","Le date di esclusione di questo periodo non sono ancora comunicate.","De uitsluitingsdata voor deze periode zijn nog niet bekend.","Die Ausschlussdaten für diesen Zeitraum sind noch nicht bekannt."],"Undated days and payslip":["Días sin fecha y nómina","Dias sem data e recibo de vencimento","Giorni senza data e busta paga","Dagen zonder datum en loonstrook","Tage ohne Datum und Gehaltsabrechnung"],"Remove this approved leave?":["¿Quitar estas vacaciones aprobadas?","Retirar estas férias aprovadas?","Rimuovere queste ferie approvate?","Dit goedgekeurde verlof verwijderen?","Diesen genehmigten Urlaub entfernen?"],"No C4 day available for this period.":["No hay días C4 disponibles en este periodo.","Não há dias C4 disponíveis neste período.","Nessun giorno C4 disponibile in questo periodo.","Geen C4-dag beschikbaar in deze periode.","Kein C4-Tag in diesem Zeitraum verfügbar."],"Replace this day?":["¿Sustituir este día?","Substituir este dia?","Sostituire questo giorno?","Deze dag vervangen?","Diesen Tag ersetzen?"],"“Holiday off” booked: add paid leave the next day.":["Festivo libre solicitado: añada un día de vacaciones al día siguiente.","Feriado gozado marcado: acrescente um dia de férias no dia seguinte.","Festivo goduto inserito: aggiunga un giorno di ferie il giorno dopo.","Vrije feestdag gepland: voeg de volgende dag betaald verlof toe.","Freier Feiertag gebucht: am Folgetag bezahlten Urlaub ergänzen."],"Careful: you are over your paid leave balance.":["Atención: supera su saldo de vacaciones.","Atenção: ultrapassa o seu saldo de férias.","Attenzione: supera il saldo ferie.","Let op: u overschrijdt uw verlofsaldo.","Achtung: Ihr Urlaubssaldo ist überschritten."],"Hours worked":["Horas trabajadas","Horas trabalhadas","Ore lavorate","Gewerkte uren","Gearbeitete Stunden"],"Job":["Puesto","Função","Mansione","Functie","Stelle"]});
+Object.assign(TR, {"Later paydays":["Pagas siguientes","Pagamentos seguintes","Stipendi successivi","Volgende uitbetalingen","Weitere Zahlungen"],"See later paydays":["Ver las pagas siguientes","Ver os pagamentos seguintes","Vedi gli stipendi successivi","Latere uitbetalingen tonen","Spätere Zahlungen anzeigen"],"13th month":["13.ª paga","13.º mês","13ª mensilità","13e maand","13. Monatsgehalt"],"with June pay":["con la paga de junio","com o salário de junho","con lo stipendio di giugno","bij het loon van juni","mit dem Juni-Gehalt"],"as an advance on 10 December":["como anticipo el 10 de diciembre","como adiantamento a 10 de dezembro","come acconto il 10 dicembre","als voorschot op 10 december","als Vorschuss am 10. Dezember"],"the balance with December pay":["el saldo con la paga de diciembre","o saldo com o salário de dezembro","il saldo con lo stipendio di dicembre","het saldo bij het loon van december","der Rest mit dem Dezember-Gehalt"],"You become eligible on {0}, after one year of service.":["El derecho se abre el {0}, tras un año de antigüedad.","O direito começa a {0}, após um ano de antiguidade.","Il diritto si apre il {0}, dopo un anno di anzianità.","Uw recht begint op {0}, na één dienstjaar.","Anspruch ab dem {0}, nach einem Jahr Betriebszugehörigkeit."],"Paid automatically, nothing to do.":["Se abona automáticamente, sin trámites.","Pago automaticamente, sem diligências.","Versata automaticamente, nulla da fare.","Wordt automatisch uitbetaald, u hoeft niets te doen.","Wird automatisch gezahlt, nichts zu tun."],"Pay":["Paga","Salário","Paga","Loon","Gehalt"]});
 
 /* ===== Moteur de règles (pur, sans interface) ===== */
 const R = (() => {
@@ -1343,7 +1438,7 @@ const R = (() => {
   const C4_WINDOWS = { 2026: ['07-04', '08-31'], 2027: ['07-03', '09-01'] };
   function c4(T, data, cfg) {
     const bal = balance(T, data, cfg);
-    const win = (cfg.c4Windows || {})[T] || C4_WINDOWS[T] || null;
+    const win = C4_WINDOWS[T] || (cfg.c4Windows || {})[T] || null;
     const empty = { legal: 0, conv: 0, total: 0, used: takenDays(T, data, cfg, 'c4'), remaining: 0, longest: 0, atOct31: 0, winter: 0, potential: 0, win, deadline: mk(T + 1, 5, 31) };
     if (T <= bal.hire) return empty;
     const bl = blocks(mk(T, 5, 1), mk(T, 10, 31), data, cfg);
@@ -1413,7 +1508,7 @@ const R = (() => {
     return null;
   }
 
-  return { pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, LEAVE, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
+  return { seniorityMonths, pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, LEAVE, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
 })();
 
 /* ===== Données : modèle, reprise de l'ancienne version, sauvegarde ===== */
@@ -1424,7 +1519,7 @@ const Store = (() => {
     manualCx: {}, manualC4: {}, acquiredOverride: {}, c4Windows: {},
     periods: [{ from: '2025-07-01', mode: 'alt', parity31: 'odd' }], specials: [],
     ttQuota: 10, ttSpecial: false, ttOk: {}, cetDays: {},
-    name: '', sector: '', sectorDetail: '', contractType: '', onboarded: false
+    sex: '', job: '', coef: '', name: '', sector: '', sectorDetail: '', contractType: '', onboarded: false
   });
 
   function parseShift(s) {
@@ -1901,6 +1996,34 @@ function sectorPicker(action, value, detailInput) {
 }
 
 const CONTRACTS = () => [['cdi', 'CDI'], ['cdd', 'CDD'], ['alt', L('Alternance', 'Apprenticeship')], ['stage', L('Stage', 'Internship')]];
+const SEXES = () => [['f', L('Femme', 'Woman')], ['m', L('Homme', 'Man')]];
+/* Intitulés officiels, gardés en français : [clé, masculin, féminin, sans précision, coefficients]. */
+const JOBS = [
+  ['conseil', 'Conseiller clientèle', 'Conseillère clientèle', 'Conseiller(e) clientèle', ['200', '215']],
+  ['commercial', 'Attaché commercial', 'Attachée commerciale', 'Attaché(e) commercial(e)', ['220']],
+  ['clientele', 'Attaché clientèle', 'Attachée clientèle', 'Attaché(e) clientèle', ['220']],
+  ['care', 'Expert Customer Care', 'Experte Customer Care', 'Expert(e) Customer Care', ['260', '280']],
+  ['helpdesk', 'Chargé de relation clientèle et helpdesk', 'Chargée de relation clientèle et helpdesk', 'Chargé(e) de relation clientèle et helpdesk', ['220']]
+];
+const JOB_ICONS = { conseil: 'fa-headset', commercial: 'fa-handshake', clientele: 'fa-user-check', care: 'fa-hand-holding-heart', helpdesk: 'fa-screwdriver-wrench' };
+const jobName = (key, sex) => { const j = JOBS.find(x => x[0] === key); return j ? j[sex === 'm' ? 1 : sex === 'f' ? 2 : 3] : ''; };
+const jobCoefs = key => JOBS.find(x => x[0] === key)?.[4] || [];
+const jobLine = (key, coef, sex) => key ? jobName(key, sex) + (coef ? ` · coef. ${coef}` : '') : '';
+function jobPicker(action, coefAction, key, coef, sex) {
+  return `<div class="jobs">${JOBS.map(j => {
+    const on = key === j[0], many = j[4].length > 1;
+    return `<div class="job ${on ? 'on' : ''}"><button type="button" data-a="${action}" data-v="${j[0]}" aria-pressed="${on}"><span class="job-ico"><i class="fa-solid ${JOB_ICONS[j[0]]}"></i></span><span><b>${esc(jobName(j[0], sex))}</b><small>coef. ${j[4].join(' / ')}</small></span></button>
+      ${on && many ? `<div class="job-coef"><span>${L('Votre coefficient', 'Your coefficient')}</span>${chips(coefAction, j[4].map(c => [c, c]), coef)}</div>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+function seniorityText(start) {
+  if (!start) return '';
+  if (start > today()) return L(`Contrat à venir : début le ${fFull(start)}.`, `Upcoming contract: starts ${fFull(start)}.`, "Upcoming contract: starts {0}.", [fFull(start)]);
+  const n = Math.max(0, R.seniorityMonths(today(), { contractStart: start })), y = Math.floor(n / 12), m = n % 12;
+  if (!n) return L('Ancienneté : moins d’un mois', 'Length of service: under a month');
+  const parts = [y ? (y > 1 ? L(`${y} ans`, `${y} years`, "{0} years", [y]) : L('1 an', '1 year')) : '', m ? L(`${m} mois`, `${m} mo.`, "{0} mo.", [m]) : ''].filter(Boolean);
+  return L(`Ancienneté : ${parts.join(' · ')}`, `Length of service: ${parts.join(' · ')}`, "Length of service: {0}", [parts.join(' · ')]);
+}
 const WORKTIMES = () => [['full', L('Temps plein', 'Full time')], ['part', L('Temps partiel', 'Part time')]];
 const DAY_COUNTS = [1, 2, 3, 4, 5].map(n => [n, String(n)]);
 const MODES = () => [['alt', L('Alterné 31h / 39h', 'Alternating 31h / 39h')], ['31', '31h'], ['35', '35h'], ['39', '39h']];
@@ -1954,23 +2077,36 @@ const nextCutoff = d => PAY_CALENDAR.find(p => p[2] && p[2] >= d);
 const payName = p => p.advance ? L('Acompte 13e mois', '13th month advance') : L('Salaire', 'Salary') + ' · ' + fmt(p.date, { month: 'long' });
 const payBonus = p => !p.part ? '' : p.advance ? p.part : p.date.slice(5, 7) === '06'
   ? L(`13e mois ${p.part}`, `13th month ${p.part}`, "13th month {0}", [p.part]) : L(`solde 13e mois ${p.part}`, `13th month balance ${p.part}`, "13th month balance {0}", [p.part]);
-const payTitle = p => [payName(p), payBonus(p)].filter(Boolean).join(' + ');
+const payTitle = p => p.advance && p.part ? `${payName(p)} (${p.part})` : [payName(p), payBonus(p)].filter(Boolean).join(' + ');
 
-function payRow(p, td) {
-  return `<li class="act pay-row"><span class="datebox"><small>${esc(dayName(R.dow(p.date)))}</small><b>${+p.date.slice(8)}</b></span>
-    <div class="act-main"><b>${esc(payName(p))}</b><small>${esc(fFull(p.date))} · ${inDays(R.diff(td, p.date))}</small>
-    ${p.from ? `<small>${L('Recueil', 'Collection')}${colon()}${esc(fShort(p.from))} → ${esc(fShort(p.to))}</small>` : ''}
-    ${p.part ? `<span class="tag">${esc(payBonus(p))}</span>` : ''}</div></li>`;
+function payLine(p, td) {
+  return `<li class="${p.advance ? 'adv' : ''}">
+    <span class="pl-date"><b>${+p.date.slice(8)}</b><small>${esc(dayName(R.dow(p.date)))}</small></span>
+    <span class="pl-info"><strong>${esc(p.advance ? payName(p) : fmt(p.date, { month: 'long' }))}</strong>
+      ${p.from ? `<span>${L('Recueil', 'Collection')}${colon()}${esc(fShort(p.from))} → ${esc(fShort(p.to))}</span>` : ''}
+      <span>${esc(inDays(R.diff(td, p.date)))}</span></span>
+    ${p.part ? `<em>${esc(payBonus(p))}</em>` : ''}</li>`;
 }
+/* Une liste par année : la date en grand à gauche, le détail à droite. */
+const payList = (list, td) => [...new Set(list.map(p => p.date.slice(0, 4)))].map(y => `<h3 class="pay-year">${y}</h3><ol class="pay-list">${list.filter(p => p.date.startsWith(y)).map(p => payLine(p, td)).join('')}</ol>`).join('');
 function payCard() {
-  const td = today(), list = nextPayments(td), since = thirteenthFrom(), cut = nextCutoff(td);
-  const ul = a => `<ul class="acts">${a.map(p => payRow(p, td)).join('')}</ul>`;
-  return card(L('Mes prochaines paies', 'My next paydays'), 'fa-circle-dollar-to-slot', !list.length
-    ? `<p class="muted">${L('Le calendrier de paie suivant n’est pas encore intégré.', 'The next pay calendar is not in the app yet.')}</p>`
-    : `${cut ? `<div class="alert tip"><i class="fa-solid fa-file-circle-check"></i><div><p>${L(`Faites valider heures et absences par votre manager avant le <b>${fLong(cut[2])}</b>.`, `Get hours and absences approved by your manager before <b>${fLong(cut[2])}</b>.`, "Get hours and absences approved by your manager before <b>{0}</b>.", [fLong(cut[2])])}</p></div></div>` : ''}
-    ${ul(list.slice(0, 3))}${list.length > 3 ? `<details class="more"><summary>${L('Voir les paies suivantes', 'See later paydays')}</summary>${ul(list.slice(3))}</details>` : ''}
-    <p class="muted">${since > td ? L(`13e mois : votre droit s’ouvre le ${fFull(since)}, après un an d’ancienneté.`, `13th month: you become eligible on ${fFull(since)}, after one year of service.`, "13th month: you become eligible on {0}, after one year of service.", [fFull(since)]) : L('13e mois : 6/12 en juin, acompte de 5/12 le 10 décembre, solde de 1/12 avec la paie de décembre. Aucune démarche à faire.', '13th month: 6/12 in June, a 5/12 advance on 10 December, the 1/12 balance with December pay. Nothing to do.')}</p>
-    <p class="muted">${L('Calendrier susceptible d’évolution. La date de crédit dépend de votre banque.', 'The calendar may change. The crediting date depends on your bank.')}</p>`);
+  const td = today(), list = nextPayments(td), since = thirteenthFrom(), cut = nextCutoff(td), next = list[0];
+  if (!next) return card(L('Mes prochaines paies', 'My next paydays'), 'fa-circle-dollar-to-slot', `<p class="muted">${L('Le calendrier de paie suivant n’est pas encore intégré.', 'The next pay calendar is not in the app yet.')}</p>`);
+  const later = list.slice(1), step = (part, text) => `<li><b>${part}</b><span>${text}</span></li>`;
+  return `<section class="card pay-next">
+      <small>${L('Prochaine paie', 'Next payday')}</small>
+      <strong>${esc(fLong(next.date))}</strong>
+      <span class="pay-when">${esc(inDays(R.diff(td, next.date)))}</span>
+      <p>${esc(payTitle(next))}</p>
+      ${next.from ? `<p class="muted">${L('Recueil', 'Collection')}${colon()}${esc(fShort(next.from))} → ${esc(fShort(next.to))}</p>` : ''}
+    </section>
+    ${cut ? `<div class="alert tip pay-todo"><i class="fa-solid fa-file-circle-check"></i><div><p>${L(`Faites valider heures et absences par votre manager avant le <b>${fLong(cut[2])}</b>.`, `Get hours and absences approved by your manager before <b>${fLong(cut[2])}</b>.`, "Get hours and absences approved by your manager before <b>{0}</b>.", [fLong(cut[2])])}</p></div></div>` : ''}
+    ${later.length ? card(L('Les paies suivantes', 'Later paydays'), 'fa-calendar-days', `${payList(later.slice(0, 6), td)}
+      ${later.length > 6 ? `<details class="more"><summary>${L('Voir les paies suivantes', 'See later paydays')}</summary>${payList(later.slice(6), td)}</details>` : ''}
+      <p class="muted">${L('Calendrier susceptible d’évolution. La date de crédit dépend de votre banque.', 'The calendar may change. The crediting date depends on your bank.')}</p>`) : ''}
+    ${card(L('13e mois', '13th month'), 'fa-gift', `
+      <ol class="m13">${step('6/12', L('avec la paie de juin', 'with June pay'))}${step('5/12', L('en acompte le 10 décembre', 'as an advance on 10 December'))}${step('1/12', L('le solde avec la paie de décembre', 'the balance with December pay'))}</ol>
+      <p class="muted">${since > td ? L(`Votre droit s’ouvre le ${fFull(since)}, après un an d’ancienneté.`, `You become eligible on ${fFull(since)}, after one year of service.`, "You become eligible on {0}, after one year of service.", [fFull(since)]) : L('Versé automatiquement, aucune démarche à faire.', 'Paid automatically, nothing to do.')}</p>`)}`;
 }
 
 /* ===== Accueil et calendrier (jour, semaine, mois) ===== */
@@ -1986,7 +2122,8 @@ function actLine(d, a) {
 }
 
 const inDays = n => n === 0 ? L('aujourd’hui', 'today') : n === 1 ? L('demain', 'tomorrow') : L(`dans ${n} j`, `in ${n} d`, "in {0} d", [n]);
-const span = h => h && h.start && h.end ? Math.max(0, toMin(h.end) - toMin(h.start)) : 0;
+/* Temps de travail d'une journée : une heure par jour n'est pas rémunérée, elle est retirée d'office. */
+const span = h => h && h.start && h.end ? Math.max(0, toMin(h.end) - toMin(h.start) - 60) : 0;
 const hm = m => `${Math.floor(m / 60)} h${m % 60 ? ' ' + R.pad(m % 60) : ''}`;
 
 const nActs = n => n === 1 ? L('1 activité', '1 activity') : L(`${n} activités`, `${n} activities`, "{0} activities", [n]);
@@ -2010,7 +2147,7 @@ function weekStrip(d) {
   const planned = days.filter(x => x.st && !['rest', 'holiday'].includes(x.st) && x.state !== 'rejected' && R.dow(x.d) !== 0).length;
   const minutes = days.reduce((n, x) => n + (x.st === 'work' ? span(x.hours) : 0), 0);
   return card(L('Ma semaine', 'My week'), 'fa-calendar-week', `
-    <div class="row between wrap"><span class="tag">${t('week')} ${r.week} · ${typeLabel(r.type)}</span>${minutes ? `<span class="muted">${hm(minutes)} ${L('d’amplitude', 'scheduled')}</span>` : ''}</div>
+    <div class="row between wrap"><span class="tag">${t('week')} ${r.week} · ${typeLabel(r.type)}</span>${minutes ? `<span class="muted">${hm(minutes)} ${L('travaillées', 'worked')}</span>` : ''}</div>
     <div class="pips" aria-hidden="true">${[...Array(Math.max(r.workdays, planned))].map((_, k) => `<i class="${k < planned ? 'on' : ''}"></i>`).join('')}</div>
     <p class="muted">${L(`${planned} jour${planned > 1 ? 's' : ''} planifié${planned > 1 ? 's' : ''} sur ${r.workdays}`, `${planned} of ${r.workdays} days planned`, "{0} of {1} days planned", [planned, r.workdays])}</p>
     <ol class="wlist">${days.map(x => dayRow(x, d)).join('')}</ol>`, 'week-card');
@@ -2018,23 +2155,26 @@ function weekStrip(d) {
 
 function deadlines(d, bal, cet, T) {
   const rows = [], c = cfg();
-  const row = (icon, title, sub, badge, date) => rows.push(`<li class="due"><span class="act-ico"><i class="fa-solid ${icon}"></i></span><${date ? `button class="act-main" data-a="open" data-d="${date}"` : 'div class="act-main"'}><b>${esc(title)}</b><small>${esc(sub)}</small></${date ? 'button' : 'div'}>${badge ? `<span class="badge">${esc(badge)}</span>` : ''}</li>`);
+  const row = (icon, title, sub, n, date) => {
+    const soon = typeof n === 'number';
+    rows.push(`<li><${date ? `button type="button" data-a="open" data-d="${date}"` : 'div'} class="memo-row"><span class="memo-when">${!soon ? `<i class="fa-solid ${icon}"></i>` : n > 1 ? `<b>${n}</b><small>${L('jours', 'days')}</small>` : `<small>${esc(inDays(n))}</small>`}</span><span class="memo-txt"><b><i class="fa-solid ${icon}"></i> ${esc(title)}</b><small>${esc(sub)}</small></span></${date ? 'button' : 'div'}></li>`);
+  };
   const lv = Object.keys(S.data).filter(x => x > d && R.isLeave(x, S.data)).sort();
   if (lv.length) {
     let end = lv[0];
     for (const x of lv.slice(1)) { if (R.diff(end, x) > 3) break; end = x; }
-    row('fa-umbrella-beach', L('Prochain congé', 'Next leave'), `${fShort(lv[0])}${end !== lv[0] ? ' → ' + fShort(end) : ''} · ${t(R.stateOf(lv[0], S.data))}`, inDays(R.diff(d, lv[0])), lv[0]);
+    row('fa-umbrella-beach', L('Prochain congé', 'Next leave'), `${fShort(lv[0])}${end !== lv[0] ? ' → ' + fShort(end) : ''} · ${t(R.stateOf(lv[0], S.data))}`, (R.diff(d, lv[0])), lv[0]);
   } else row('fa-umbrella-beach', L('Prochain congé', 'Next leave'), L('Aucun congé posé pour le moment', 'No leave booked yet'), '');
   let hol = R.add(d, 1); while (!R.holiday(hol)) hol = R.add(hol, 1);
   const hi = dayInfo(hol);
-  row('fa-star', hName(hol), `${fLong(hol)} · ${hi.kind && hi.kind !== 'holiday' ? longLabel(hi.kind) : L('rien de prévu', 'nothing planned')}`, inDays(R.diff(d, hol)), hol);
+  row('fa-star', hName(hol), `${fLong(hol)} · ${hi.kind && hi.kind !== 'holiday' ? longLabel(hi.kind) : L('rien de prévu', 'nothing planned')}`, (R.diff(d, hol)), hol);
   const pay = nextPayments(d)[0], cutoff = nextCutoff(d);
-  if (pay) row('fa-circle-dollar-to-slot', payTitle(pay), fLong(pay.date), inDays(R.diff(d, pay.date)));
-  if (cutoff && R.diff(d, cutoff[2]) <= 14) row('fa-file-circle-check', L('Faire valider heures et absences', 'Get hours and absences approved'), L(`fin de la période de recueil : ${fLong(cutoff[2])}`, `collection period ends ${fLong(cutoff[2])}`, "collection period ends {0}", [fLong(cutoff[2])]), inDays(R.diff(d, cutoff[2])));
+  if (pay) row('fa-circle-dollar-to-slot', payTitle(pay), fLong(pay.date), (R.diff(d, pay.date)));
+  if (cutoff && R.diff(d, cutoff[2]) <= 14) row('fa-file-circle-check', L('Faire valider heures et absences', 'Get hours and absences approved'), L(`fin de la période de recueil : ${fLong(cutoff[2])}`, `collection period ends ${fLong(cutoff[2])}`, "collection period ends {0}", [fLong(cutoff[2])]), (R.diff(d, cutoff[2])));
   const limit = `${T + 1}-05-31`;
-  if (bal.remaining > 0) row('fa-hourglass-end', L(`${fmtN(bal.remaining)} congés payés à poser`, `${fmtN(bal.remaining)} paid leave days to book`, "{0} paid leave days to book", [fmtN(bal.remaining)]), L(`avant le ${fFull(limit)}`, `before ${fFull(limit)}`, "before {0}", [fFull(limit)]), inDays(R.diff(d, limit)));
+  if (bal.remaining > 0) row('fa-hourglass-end', L(`${fmtN(bal.remaining)} congés payés à poser`, `${fmtN(bal.remaining)} paid leave days to book`, "{0} paid leave days to book", [fmtN(bal.remaining)]), L(`avant le ${fFull(limit)}`, `before ${fFull(limit)}`, "before {0}", [fFull(limit)]), (R.diff(d, limit)));
   if (cet.eligible && cet.open && cet.cpMax > 0 && bal.remaining > 0) row('fa-piggy-bank', L('Mettre des jours de côté (CET)', 'Save days (CET)'), L(`jusqu’à ${cet.cpMax} jours, demande avant le 1er mai`, `up to ${cet.cpMax} days, before 1 May`, "up to {0} days, before 1 May", [cet.cpMax]), '');
-  return `<ul class="acts">${rows.join('')}</ul>`;
+  return `<ul class="memo">${rows.join('')}</ul>`;
 }
 
 VIEWS.home = () => {
@@ -2055,7 +2195,7 @@ VIEWS.home = () => {
   const mini = (label, value) => `<div><b>${value}</b><small>${esc(label)}</small></div>`;
   const quick = (v, icon, label) => `<button data-a="go" data-v="${v}"><span><i class="fa-solid ${icon}"></i></span>${esc(label)}</button>`;
   return `<div class="row between wrap hello-row"><div class="hello"><h1>${L('Bonjour', 'Hello')}${name ? ' ' + esc(name) : ''}</h1><p>${esc(fLong(d))}</p>
-      ${c.sector ? `<div class="row wrap tags"><span class="tag">${c.sector === 'S&CC EPE' ? '<i class="fa-solid fa-star premium"></i> ' : ''}${esc(sectorLabel(c.sector))}</span></div>` : ''}</div>
+      ${c.sector || c.job ? `<div class="row wrap tags">${c.sector ? `<span class="tag">${c.sector === 'S&CC EPE' ? '<i class="fa-solid fa-star premium"></i> ' : ''}${esc(sectorLabel(c.sector))}</span>` : ''}${c.job ? `<span class="tag">${esc(jobLine(c.job, c.coef, c.sex))}</span>` : ''}</div>` : ''}</div>
     <div class="quick">${quick('leaves', 'fa-umbrella-beach', L('Poser un congé', 'Book leave'))}${quick('desks', 'fa-chair', L('Plan des bureaux', 'Office map'))}${quick('report', 'fa-chart-pie', t('report'))}</div></div>
   <div class="grid-home">
     ${weekStrip(d)}
@@ -2065,10 +2205,10 @@ VIEWS.home = () => {
       ${acts.length ? `<ul class="acts">${acts.map(a => actLine(d, a)).join('')}</ul>` : `<p class="muted">${L('Aucune réunion ni activité prévue.', 'No meetings or activities.')}</p>`}
       ${DEVICE.phone && i.st === 'work' && i.e.mode !== 'remote' ? Object.keys(SITES).map(b => routeMenu(b, `${L('S’y rendre', 'Directions')} · ${L('Bâtiment', 'Building')} ${b.toUpperCase()}`)).join('') : ''}
       <div class="row wrap"><button class="btn primary" data-a="open" data-d="${d}"><i class="fa-solid fa-pen"></i> ${L('Modifier ma journée', 'Edit my day')}</button>${i.st === 'work' && h ? exportButtons(d, 'shift') : ''}</div>`, 'span2')}
-    ${card(L('À ne pas oublier', 'Coming up'), 'fa-bell', deadlines(d, bal, cet, T))}
+    ${card(L('À ne pas oublier', 'Coming up'), 'fa-bell', deadlines(d, bal, cet, T), 'span2')}
     ${card(L(`Mon mois de ${fmt(d, { month: 'long' })}`, `My ${fmt(d, { month: 'long' })}`, "My {0}", [fmt(d, { month: 'long' })]), 'fa-calendar-check', `
       <div class="mini">${mini(L('En service', 'On shift'), m.office + m.remote)}${mini(t('office'), m.office)}${mini(t('remote'), m.remote)}${mini(longLabel('cx'), m.cx)}${mini(t('rest'), m.rest)}${mini(L('Réunions et activités', 'Activities'), m.acts)}</div>
-      <p class="muted">${m.minutes ? `${hm(m.minutes)} ${L('d’amplitude planifiée', 'planned span')}` : L('Aucun horaire saisi ce mois-ci.', 'No hours entered this month.')}</p>
+      <p class="muted">${m.minutes ? `${hm(m.minutes)} ${L('de travail planifiées', 'of planned work')}` : L('Aucun horaire saisi ce mois-ci.', 'No hours entered this month.')}</p>
       <button class="link left" data-a="go" data-v="report">${L('Voir le rapport complet', 'Full report')} →</button>`)}
     ${card(L('Mes congés', 'My leave'), 'fa-umbrella-beach', `
       <p class="big">${fmtN(bal.remaining)} <span class="muted">${L('congés payés disponibles', 'paid days left')}</span></p>
@@ -2148,12 +2288,18 @@ function daySummary(d) {
     ${i.acts.length ? `<ul class="acts">${i.acts.map(a => actLine(d, a)).join('')}</ul>` : ''}
     <button class="btn primary wide" data-a="open" data-d="${d}"><i class="fa-solid ${i.kind ? 'fa-pen' : 'fa-plus'}"></i> ${i.kind ? L('Modifier ma journée', 'Edit my day') : t('plan')}</button></section>`;
 }
+/* Une date en grand à gauche ; le nom, le détail et le délai chacun sur sa ligne. */
+function noteRow(d, title, extra, past) {
+  const n = R.diff(today(), d);
+  return `<li class="${n < 0 ? 'past' : ''}"><span class="pl-date"><b>${+d.slice(8)}</b><small>${esc(dayName(R.dow(d)))}</small></span>
+    <span class="note-txt"><strong>${esc(title)}</strong>${extra ? `<em>${esc(extra)}</em>` : ''}<small>${n < 0 ? past : esc(inDays(n))}</small></span></li>`;
+}
 function monthNotes() {
   const month = S.cursor.slice(0, 7);
   const hols = Object.keys(R.holidays(+month.slice(0, 4))).filter(d => d.startsWith(month)).sort();
   const pays = payments().filter(p => p.date.startsWith(month));
-  return `${card(L('Jours fériés', 'Public holidays'), 'fa-star', hols.length ? `<ul class="plain">${hols.map(d => `<li><b>${esc(fmt(d, { weekday: 'short', day: 'numeric' }))}</b> ${esc(hName(d))}</li>`).join('')}</ul>` : `<p class="muted">${L('Aucun ce mois-ci.', 'None this month.')}</p>`)}
-    ${card(t('payday'), 'fa-circle-dollar-to-slot', pays.length ? `<ul class="plain">${pays.map(p => `<li><b>${esc(fLong(p.date))}</b> ${esc(payTitle(p))}</li>`).join('')}</ul>` : `<p class="muted">${L('Pas de calendrier de paie pour ce mois.', 'No pay calendar for this month.')}</p>`)}`;
+  return `${card(L('Jours fériés', 'Public holidays'), 'fa-star', hols.length ? `<ul class="notes">${hols.map(d => noteRow(d, hName(d), '', L('Passé', 'Past'))).join('')}</ul>` : `<p class="muted">${L('Aucun ce mois-ci.', 'None this month.')}</p>`)}
+    ${card(t('payday'), 'fa-circle-dollar-to-slot', pays.length ? `<ul class="notes">${pays.map(p => noteRow(p.date, payName(p), payBonus(p), L('Passée', 'Past'))).join('')}</ul>` : `<p class="muted">${L('Pas de calendrier de paie pour ce mois.', 'No pay calendar for this month.')}</p>`)}`;
 }
 
 function periodBanner(ws) {
@@ -2222,12 +2368,50 @@ function weekView(days) {
   }).join('')}</ol></section>`;
   return head + `<div class="timeline week"><div></div>${days.map(colHead).join('')}${hoursCol()}${days.map(d => `<div class="col">${column(d)}</div>`).join('')}</div>`;
 }
-function dayView(d) {
-  const i = dayInfo(d);
-  return `${warnBox(i.warn)}<div class="day-wrap"><div class="timeline one"><div></div>${colHead(d)}${hoursCol()}<div class="col">${column(d)}</div></div>
-    ${card(L('Programme', 'Schedule'), 'fa-list', `${i.acts.length ? `<ul class="acts">${i.acts.map(a => actLine(d, a)).join('')}</ul>` : `<p class="muted">${L('Rien de prévu.', 'Nothing planned.')}</p>`}
-      <button class="btn primary" data-a="open" data-d="${d}"><i class="fa-solid fa-plus"></i> ${esc(t('plan'))}</button>${i.st === 'work' && i.hours ? exportButtons(d, 'shift') : ''}`)}</div>`;
+/* Vue Jour : la semaine en raccourci, l'horaire en grand, puis le déroulé dans l'ordre. */
+function dayStrip(d) {
+  const ws = R.weekStart(d), td = today();
+  return `<div class="daystrip">${[0, 1, 2, 3, 4, 5, 6].map(k => {
+    const x = dayInfo(R.add(ws, k));
+    return `<button type="button" data-a="dayPick" data-d="${x.d}" class="s-${x.kind || 'none'} ${x.d === d ? 'on' : ''} ${x.d === td ? 'today' : ''}" aria-pressed="${x.d === d}" aria-label="${esc(fLong(x.d) + ', ' + kindLabel(x.kind))}">
+      <small>${esc(dayName(k))}</small><b>${+x.d.slice(8)}</b><i class="fa-solid ${x.kind ? ICON[x.kind] : 'fa-plus'}"></i></button>`;
+  }).join('')}</div>`;
 }
+function dayFlow(i) {
+  const d = i.d, h = i.st === 'work' ? i.hours : null, rows = [], allDay = [];
+  const step = (time, icon, title, sub, cls = '') => `<li class="${cls}"><time>${esc(time)}</time><span class="dot"><i class="fa-solid ${icon}"></i></span><button type="button" data-a="open" data-d="${d}"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button></li>`;
+  if (h) {
+    rows.push([h.start, 0, step(h.start, 'fa-play', L('Début de journée', 'Start of day'), t(i.kind), 'edge')]);
+    rows.push([h.end, 2, step(h.end, 'fa-flag-checkered', L('Fin de journée', 'End of day'), '', 'edge')]);
+    h.hatched.forEach(([a, b]) => rows.push([a, 1, step(a, 'fa-hourglass-half', a === h.planned[0] ? L('Arrivée tardive', 'Late arrival') : L('Départ anticipé', 'Early release'), `${a} – ${b}`, 'cut')]));
+  }
+  i.acts.forEach(a => {
+    /* Déjà montré par la ligne hachurée ci-dessus. */
+    if (h && a.reqStatus === 'approved' && (a.type === 'early' || a.type === 'late') && h.hatched.some(x => x.includes(a.start))) return;
+    const ty = TYPES[a.type] || TYPES.event;
+    const sub = [a.start && a.end ? `${a.start} – ${a.end}` : '', placeText(a), ty.cat === 'demande' ? t(a.reqStatus || 'requested') : ''].filter(Boolean).join(' · ');
+    if (a.allDay || !a.start) allDay.push(step(L('Journée', 'All day'), actIcon(a), actTitle(a), sub));
+    else rows.push([a.start, 1, step(a.start, actIcon(a), actTitle(a), sub)]);
+  });
+  rows.sort((x, y) => x[0].localeCompare(y[0]) || x[1] - y[1]);
+  const all = allDay.join('') + rows.map(r => r[2]).join('');
+  return all ? `<ol class="flow">${all}</ol>` : `<p class="muted">${L('Rien de prévu.', 'Nothing planned.')}</p>`;
+}
+function dayView(d) {
+  const i = dayInfo(d), h = i.st === 'work' ? i.hours : null, r = R.rhythmFor(d, cfg());
+  const title = h ? '' : i.hol && i.st !== 'work' ? i.hol : i.st === 'work' ? L('Horaire à préciser', 'Hours to set') : kindLabel(i.kind);
+  return `${dayStrip(d)}<div class="day-wrap">
+    <section class="card day-hero s-${i.kind || 'none'}">
+      <div class="row between wrap">${chip(i) || `<span class="muted">${esc(kindLabel(''))}</span>`}<span class="tag">${t('week')} ${r.week} · ${typeLabel(r.type)}</span></div>
+      ${h ? `<div class="hero-stats"><div><small>${L('Début', 'Start')}</small><b>${h.start}</b></div><div><small>${L('Fin', 'End')}</small><b>${h.end}</b></div><div class="net"><small>${L('Travaillé', 'Worked')}</small><b>${hm(span(h))}</b></div></div>`
+        : `<p class="big">${esc(title)}</p>`}
+      ${i.pay ? `<p class="muted"><i class="fa-solid fa-circle-dollar-to-slot"></i> ${esc(payTitle(i.pay))}</p>` : ''}${i.hol && i.st === 'work' ? `<p class="hol">${esc(i.hol)}</p>` : ''}${warnBox(i.warn)}
+      <button class="btn primary wide" data-a="open" data-d="${d}"><i class="fa-solid ${i.kind ? 'fa-pen' : 'fa-plus'}"></i> ${i.kind ? L('Modifier ma journée', 'Edit my day') : t('plan')}</button>
+      ${h ? `<div class="row wrap">${exportButtons(d, 'shift')}</div>` : ''}
+    </section>
+    ${card(L('Déroulé de la journée', 'Day timeline'), 'fa-list', dayFlow(i))}</div>`;
+}
+A.dayPick = el => { S.cursor = el.dataset.d; render(); };
 
 A.calView = el => { S.cal = el.dataset.v; render(); };
 A.nav = el => {
@@ -2639,7 +2823,7 @@ function c4Body(T, x, bal) {
     <li>${ok(x.longest >= 10)} ${L(`10 congés payés acquis d’affilée entre le 1er mai et le 31 octobre ${T} (actuel : ${x.longest})`, `10 consecutive paid days between 1 May and 31 October ${T} (now: ${x.longest})`, "10 consecutive paid days between 1 May and 31 October {0} (now: {1})", [T, x.longest])}</li>
     <li>${ok(x.atOct31 >= 8)} ${L(`Solde au 31 octobre : ${fmtN(x.atOct31)} (8 ou 9 → 1 C4 ; 10 et plus → 2 C4)`, `Balance on 31 October: ${fmtN(x.atOct31)} (8–9 → 1 C4; 10+ → 2)`, "Balance on 31 October: {0} (8–9 → 1 C4; 10+ → 2)", [fmtN(x.atOct31)])}</li>
     <li>${ok(x.potential && x.winter >= need)} ${L(`Congés payés entre le 1er novembre et le 30 avril : ${x.winter} (3 pour 1 jour C4, 5 pour 2)`, `Paid days between 1 November and 30 April: ${x.winter} (3 for 1 C4, 5 for 2)`, "Paid days between 1 November and 30 April: {0} (3 for 1 C4, 5 for 2)", [x.winter])}</li>
-    <li>${ok(x.conv)} ${x.win ? L(`3e C4 (conventionnel) : congé principal d’au moins 10 jours hors du ${dm(x.win[0])} au ${dm(x.win[1])}`, `3rd C4: main leave of 10+ days outside ${dm(x.win[0])} → ${dm(x.win[1])}`, "3rd C4: main leave of 10+ days outside {0} → {1}", [dm(x.win[0]), dm(x.win[1])]) : L('3e C4 : dates de la période non communiquées pour cette année (à saisir dans « Ma situation »).', '3rd C4: window not published for this year (set it in “My situation”).')}</li></ul>
+    <li>${ok(x.conv)} ${x.win ? L(`3e C4 (conventionnel) : congé principal d’au moins 10 jours hors du ${dm(x.win[0])} au ${dm(x.win[1])}`, `3rd C4: main leave of 10+ days outside ${dm(x.win[0])} → ${dm(x.win[1])}`, "3rd C4: main leave of 10+ days outside {0} → {1}", [dm(x.win[0]), dm(x.win[1])]) : L('3e C4 : dates de la période non communiquées pour cette année.', '3rd C4: window not published for this year.')}</li></ul>
     <p><b>${L('Acquis', 'Earned')}${colon()}${x.total}</b> (${x.legal} ${L('légaux', 'statutory')} + ${x.conv} ${L('conventionnel', 'company')}) · ${L('pris', 'used')}${colon()}${x.used} · ${L('à prendre avant le', 'take before')} ${esc(fFull(x.deadline))}</p>
     ${x.potential > x.legal ? `<p class="alert tip"><i class="fa-solid fa-lightbulb"></i><span>${L(`Posez encore ${need - x.winter} congé(s) payé(s) entre novembre et avril pour obtenir ${x.potential} C4 légaux.`, `Book ${need - x.winter} more paid days between November and April to earn ${x.potential} statutory C4.`, "Book {0} more paid days between November and April to earn {1} statutory C4.", [need - x.winter, x.potential])}</span></p>` : ''}
     <p class="muted">${L('Calcul prévisionnel : les droits se figent au 31 octobre et la paie fait foi.', 'Estimate: rights are fixed on 31 October; payroll is authoritative.')}</p>`;
@@ -2681,6 +2865,13 @@ function rulesCard() {
       L('Congé principal d’été : 10 à 20 jours entre le 1er mai et le 31 octobre ; anticipation possible dès la 1re semaine d’avril.', 'Main summer leave: 10 to 20 days between 1 May and 31 October; it can start as early as the first week of April.'),
       L('Priorité en cas de conflit : enfants scolarisés de moins de 16 ans (vacances scolaires), puis ancienneté. Conjoints ou pacsés de l’entreprise : congé simultané.', 'If dates clash: school-age children under 16 (school holidays) come first, then seniority. Partners who both work here can take leave together.'),
       L('Dates non modifiables dans le mois avant le départ, sauf circonstances exceptionnelles.', 'Dates cannot change in the month before you leave, except in exceptional circumstances.')]],
+    [L('Jours de fractionnement (C4)', 'Split-leave days (C4)'), [
+      L('Congé principal : au moins 10 jours d’affilée entre le 1er mai et le 31 octobre.', 'Main leave: at least 10 days in a row between 1 May and 31 October.'),
+      L('Solde au 31 octobre de 8 ou 9 jours : 1 C4 ; de 10 jours ou plus : 2 C4.', 'Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.'),
+      L('Entre le 1er novembre et le 30 avril, avoir pris 3 jours pour poser 1 C4, 5 jours pour en poser 2.', 'Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.'),
+      L('3e C4 : congé principal de 10 jours à 4 semaines hors de la période d’exclusion de l’été.', '3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.'),
+      L('Le reliquat de 4 semaines se pose avant les C4 légaux.', 'Book the remaining 4 weeks before the statutory C4.'),
+      L('C4 à prendre avant le 31 mai suivant, sauf à partir de 55 ans (versement au CET possible).', 'Take C4 before the following 31 May; from age 55 they can go to the CET.')]],
     [t('remote'), [
       L('10 jours maximum par mois civil pour un temps plein, avec l’accord de la hiérarchie.', 'Up to 10 days per calendar month for full time, with your manager’s approval.'),
       L('Situations particulières (grossesse dès le 5e mois, handicap, aidant, PMA) : courriel au responsable avec justificatifs.', 'Special situations (pregnancy from month 5, disability, carer, fertility treatment): email your manager with supporting documents.')]]
@@ -2802,71 +2993,165 @@ SETTINGS.officeSet = () => {
     <p class="muted">${L('Vos changements sont publiés pour tous les utilisateurs.', 'Your changes are published to everyone.')}</p>`) : ''}`;
 };
 
+/* Quatre onglets plutôt qu'une seule longue page. */
+const SIT_TABS = () => [['me', 'fa-id-badge', L('Moi', 'Me')], ['rhythm', 'fa-shuffle', L('Rythme', 'Pattern')], ['leave', 'fa-umbrella-beach', t('leaves')], ['pay', 'fa-circle-dollar-to-slot', L('Paie', 'Pay')]];
+A.sitTab = el => { S.extra.sitTab = el.dataset.k; render(); window.scrollTo(0, 0); };
 VIEWS.situation = () => {
-  const c = cfg(), td = today(), T = R.takingYear(td);
+  const c = cfg();
   const check = (k, label) => `<label class="check"><input type="checkbox" data-c="set" data-k="${k}" ${c[k] ? 'checked' : ''}> ${label}</label>`;
-  const num = (map, label, hint) => `<label>${label}<input type="number" min="0" step="0.5" data-c="yearNum" data-k="${map}" data-y="${T}" value="${(c[map] || {})[T] ?? ''}" placeholder="${hint}"></label>`;
   const now = currentPeriod(c.periods);
-  const win = (c.c4Windows || {})[T] || R.C4_WINDOWS[T] || ['', ''];
-  return `<div class="row between wrap"><h1>${esc(t('situation'))}</h1><button class="btn small" data-a="onbStart"><i class="fa-solid fa-wand-magic-sparkles"></i> ${L('Refaire l’assistant de départ', 'Run setup again')}</button></div>
+  const tab = S.extra.sitTab || 'me';
+  const panes = {
+    me: () => `
   ${card(L('Moi', 'Me'), 'fa-user', `
     <label>${L('Nom', 'Name')}<input type="text" data-c="set" data-k="name" value="${esc(userName())}"></label>
+    <p class="field">${L('Sexe', 'Sex')}</p>${chips('sex', SEXES(), c.sex)}
     <p class="field">${L('Secteur d’activité', 'Activity sector')}</p>
     ${sectorPicker('sector', c.sector, `<input type="text" data-c="set" data-k="sectorDetail" value="${esc(c.sectorDetail)}">`)}`)}
   ${card(L('Mon contrat', 'My contract'), 'fa-file-signature', `
+    <p class="field">${L('Statut / poste occupé', 'Job title')}</p>${jobPicker('job', 'coef', c.job, c.coef, c.sex)}
     <p class="field">${L('Type de contrat', 'Contract type')}</p>${chips('contractType', CONTRACTS(), c.contractType)}
     <p class="field">${L('Temps de travail', 'Working time')}</p>${chips('workTime', WORKTIMES(), now.mode === 'part' ? 'part' : 'full')}
     ${now.mode === 'part' ? `<p class="field">${L('Jours travaillés par semaine', 'Days worked a week')}</p>${chips('partDays', DAY_COUNTS, now.days || 4)}` : ''}
     <label>${L('Date de début du contrat', 'Contract start date')}<input type="date" data-c="set" data-k="contractStart" value="${c.contractStart}"></label>
-    <div class="row wrap">${check('senior55', L('55 ans ou plus', '55 or older'))}${check('carriedOver', L('Congés reportés (natif DOM-TOM ou hors UE, RU compris)', 'Leave carried over (overseas / non-EU)'))}</div>`)}
+    <p class="seniority"><i class="fa-solid fa-award"></i> ${esc(seniorityText(c.contractStart))}</p>
+    <div class="row wrap">${check('senior55', L('55 ans ou plus', '55 or older'))}${check('carriedOver', L('Congés reportés (natif DOM-TOM ou hors UE, RU compris)', 'Leave carried over (overseas / non-EU)'))}</div>`)}`,
+    rhythm: () => `
   ${rhythmCard(now)}
   ${changeCard(now)}
   ${specialCard()}
   ${card(L('Télétravail', 'Remote work'), 'fa-house-laptop', `
     <label>${L('Maximum de jours par mois (10 à temps plein, au prorata sinon)', 'Maximum days per month (10 for full time, pro rata otherwise)')}<input type="number" min="0" max="31" data-c="set" data-k="ttQuota" value="${c.ttQuota}"></label>
     ${check('ttSpecial', L('J’ai une situation particulière déclarée à mon responsable : ne plus me poser la question', 'I have declared a special situation to my manager: stop asking'))}
-    <p class="muted">${L('Inutile de préciser laquelle : aucune donnée de santé n’est enregistrée.', 'No need to say which: no health data is stored.')}</p>`)}
-  ${card(L(`Mes congés — période ${T}/${T + 1}`, `My leave — ${T}/${T + 1}`, "My leave — {0}/{1}", [T, T + 1]), 'fa-umbrella-beach', `
-    <div class="row two">${num('manualCx', L('Congés payés déjà pris, non saisis au calendrier', 'Paid days taken, not in calendar'), '0')}${num('manualC4', L('Jours C4 déjà pris, non saisis', 'C4 taken, not in calendar'), '0')}</div>
-    ${num('acquiredOverride', L('Congés payés acquis selon mon bulletin de paie (laisser vide = calcul automatique)', 'Paid days acquired per payslip (empty = computed)'), String(R.acquired(T, { ...c, acquiredOverride: {} })))}
-    <label>${L('Période d’été exclue pour le 3e C4', 'Summer window excluded for 3rd C4')} ${T}</label><div class="row two"><input type="date" data-c="c4win" data-i="0" data-y="${T}" value="${win[0] ? T + '-' + win[0] : ''}"><input type="date" data-c="c4win" data-i="1" data-y="${T}" value="${win[1] ? T + '-' + win[1] : ''}"></div>`)}
-  ${payCard()}`;
+    <p class="muted">${L('Inutile de préciser laquelle : aucune donnée de santé n’est enregistrée.', 'No need to say which: no health data is stored.')}</p>`)}`,
+    leave: leaveCard,
+    pay: payCard
+  };
+  return `<div class="sit"><div class="row between wrap"><h1>${esc(t('situation'))}</h1><button class="btn small" data-a="onbStart"><i class="fa-solid fa-wand-magic-sparkles"></i> ${L('Refaire l’assistant de départ', 'Run setup again')}</button></div>
+  <nav class="sit-tabs">${SIT_TABS().map(([k, i, label]) => `<button type="button" data-a="sitTab" data-k="${k}" class="${tab === k ? 'on' : ''}" aria-pressed="${tab === k}"><i class="fa-solid ${i}"></i><span>${esc(label)}</span></button>`).join('')}</nav>
+  ${panes[tab]()}</div>`;
 };
 C.yearNum = el => { const m = cfg()[el.dataset.k] = cfg()[el.dataset.k] || {}; if (el.value === '') delete m[el.dataset.y]; else m[el.dataset.y] = Math.max(0, +el.value); commit(); };
-C.c4win = el => {
-  const y = el.dataset.y, w = [...((cfg().c4Windows || {})[y] || R.C4_WINDOWS[y] || ['', ''])];
-  w[+el.dataset.i] = el.value.slice(5);
-  cfg().c4Windows = { ...cfg().c4Windows, [y]: w }; if (!w[0] && !w[1]) delete cfg().c4Windows[y]; commit();
-};
 /* ---- Rythme actuel, changements et semaines spéciales ---- */
+function weekAhead() {
+  const ws = R.weekStart(today());
+  return `<ol class="weeks">${[0, 1, 2, 3, 4, 5].map(n => {
+    const d = R.add(ws, 7 * n), r = R.rhythmFor(d, cfg());
+    return `<li class="h${r.type} ${n ? '' : 'cur'}"><small>${t('wk')} ${r.week}</small><b>${typeLabel(r.type)}</b><em>${esc(fShort(d))}</em>${r.special ? '<i class="fa-solid fa-bolt"></i>' : ''}</li>`;
+  }).join('')}</ol>`;
+}
 function rhythmCard(now) {
   const r = R.rhythmFor(today(), cfg());
   return card(L('Mon rythme actuel', 'My current pattern'), 'fa-shuffle', `
+    <div class="rhythm-hero h${r.type}"><b>${typeLabel(r.type)}</b><div><strong>${L(`Cette semaine (n° ${r.week})`, `This week (no. ${r.week})`, "This week (no. {0})", [r.week])}</strong><span>${L(`${r.workdays} jours de travail · ${r.restCount} repos`, `${r.workdays} working days · ${r.restCount} rest days`, "{0} working days · {1} rest days", [r.workdays, r.restCount])}</span></div></div>
     ${now.mode === 'part' ? `<p><b>${periodTitle(now)}</b> · ${periodDetail(now)}</p><p class="muted">${L('À temps partiel, une semaine de congé décompte 5 jours, comme à temps plein.', 'Part time: a week of leave counts 5 days, like full time.')}</p>`
-      : `${chips('rhythmMode', MODES(), now.mode)}${now.mode === 'alt' ? altRecap('parity', now.parity31) : `<p class="muted">${L(`Cette semaine (n° ${r.week}) : <b>${typeLabel(r.type)}</b>`, `This week (no. ${r.week}): <b>${typeLabel(r.type)}</b>`, "This week (no. {0}): <b>{1}</b>", [r.week, typeLabel(r.type)])}</p>`}`}
+      : `<div class="modes">${chips('rhythmMode', MODES(), now.mode)}</div>${now.mode === 'alt' ? altRecap('parity', now.parity31) : ''}`}
+    <p class="field">${L('Les six prochaines semaines', 'Next six weeks')}</p>${weekAhead()}
     <p class="muted">${L('Seul le dimanche est fixe. Vos autres repos se saisissent au jour le jour : dès que vos jours de travail de la semaine sont remplis, le reste passe en repos.', 'Only Sunday is fixed. Once your working days of the week are filled, the rest becomes rest.')}</p>`);
 }
 function changeCard(now) {
   const list = cfg().periods.map((p, i) => ({ p, i })).sort((a, b) => a.p.from.localeCompare(b.p.from)), n = S.extra.change;
   const when = p => p === now ? L('En cours', 'Current') : p.from > today() ? L('À venir', 'Upcoming') : L('Passé', 'Past');
   return card(L('Changement de rythme', 'Pattern change'), 'fa-timeline', `
-    <ol class="timeline">${list.map(({ p, i }) => `<li class="${p === now ? 'tl-now' : p.from > today() ? 'tl-next' : 'tl-past'}"><div class="grow"><small>${when(p)} · ${L('depuis le', 'from')} ${esc(fFull(p.from))}</small><b>${esc(periodTitle(p))}</b><span>${esc(periodDetail(p))}</span></div>
+    <ol class="hist">${list.map(({ p, i }) => `<li class="${p === now ? 'tl-now' : p.from > today() ? 'tl-next' : 'tl-past'}">
+      <span class="hist-date"><b>${+p.from.slice(8)}</b><small>${esc(fmt(p.from, { month: 'short' }))}</small><small>${p.from.slice(0, 4)}</small></span>
+      <div class="grow"><em>${when(p)}</em><b>${esc(periodTitle(p))}</b><span>${esc(periodDetail(p))}</span></div>
       ${list.length > 1 ? `<button class="icon-btn" data-a="periodDel" data-i="${i}" aria-label="${t('del')}"><i class="fa-solid fa-trash"></i></button>` : ''}</li>`).join('')}</ol>
     ${n ? `<div class="period">
         <label>${L('À partir de la semaine du', 'From the week of')}<input type="date" id="newFrom" value="${esc(n.from)}" data-c="changeFrom"></label>
         ${chips('changeMode', [...MODES(), ['part', L('Temps partiel', 'Part time')]], n.mode)}
         ${n.mode === 'alt' ? altRecap('changeParity', n.parity) : ''}${n.mode === 'part' ? `<p class="field">${L('Jours travaillés par semaine', 'Days worked a week')}</p>${chips('changeDays', DAY_COUNTS, n.days)}` : ''}
         <div class="row end"><button class="btn" data-a="changeCancel">${t('cancel')}</button><button class="btn primary" data-a="changeSave">${t('save')}</button></div></div>`
-      : `<button class="btn" data-a="changeOpen"><i class="fa-solid fa-plus"></i> ${L('Prévoir un changement', 'Plan a change')}</button>`}`);
+      : `<button class="btn ghost" data-a="changeOpen"><i class="fa-solid fa-plus"></i> ${L('Prévoir un changement', 'Plan a change')}</button>`}`);
 }
 function specialCard() {
-  const c = cfg();
+  const c = cfg(), td = today();
+  const list = c.specials.map((s, i) => ({ s, i })).sort((a, b) => a.s.from.localeCompare(b.s.from));
   return card(L('Semaines spéciales en 39h', 'Special 39h weeks'), 'fa-bolt', `
-    <div class="dates"><label>${L('Du', 'From')}<input type="date" id="spFrom"></label><label>${L('Au', 'To')}<input type="date" id="spTo"></label></div>
-    <button class="btn" data-a="specialAdd"><i class="fa-solid fa-plus"></i> ${t('add')}</button>
-    ${c.specials.map((s, i) => `<div class="row between special"><span>${esc(fFull(s.from))} → ${esc(fFull(s.to))}</span><button class="icon-btn" data-a="specialDel" data-i="${i}" aria-label="${t('del')}"><i class="fa-solid fa-trash"></i></button></div>`).join('')}`);
+    <div class="sp-form"><label>${L('Du', 'From')}<input type="date" id="spFrom"></label><label>${L('Au', 'To')}<input type="date" id="spTo"></label><button class="btn primary" data-a="specialAdd"><i class="fa-solid fa-plus"></i> ${t('add')}</button></div>
+    ${list.length ? `<ul class="sp-list">${list.map(({ s, i }) => {
+      const nums = [];
+      for (let w = R.weekStart(s.from); w <= s.to && nums.length < 60; w = R.add(w, 7)) nums.push(R.weekInfo(w).week);
+      return `<li class="${s.to < td ? 'past' : ''}"><div class="grow"><b>${esc(fShort(s.from))} → ${esc(fShort(s.to))} ${s.to.slice(0, 4)}</b><span>${nums.slice(0, 8).map(n => `<i>${t('wk')} ${n}</i>`).join('')}${nums.length > 8 ? `<i>+${nums.length - 8}</i>` : ''}</span></div><button class="icon-btn" data-a="specialDel" data-i="${i}" aria-label="${t('del')}"><i class="fa-solid fa-trash"></i></button></li>`;
+    }).join('')}</ul>` : `<p class="muted">${L('Aucune semaine spéciale enregistrée.', 'No special week saved.')}</p>`}`);
 }
+
+/* ---- Mes congés : on touche les jours dans un calendrier de juin à mai ---- */
+const c4Windows = T => R.C4_WINDOWS[T] || (cfg().c4Windows || {})[T] || null;
+const periodStart = T => R.mk(T, 6, 1);
+function pickState() {
+  const td = today(), P = S.extra.pick || (S.extra.pick = { T: R.takingYear(td), month: td.slice(0, 7) + '-01', mode: 'cx' });
+  const first = periodStart(P.T), last = R.mk(P.T + 1, 5, 1);
+  if (P.month < first) P.month = first;
+  if (P.month > last) P.month = last;
+  return P;
+}
+function miniMonth(first, P) {
+  const td = today(), win = c4Windows(P.T), last = R.add(R.addMonths(first, 1), -1);
+  const a = win && `${P.T}-${win[0]}`, b = win && `${P.T}-${win[1]}`;
+  let cells = [0, 1, 2, 3, 4, 5, 6].map(i => `<span class="pd-h">${esc(dayName(i).slice(0, 2))}</span>`).join('') + '<span></span>'.repeat(R.dow(first));
+  for (let d = first; d <= last; d = R.add(d, 1)) {
+    const e = S.data[d] || {}, st = e.status && e.state !== 'rejected' ? e.status : '';
+    const leave = R.LEAVE.includes(st), hol = R.holiday(d), sun = R.dow(d) === 0;
+    const bad = leave && R.warningsFor(d, S.data, cfg()).length;
+    const cls = [leave ? 'leave s-' + st : st === 'work' ? 'busy' : '', hol ? 'ferie' : '', sun ? 'sun' : '', a && d >= a && d <= b ? 'excl' : '', d === td ? 'today' : '', bad ? 'bad' : ''].join(' ');
+    cells += `<button type="button" class="${cls}" data-a="pickDay" data-d="${d}" ${sun && !leave ? 'disabled' : ''} aria-pressed="${leave}" aria-label="${esc(fLong(d) + (leave ? ', ' + longLabel(st) : hol ? ', ' + hName(d) : ''))}">${+d.slice(8)}</button>`;
+  }
+  return `<div class="pm"><h4>${esc(monthName(first))}</h4><div class="pm-grid">${cells}</div></div>`;
+}
+function leaveCard() {
+  const c = cfg(), P = pickState(), T = P.T, win = c4Windows(T);
+  const bal = R.balance(T, S.data, c), c4 = R.c4(T, S.data, c);
+  const months = [...Array(12)].map((_, k) => R.addMonths(periodStart(T), k));
+  const count = m => Object.keys(S.data).filter(d => d.startsWith(m.slice(0, 7)) && R.isLeave(d, S.data) && ['cx', 'c4'].includes(S.data[d].status)).length;
+  const start = Math.min(months.indexOf(P.month), 10);
+  const num = (map, label, hint) => `<label>${label}<input type="number" min="0" step="0.5" data-c="yearNum" data-k="${map}" data-y="${T}" value="${(c[map] || {})[T] ?? ''}" placeholder="${hint}"></label>`;
+  const warns = R.allWarnings(S.data, c, periodStart(T)).filter(w => w.date < periodStart(T + 1));
+  const range = w => `${esc(fShort(`${T}-${w[0]}`))} → ${esc(fShort(`${T}-${w[1]}`))}`;
+  return card(L(`Mes congés — période ${T}/${T + 1}`, `My leave — ${T}/${T + 1}`, "My leave — {0}/{1}", [T, T + 1]), 'fa-umbrella-beach', `
+    <div class="row between"><button class="icon-btn" data-a="pickYear" data-n="-1" aria-label="${L('Période précédente', 'Previous period')}"><i class="fa-solid fa-angles-left"></i></button><strong>${L('Juin', 'June')} ${T} → ${L('mai', 'May')} ${T + 1}</strong><button class="icon-btn" data-a="pickYear" data-n="1" aria-label="${L('Période suivante', 'Next period')}"><i class="fa-solid fa-angles-right"></i></button></div>
+    <div class="mini pick-sum"><div><b>${fmtN(bal.remaining)}</b><small>${L('congés payés restants', 'paid days left')}</small></div><div><b>${fmtN(bal.taken)}</b><small>${L('posés ou pris', 'booked or taken')}</small></div><div><b>${c4.remaining} / ${c4.total}</b><small>${L('C4 restants / acquis', 'C4 left / earned')}</small></div></div>
+    <p class="field">${L('Je touche les jours pour poser', 'Tap days to book')}</p>${chips('pickMode', [['cx', longLabel('cx')], ['c4', 'C4']], P.mode)}
+    <div class="pm-months">${months.map(m => `<button type="button" data-a="pickMonth" data-m="${m}" class="${m === P.month ? 'on' : ''}">${esc(fmt(m, { month: 'short' }))}${count(m) ? `<b>${count(m)}</b>` : ''}</button>`).join('')}</div>
+    <div class="row between"><button class="btn small" data-a="pickStep" data-n="-1" ${months.indexOf(P.month) === 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> ${L('Précédent', 'Previous')}</button><button class="btn small" data-a="pickStep" data-n="1" ${months.indexOf(P.month) === 11 ? 'disabled' : ''}>${L('Suivant', 'Next')} <i class="fa-solid fa-chevron-right"></i></button></div>
+    <div class="pm-row" data-pos="${months.indexOf(P.month) - start}">${months.slice(start, start + 2).map(m => miniMonth(m, P)).join('')}</div>
+    <ul class="pm-key"><li><i class="k-cx"></i>${longLabel('cx')}</li><li><i class="k-c4"></i>C4</li><li><i class="k-fc"></i>${t('fc')}</li><li><i class="k-excl"></i>${L('Période d’exclusion du 3e C4', '3rd C4 excluded window')}</li><li><i class="k-ferie"></i>${t('holidays')}</li></ul>
+    <div class="excl-box"><i class="fa-solid fa-lock"></i><div>${win
+      ? `<p><b>${L('Période d’exclusion', 'Excluded window')}${colon()}${range(win)}</b></p><p>${L('Elle est fixée par la règle et ne se modifie pas. Des congés épars y restent possibles : seul un congé principal de 10 jours d’affilée posé dedans ne compte pas pour le 3e C4.', 'Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.')}</p>`
+      : `<p>${L('Les dates d’exclusion de cette période ne sont pas encore communiquées.', 'The excluded dates for this period are not published yet.')}</p>`}</div></div>
+    ${warns.length ? `<div class="alert bad"><i class="fa-solid fa-triangle-exclamation"></i><div>${warns.slice(0, 4).map(w => `<p><b>${esc(fShort(w.date))}</b> : ${w.codes.map(k => esc(WARN[k]())).join(' ')}</p>`).join('')}</div></div>` : ''}
+    <details class="more"><summary>${L('Jours pris sans date et bulletin de paie', 'Undated days and payslip')}</summary>
+      <div class="row two">${num('manualCx', L('Congés payés déjà pris, non saisis au calendrier', 'Paid days taken, not in calendar'), '0')}${num('manualC4', L('Jours C4 déjà pris, non saisis', 'C4 taken, not in calendar'), '0')}</div>
+      ${num('acquiredOverride', L('Congés payés acquis selon mon bulletin de paie (laisser vide = calcul automatique)', 'Paid days acquired per payslip (empty = computed)'), String(R.acquired(T, { ...c, acquiredOverride: {} })))}</details>`);
+}
+A.pickYear = el => { const P = pickState(), td = today(); P.T = Math.min(R.takingYear(td) + 2, Math.max(R.takingYear(cfg().contractStart), P.T + +el.dataset.n)); P.month = P.T === R.takingYear(td) ? td.slice(0, 7) + '-01' : periodStart(P.T); render(); };
+A.pickMode = el => { pickState().mode = el.dataset.v; render(); };
+A.pickMonth = el => { pickState().month = el.dataset.m; render(); };
+A.pickStep = el => { const P = pickState(); P.month = R.addMonths(P.month, +el.dataset.n); render(); };
+function clearDay(d) {
+  const acts = S.data[d].activities || [];
+  if (acts.length) S.data[d] = { activities: acts }; else delete S.data[d];
+}
+A.pickDay = async el => {
+  const d = el.dataset.d, P = pickState(), old = S.data[d] || {}, c = cfg();
+  if (old.status && R.LEAVE.includes(old.status) && old.state !== 'rejected') {
+    if (old.state === 'approved' && !await confirmBox(L('Retirer ce congé validé ?', 'Remove this approved leave?'), fFull(d), t('del'), 'danger')) return;
+    clearDay(d); return commit();
+  }
+  if (R.dow(d) === 0) return;
+  const holidayDay = !!R.holiday(d), status = holidayDay ? 'fc' : P.mode;
+  if (status === 'c4' && R.c4(R.takingYear(d), S.data, c).remaining < 1) return toast(L('Aucun jour C4 disponible sur cette période.', 'No C4 day available for this period.'), true);
+  if (['work', 'sick', 'stop'].includes(old.status) && !await confirmBox(L('Remplacer cette journée ?', 'Replace this day?'), `${fFull(d)} · ${t(old.status)}`, L('Remplacer', 'Replace'))) return;
+  S.data[d] = { activities: old.activities || [], status, state: d < today() ? 'approved' : 'tosend' };
+  commit();
+  if (holidayDay) toast(L('Férié chômé posé : ajoutez un congé payé le lendemain.', '“Holiday off” booked: add paid leave the next day.'));
+  else if (status === 'cx' && R.balance(R.takingYear(d), S.data, c).remaining < 0) toast(L('Attention : vous dépassez votre solde de congés payés.', 'Careful: you are over your paid leave balance.'), true);
+};
+
 A.sector = el => { cfg().sector = el.dataset.v; if (el.dataset.v !== 'A&S') cfg().sectorDetail = ''; commit(); };
+A.sex = el => { cfg().sex = el.dataset.v; commit(); };
+A.job = el => { const c = cfg(), v = el.dataset.v, list = jobCoefs(v); c.job = v; c.coef = list.length === 1 ? list[0] : list.includes(c.coef) ? c.coef : ''; commit(); };
+A.coef = el => { cfg().coef = el.dataset.v; commit(); };
 A.contractType = el => { cfg().contractType = el.dataset.v; cfg().intern = el.dataset.v === 'stage'; commit(); };
 const quotaToast = () => toast(L(`Quota de télétravail ajusté au prorata : ${cfg().ttQuota} jours par mois.`, `Remote quota adjusted pro rata: ${cfg().ttQuota} days a month.`, "Remote quota adjusted pro rata: {0} days a month.", [cfg().ttQuota]));
 A.workTime = el => { const before = cfg().ttQuota; setWorkTime(cfg(), el.dataset.v); commit(); if (cfg().ttQuota !== before) quotaToast(); };
@@ -3012,7 +3297,7 @@ VIEWS.report = () => {
     <div class="alert tip summary"><i class="fa-solid fa-circle-info"></i><div><p><span class="print-only">${esc(r.label)} — ${esc([userName(), cfg().sector && sectorLabel(cfg().sector)].filter(Boolean).join(' · '))}<br></span>${summary}</p></div></div>
     <div class="kpis">
       ${kpi('fa-briefcase', onShift, L('En service', 'On shift'))}
-      ${kpi('fa-clock', Math.round(s.minutes / 60) + ' h', L('Amplitude horaire', 'Hours on site'), s.shiftDays ? L(`${hm(Math.round(s.minutes / s.shiftDays))} par jour`, `${hm(Math.round(s.minutes / s.shiftDays))} a day`, "{0} a day", [hm(Math.round(s.minutes / s.shiftDays))]) : '')}
+      ${kpi('fa-clock', Math.round(s.minutes / 60) + ' h', L('Heures travaillées', 'Hours worked'), s.shiftDays ? L(`${hm(Math.round(s.minutes / s.shiftDays))} par jour`, `${hm(Math.round(s.minutes / s.shiftDays))} a day`, "{0} a day", [hm(Math.round(s.minutes / s.shiftDays))]) : '')}
       ${kpi('fa-building', s.office, t('office'))}
       ${kpi('fa-house-laptop', r.step === 1 ? `${s.remote}/${c.ttQuota}` : s.remote, t('remote'), onShift ? `${Math.round(s.remote / onShift * 100)} %` : '')}
       ${kpi('fa-couch', s.rest, t('rest'))}
@@ -3334,6 +3619,9 @@ VIEWS.desks = () => {
   }
   return `<div class="row between wrap"><h1>${esc(t('desks'))}</h1>
     ${canEditSeats() && !EDITOR ? `<button class="btn ${edit ? 'primary' : ''}" data-a="${edit ? 'editDone' : 'editSeats'}"><i class="fa-solid ${edit ? 'fa-check' : 'fa-pen-ruler'}"></i> ${edit ? L('Terminer', 'Done') : L('Mode édition', 'Edit mode')}</button>` : ''}</div>
+  ${edit ? card(L('Fichier pour GitHub', 'File for GitHub'), 'fa-file-arrow-down', `
+    <button class="btn primary wide" data-a="seatsExport"><i class="fa-solid fa-download"></i> ${L('Télécharger contenu.js', 'Download contenu.js')}</button>
+    <p class="muted">${L('Déposez-le sur GitHub à côté de index.html. Après chaque modification, téléchargez-le de nouveau et remplacez l’ancien.', 'Upload it to GitHub next to index.html. After each change, download it again and replace the old one.')}</p>`) : ''}
   ${edit ? '' : siteCard()}
   ${card(edit ? L('Places et zones', 'Seats and zones') : L('Où est ma place ?', 'Where is my desk?'), edit ? 'fa-pen-ruler' : 'fa-location-dot', `
     ${tools}
@@ -3744,7 +4032,7 @@ let onb = null;
 function startOnboarding() {
   const c = cfg(), T = R.takingYear(today()), known = c.onboarded || Object.keys(S.data).length > 0, now = currentPeriod(c.periods);
   onb = {
-    step: 0, name: userName(), sector: c.sector, detail: c.sectorDetail,
+    step: 0, name: userName(), sex: c.sex, job: c.job, coef: c.coef, sector: c.sector, detail: c.sectorDetail,
     contract: known ? c.contractStart : '', type: c.contractType, senior55: c.senior55,
     work: now.mode === 'part' ? 'part' : 'full', days: now.days || 4,
     mode: known && now.mode !== 'part' ? now.mode : '', parity: known && now.mode === 'alt' ? now.parity31 : '',
@@ -3766,6 +4054,7 @@ function readOnb() {
 function onbSettings() {
   const c = clean(cfg()), T = R.takingYear(today());
   c.name = String(onb.name).trim().slice(0, 60);
+  c.sex = onb.sex; c.job = onb.job; c.coef = onb.coef;
   c.sector = onb.sector; c.sectorDetail = onb.sector === 'A&S' ? String(onb.detail).trim().slice(0, 60) : '';
   if (onb.contract) c.contractStart = onb.contract;
   c.contractType = onb.type; c.intern = onb.type === 'stage'; c.senior55 = onb.senior55;
@@ -3797,12 +4086,15 @@ function onbDays(settings) {
 const ONB_STEPS = [
   () => `<h2>${L('Bienvenue ! Faisons connaissance', 'Welcome! Let’s get to know you')}</h2>
     <label>${L('Quel est votre nom ?', 'What is your name?')}<input type="text" data-o="name" value="${esc(onb.name)}" autocomplete="name" placeholder="${L('Prénom Nom', 'First and last name')}"></label>
+    <p class="field">${L('Sexe', 'Sex')}</p>${chips('onbPick', SEXES(), onb.sex, 'data-k="sex"')}
     <p class="field">${L('Votre secteur d’activité', 'Your activity sector')}</p>
     ${sectorPicker('onbSector', onb.sector, `<input type="text" data-o="detail" value="${esc(onb.detail)}">`)}`,
   () => `<h2>${L('Votre contrat', 'Your contract')}</h2>
+    <p class="field">${L('Statut / poste occupé', 'Job title')}</p>${jobPicker('onbJob', 'onbCoef', onb.job, onb.coef, onb.sex)}
     <p class="field">${L('Type de contrat', 'Contract type')}</p>${chips('onbPick', CONTRACTS(), onb.type, 'data-k="type"')}
     <p class="field">${L('Temps de travail', 'Working time')}</p>${chips('onbPick', WORKTIMES(), onb.work, 'data-k="work"')}
     <label>${L('Date de début du contrat', 'Contract start date')}<input type="date" data-o="contract" value="${esc(onb.contract)}"></label>
+    <p class="seniority" id="onbSeniority">${esc(seniorityText(onb.contract))}</p>
     <label class="check"><input type="checkbox" data-o="senior55" ${onb.senior55 ? 'checked' : ''}> ${L('J’ai 55 ans ou plus', 'I am 55 or older')}</label>
     <p class="muted">${L('Ces informations servent à calculer vos congés (C4, CET).', 'Used to compute your leave.')}</p>`,
   () => `<h2>${L('Votre rythme de travail', 'Your work pattern')}</h2>
@@ -3827,6 +4119,7 @@ const ONB_STEPS = [
     return `<h2>${L('C’est prêt', 'All set')}</h2><ul class="plain facts">
       ${line(L('Nom', 'Name'), c.name || '—')}${line(L('Secteur', 'Sector'), c.sector === 'A&S' && c.sectorDetail ? 'A&S · ' + c.sectorDetail : c.sector || '—')}
       ${line(L('Contrat', 'Contract'), [CONTRACTS().find(x => x[0] === c.contractType)?.[1], WORKTIMES().find(x => x[0] === onb.work)[1]].filter(Boolean).join(' · '))}
+      ${line(L('Poste', 'Job'), jobLine(c.job, c.coef, c.sex) || '—')}
       ${line(L('Début du contrat', 'Contract start'), onb.contract ? fFull(c.contractStart) : '—')}
       ${line(L('Rythme', 'Pattern'), `${periodTitle(currentPeriod(c.periods))} · ${periodDetail(currentPeriod(c.periods))}`)}
       ${onbRanges().length ? line(L('Congés ajoutés au calendrier', 'Leave added'), L(`${cx} congé(s) payé(s)`, `${cx} day(s)`, "{0} day(s)", [cx])) : ''}
@@ -3845,6 +4138,9 @@ function renderOnb() {
 }
 A.onbStart = () => startOnboarding();
 A.onbPick = el => { readOnb(); onb[el.dataset.k] = el.dataset.v; onb.error = ''; renderOnb(); };
+A.onbJob = el => { readOnb(); const list = jobCoefs(el.dataset.v); onb.job = el.dataset.v; onb.coef = list.length === 1 ? list[0] : list.includes(onb.coef) ? onb.coef : ''; renderOnb(); };
+A.onbCoef = el => { readOnb(); onb.coef = el.dataset.v; renderOnb(); };
+document.addEventListener('change', e => { if (e.target.dataset?.o === 'contract') $('#onbSeniority').textContent = seniorityText(e.target.value); });
 A.onbSector = el => { readOnb(); onb.sector = el.dataset.v; renderOnb(); };
 A.onbAdd = () => { readOnb(); onb.periods.push({ from: '', to: '' }); renderOnb(); };
 A.onbDel = el => { readOnb(); onb.periods.splice(+el.dataset.i, 1); renderOnb(); };
