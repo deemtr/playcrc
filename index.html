@@ -123,6 +123,7 @@ body.panel-open #strip .hide-s{display:none}
 .panel-head{display:flex;align-items:center;gap:.2rem;padding:.5rem;border-bottom:1px solid var(--line)}.panel-head .grow{display:flex;flex-direction:column}.panel-head b{display:block}.panel-head small{color:var(--muted)}
 .panel-scroll{overflow-y:auto;padding:.8rem .8rem calc(2rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.75rem}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.72rem}
+.choices.two{grid-template-columns:1fr 1fr!important}
 .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:.4rem}
 .choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;border:1px solid var(--line);border-radius:12px;padding:.55rem .3rem;text-align:center;line-height:1.25}.choice i{color:var(--primary);font-size:1rem}@media (hover:hover){.choice:hover{background:var(--soft)}}.choice.on{border-color:var(--primary);background:var(--soft);box-shadow:inset 0 0 0 1px var(--primary)}
 .picker{display:flex;flex-direction:column;gap:.5rem}
@@ -345,10 +346,11 @@ body.editor #nav,body.editor #planBtn,body.editor #avatar,body.editor #burger,bo
 .pm-grid button{aspect-ratio:1;min-width:0;max-height:52px;width:100%;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:.82rem;font-weight:500;padding:0}
 .pm-grid button.excl{background:color-mix(in srgb,var(--ink) 17%,var(--surface));border-color:transparent}
 .pm-grid button.ferie{color:#d0342c;font-weight:700;box-shadow:inset 0 -3px 0 #d0342c}
+.pm-grid button.chome{background:color-mix(in srgb,#cf3f76 12%,var(--surface));border:2px dashed #cf3f76;color:var(--ink);font-weight:700}
 .pm-grid button.sun{opacity:.4}.pm-grid button.busy{border:1.5px solid var(--primary)}.pm-grid button.today{outline:2px solid var(--primary);outline-offset:-1px}
 .pm-grid button.leave{background:var(--h);border-color:var(--h);color:#fff;font-weight:700;opacity:1}.pm-grid button.leave.excl{box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 30%,var(--surface))}
 .pm-grid button.bad{outline:2px solid var(--bad);outline-offset:1px}
-.pm-key{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.74rem}.pm-key li{display:flex;align-items:center;gap:.35rem}.pm-key i{width:14px;height:14px;border-radius:4px}.k-cx{background:#d07c0c}.k-c4{background:#7a4fc9}.k-fc{background:#cf3f76}.k-excl{background:color-mix(in srgb,var(--ink) 17%,var(--surface))}.k-ferie{border-bottom:3px solid #d0342c;background:var(--soft)}
+.pm-key{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.74rem}.pm-key li{display:flex;align-items:center;gap:.35rem}.pm-key i{width:14px;height:14px;border-radius:4px}.k-cx{background:#d07c0c}.k-c4{background:#7a4fc9}.k-fc{background:color-mix(in srgb,#cf3f76 12%,var(--surface));border:2px dashed #cf3f76}.k-excl{background:color-mix(in srgb,var(--ink) 17%,var(--surface))}.k-ferie{border-bottom:3px solid #d0342c;background:var(--soft)}
 .excl-box{display:flex;gap:.65rem;padding:.65rem .8rem;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,var(--surface));font-size:.82rem}.excl-box>i{color:var(--muted);margin-top:.2rem}.excl-box p{margin:0}
 /* Accueil : « À ne pas oublier » */
 .memo{list-style:none;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.memo li{display:flex}
@@ -1060,8 +1062,6 @@ Object.assign(TR, {
 'This is week <b>{0}</b>.': ['Estamos en la semana <b>{0}</b>.', 'Estamos na semana <b>{0}</b>.', 'Siamo nella settimana <b>{0}</b>.', 'Dit is week <b>{0}</b>.', 'Wir sind in Woche <b>{0}</b>.'],
 '{0} day(s) a week': ['{0} día(s) por semana', '{0} dia(s) por semana', '{0} giorno/i a settimana', '{0} dag(en) per week', '{0} Tag(e) pro Woche'],
 'Directions': ['Cómo llegar', 'Como chegar', 'Indicazioni', 'Routebeschrijving', 'Route'],
-'Paid leave required the next day': ['Vacaciones obligatorias al día siguiente', 'Férias obrigatórias no dia seguinte', 'Ferie obbligatorie il giorno dopo', 'Volgende dag verplicht verlof', 'Am Folgetag ist Urlaub Pflicht'],
-'Something is already entered on {0}. Replace it with paid leave?': ['Ya hay algo anotado el {0}. ¿Sustituirlo por vacaciones?', 'Já existe um registo em {0}. Substituir por férias?', 'Il giorno {0} è già compilato. Sostituirlo con ferie?', 'Op {0} is al iets ingevuld. Vervangen door verlof?', 'Für {0} ist schon etwas eingetragen. Durch Urlaub ersetzen?'],
 'Paid leave added on {0}: it is required after a holiday off.': ['Vacaciones añadidas el {0}: son obligatorias después de un festivo libre.', 'Férias acrescentadas em {0}: são obrigatórias depois de um feriado de folga.', 'Ferie aggiunte il {0}: sono obbligatorie dopo un festivo non lavorato.', 'Verlof toegevoegd op {0}: verplicht na een vrije feestdag.', 'Urlaub am {0} ergänzt: nach einem freien Feiertag ist er Pflicht.'],
 'Contract type': ['Tipo de contrato', 'Tipo de contrato', 'Tipo di contratto', 'Soort contract', 'Vertragsart'],
 'Working time': ['Jornada', 'Tempo de trabalho', 'Orario di lavoro', 'Arbeidstijd', 'Arbeitszeit'],
@@ -1176,9 +1176,25 @@ Object.assign(TR, {
   'File for GitHub': ['Archivo para GitHub', 'Ficheiro para o GitHub', 'File per GitHub', 'Bestand voor GitHub', 'Datei für GitHub'],
   'Upload it to GitHub next to index.html. After each change, download it again and replace the old one.': ['Súbelo a GitHub junto a index.html. Después de cada cambio, vuelve a descargarlo y sustituye el anterior.', 'Carregue-o no GitHub junto de index.html. Depois de cada alteração, descarregue-o novamente e substitua o anterior.', 'Caricalo su GitHub accanto a index.html. Dopo ogni modifica, scaricalo di nuovo e sostituisci quello vecchio.', 'Zet het op GitHub naast index.html. Download het na elke wijziging opnieuw en vervang het oude.', 'Laden Sie sie neben index.html auf GitHub hoch. Laden Sie sie nach jeder Änderung erneut herunter und ersetzen Sie die alte.']
 });
-Object.assign(TR, {"Woman":["Mujer","Mulher","Donna","Vrouw","Frau"],"Man":["Hombre","Homem","Uomo","Man","Mann"],"Your coefficient":["Su coeficiente","O seu coeficiente","Il suo coefficiente","Uw coëfficiënt","Ihr Koeffizient"],"Upcoming contract: starts {0}.":["Contrato próximo: empieza el {0}.","Contrato futuro: começa a {0}.","Contratto futuro: inizia il {0}.","Toekomstig contract: start op {0}.","Künftiger Vertrag: Beginn am {0}."],"Length of service: under a month":["Antigüedad: menos de un mes","Antiguidade: menos de um mês","Anzianità: meno di un mese","Dienstjaren: minder dan een maand","Betriebszugehörigkeit: unter einem Monat"],"{0} years":["{0} años","{0} anos","{0} anni","{0} jaar","{0} Jahre"],"1 year":["1 año","1 ano","1 anno","1 jaar","1 Jahr"],"{0} mo.":["{0} meses","{0} meses","{0} mesi","{0} mnd.","{0} Mon."],"Length of service: {0}":["Antigüedad: {0}","Antiguidade: {0}","Anzianità: {0}","Dienstjaren: {0}","Betriebszugehörigkeit: {0}"],"days":["días","dias","giorni","dagen","Tage"],"Next payday":["Próxima paga","Próximo pagamento","Prossimo stipendio","Volgende uitbetaling","Nächste Zahlung"],"worked":["trabajadas","trabalhadas","lavorate","gewerkt","gearbeitet"],"of planned work":["de trabajo previstas","de trabalho planeadas","di lavoro previste","gepland werk","geplante Arbeit"],"Start of day":["Inicio de la jornada","Início do dia","Inizio giornata","Begin van de dag","Arbeitsbeginn"],"End of day":["Fin de la jornada","Fim do dia","Fine giornata","Einde van de dag","Arbeitsende"],"Day timeline":["Desarrollo del día","Desenrolar do dia","Svolgimento della giornata","Verloop van de dag","Tagesablauf"],"3rd C4: window not published for this year.":["3.er C4: periodo no publicado para este año.","3.º C4: período não publicado para este ano.","3º C4: periodo non pubblicato per quest’anno.","3e C4: periode voor dit jaar niet gepubliceerd.","3. C4: Zeitraum für dieses Jahr nicht veröffentlicht."],"Main leave: at least 10 days in a row between 1 May and 31 October.":["Vacaciones principales: al menos 10 días seguidos entre el 1 de mayo y el 31 de octubre.","Férias principais: pelo menos 10 dias seguidos entre 1 de maio e 31 de outubro.","Ferie principali: almeno 10 giorni consecutivi tra il 1º maggio e il 31 ottobre.","Hoofdverlof: minstens 10 dagen achter elkaar tussen 1 mei en 31 oktober.","Haupturlaub: mindestens 10 Tage am Stück zwischen 1. Mai und 31. Oktober."],"Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.":["Saldo a 31 de octubre de 8 o 9 días: 1 C4; 10 o más: 2 C4.","Saldo a 31 de outubro de 8 ou 9 dias: 1 C4; 10 ou mais: 2 C4.","Saldo al 31 ottobre di 8 o 9 giorni: 1 C4; 10 o più: 2 C4.","Saldo op 31 oktober van 8 of 9 dagen: 1 C4; 10 of meer: 2 C4.","Saldo am 31. Oktober von 8 oder 9 Tagen: 1 C4; ab 10: 2 C4."],"Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.":["Entre el 1 de noviembre y el 30 de abril, haber tomado 3 días para usar 1 C4, 5 para usar 2.","Entre 1 de novembro e 30 de abril, gozar 3 dias para usar 1 C4, 5 para usar 2.","Tra il 1º novembre e il 30 aprile, aver preso 3 giorni per usare 1 C4, 5 per usarne 2.","Tussen 1 november en 30 april 3 dagen opnemen voor 1 C4, 5 dagen voor 2.","Zwischen 1. November und 30. April 3 Tage nehmen für 1 C4, 5 Tage für 2."],"3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.":["3.er C4: vacaciones principales de 10 días a 4 semanas fuera del periodo de exclusión del verano.","3.º C4: férias principais de 10 dias a 4 semanas fora do período de exclusão do verão.","3º C4: ferie principali da 10 giorni a 4 settimane fuori dal periodo estivo escluso.","3e C4: hoofdverlof van 10 dagen tot 4 weken buiten de uitgesloten zomerperiode.","3. C4: Haupturlaub von 10 Tagen bis 4 Wochen außerhalb des ausgeschlossenen Sommerzeitraums."],"Book the remaining 4 weeks before the statutory C4.":["El resto de las 4 semanas se solicita antes de los C4 legales.","O remanescente das 4 semanas marca-se antes dos C4 legais.","Il residuo delle 4 settimane si prenota prima dei C4 legali.","Plan eerst het resterende deel van de 4 weken, dan de wettelijke C4.","Den Rest der 4 Wochen vor den gesetzlichen C4 buchen."],"Take C4 before the following 31 May; from age 55 they can go to the CET.":["Los C4 se toman antes del 31 de mayo siguiente; a partir de los 55 años pueden ir al CET.","Gozar os C4 antes de 31 de maio seguinte; a partir dos 55 anos podem ir para o CET.","I C4 vanno presi entro il 31 maggio successivo; dai 55 anni possono andare sul CET.","C4 opnemen vóór de volgende 31 mei; vanaf 55 jaar kunnen ze naar de CET.","C4 bis zum folgenden 31. Mai nehmen; ab 55 können sie aufs CET."],"Sex":["Sexo","Sexo","Sesso","Geslacht","Geschlecht"],"Job title":["Puesto","Função","Mansione","Functie","Stelle"],"This week (no. {0})":["Esta semana (n.º {0})","Esta semana (n.º {0})","Questa settimana (n. {0})","Deze week (nr. {0})","Diese Woche (Nr. {0})"],"{0} working days · {1} rest days":["{0} días de trabajo · {1} de descanso","{0} dias de trabalho · {1} de descanso","{0} giorni di lavoro · {1} di riposo","{0} werkdagen · {1} rustdagen","{0} Arbeitstage · {1} Ruhetage"],"Next six weeks":["Las próximas seis semanas","As próximas seis semanas","Le prossime sei settimane","De volgende zes weken","Die nächsten sechs Wochen"],"No special week saved.":["Ninguna semana especial guardada.","Nenhuma semana especial guardada.","Nessuna settimana speciale salvata.","Geen speciale week opgeslagen.","Keine Sonderwoche gespeichert."],"Previous period":["Periodo anterior","Período anterior","Periodo precedente","Vorige periode","Voriger Zeitraum"],"booked or taken":["solicitados o disfrutados","marcados ou gozados","prenotati o goduti","gepland of opgenomen","gebucht oder genommen"],"C4 left / earned":["C4 restantes / adquiridos","C4 restantes / adquiridos","C4 residui / maturati","C4 over / opgebouwd","C4 übrig / erworben"],"Tap days to book":["Toco los días para solicitar","Toco nos dias para marcar","Tocco i giorni per prenotare","Tik op dagen om te plannen","Tage antippen zum Buchen"],"3rd C4 excluded window":["Periodo de exclusión del 3.er C4","Período de exclusão do 3.º C4","Periodo escluso per il 3º C4","Uitgesloten periode 3e C4","Ausschlusszeitraum 3. C4"],"Excluded window":["Periodo de exclusión","Período de exclusão","Periodo di esclusione","Uitsluitingsperiode","Ausschlusszeitraum"],"Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.":["Lo fija la norma y no se puede modificar. Se pueden tomar días sueltos: solo unas vacaciones principales de 10 días seguidos dentro no cuentan para el 3.er C4.","É fixado pela regra e não se altera. Dias soltos são possíveis: só férias principais de 10 dias seguidos nesse período não contam para o 3.º C4.","È fissato dalla regola e non si modifica. I giorni sparsi sono possibili: solo un congedo principale di 10 giorni di fila al suo interno non conta per il 3º C4.","Vastgelegd door de regel en niet aanpasbaar. Losse dagen kunnen: alleen hoofdverlof van 10 dagen achter elkaar daarbinnen telt niet voor de 3e C4.","Durch die Regel festgelegt und nicht änderbar. Einzelne Tage sind möglich: nur ein Haupturlaub von 10 Tagen am Stück darin zählt nicht für das 3. C4."],"The excluded dates for this period are not published yet.":["Las fechas de exclusión de este periodo aún no se han comunicado.","As datas de exclusão deste período ainda não foram comunicadas.","Le date di esclusione di questo periodo non sono ancora comunicate.","De uitsluitingsdata voor deze periode zijn nog niet bekend.","Die Ausschlussdaten für diesen Zeitraum sind noch nicht bekannt."],"Undated days and payslip":["Días sin fecha y nómina","Dias sem data e recibo de vencimento","Giorni senza data e busta paga","Dagen zonder datum en loonstrook","Tage ohne Datum und Gehaltsabrechnung"],"Remove this approved leave?":["¿Quitar estas vacaciones aprobadas?","Retirar estas férias aprovadas?","Rimuovere queste ferie approvate?","Dit goedgekeurde verlof verwijderen?","Diesen genehmigten Urlaub entfernen?"],"No C4 day available for this period.":["No hay días C4 disponibles en este periodo.","Não há dias C4 disponíveis neste período.","Nessun giorno C4 disponibile in questo periodo.","Geen C4-dag beschikbaar in deze periode.","Kein C4-Tag in diesem Zeitraum verfügbar."],"Replace this day?":["¿Sustituir este día?","Substituir este dia?","Sostituire questo giorno?","Deze dag vervangen?","Diesen Tag ersetzen?"],"“Holiday off” booked: add paid leave the next day.":["Festivo libre solicitado: añada un día de vacaciones al día siguiente.","Feriado gozado marcado: acrescente um dia de férias no dia seguinte.","Festivo goduto inserito: aggiunga un giorno di ferie il giorno dopo.","Vrije feestdag gepland: voeg de volgende dag betaald verlof toe.","Freier Feiertag gebucht: am Folgetag bezahlten Urlaub ergänzen."],"Careful: you are over your paid leave balance.":["Atención: supera su saldo de vacaciones.","Atenção: ultrapassa o seu saldo de férias.","Attenzione: supera il saldo ferie.","Let op: u overschrijdt uw verlofsaldo.","Achtung: Ihr Urlaubssaldo ist überschritten."],"Hours worked":["Horas trabajadas","Horas trabalhadas","Ore lavorate","Gewerkte uren","Gearbeitete Stunden"],"Job":["Puesto","Função","Mansione","Functie","Stelle"]});
+Object.assign(TR, {"Woman":["Mujer","Mulher","Donna","Vrouw","Frau"],"Man":["Hombre","Homem","Uomo","Man","Mann"],"Your coefficient":["Su coeficiente","O seu coeficiente","Il suo coefficiente","Uw coëfficiënt","Ihr Koeffizient"],"Upcoming contract: starts {0}.":["Contrato próximo: empieza el {0}.","Contrato futuro: começa a {0}.","Contratto futuro: inizia il {0}.","Toekomstig contract: start op {0}.","Künftiger Vertrag: Beginn am {0}."],"Length of service: under a month":["Antigüedad: menos de un mes","Antiguidade: menos de um mês","Anzianità: meno di un mese","Dienstjaren: minder dan een maand","Betriebszugehörigkeit: unter einem Monat"],"{0} years":["{0} años","{0} anos","{0} anni","{0} jaar","{0} Jahre"],"1 year":["1 año","1 ano","1 anno","1 jaar","1 Jahr"],"{0} mo.":["{0} meses","{0} meses","{0} mesi","{0} mnd.","{0} Mon."],"Length of service: {0}":["Antigüedad: {0}","Antiguidade: {0}","Anzianità: {0}","Dienstjaren: {0}","Betriebszugehörigkeit: {0}"],"days":["días","dias","giorni","dagen","Tage"],"Next payday":["Próxima paga","Próximo pagamento","Prossimo stipendio","Volgende uitbetaling","Nächste Zahlung"],"worked":["trabajadas","trabalhadas","lavorate","gewerkt","gearbeitet"],"of planned work":["de trabajo previstas","de trabalho planeadas","di lavoro previste","gepland werk","geplante Arbeit"],"Start of day":["Inicio de la jornada","Início do dia","Inizio giornata","Begin van de dag","Arbeitsbeginn"],"End of day":["Fin de la jornada","Fim do dia","Fine giornata","Einde van de dag","Arbeitsende"],"Day timeline":["Desarrollo del día","Desenrolar do dia","Svolgimento della giornata","Verloop van de dag","Tagesablauf"],"3rd C4: window not published for this year.":["3.er C4: periodo no publicado para este año.","3.º C4: período não publicado para este ano.","3º C4: periodo non pubblicato per quest’anno.","3e C4: periode voor dit jaar niet gepubliceerd.","3. C4: Zeitraum für dieses Jahr nicht veröffentlicht."],"Main leave: at least 10 days in a row between 1 May and 31 October.":["Vacaciones principales: al menos 10 días seguidos entre el 1 de mayo y el 31 de octubre.","Férias principais: pelo menos 10 dias seguidos entre 1 de maio e 31 de outubro.","Ferie principali: almeno 10 giorni consecutivi tra il 1º maggio e il 31 ottobre.","Hoofdverlof: minstens 10 dagen achter elkaar tussen 1 mei en 31 oktober.","Haupturlaub: mindestens 10 Tage am Stück zwischen 1. Mai und 31. Oktober."],"Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.":["Saldo a 31 de octubre de 8 o 9 días: 1 C4; 10 o más: 2 C4.","Saldo a 31 de outubro de 8 ou 9 dias: 1 C4; 10 ou mais: 2 C4.","Saldo al 31 ottobre di 8 o 9 giorni: 1 C4; 10 o più: 2 C4.","Saldo op 31 oktober van 8 of 9 dagen: 1 C4; 10 of meer: 2 C4.","Saldo am 31. Oktober von 8 oder 9 Tagen: 1 C4; ab 10: 2 C4."],"Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.":["Entre el 1 de noviembre y el 30 de abril, haber tomado 3 días para usar 1 C4, 5 para usar 2.","Entre 1 de novembro e 30 de abril, gozar 3 dias para usar 1 C4, 5 para usar 2.","Tra il 1º novembre e il 30 aprile, aver preso 3 giorni per usare 1 C4, 5 per usarne 2.","Tussen 1 november en 30 april 3 dagen opnemen voor 1 C4, 5 dagen voor 2.","Zwischen 1. November und 30. April 3 Tage nehmen für 1 C4, 5 Tage für 2."],"3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.":["3.er C4: vacaciones principales de 10 días a 4 semanas fuera del periodo de exclusión del verano.","3.º C4: férias principais de 10 dias a 4 semanas fora do período de exclusão do verão.","3º C4: ferie principali da 10 giorni a 4 settimane fuori dal periodo estivo escluso.","3e C4: hoofdverlof van 10 dagen tot 4 weken buiten de uitgesloten zomerperiode.","3. C4: Haupturlaub von 10 Tagen bis 4 Wochen außerhalb des ausgeschlossenen Sommerzeitraums."],"Book the remaining 4 weeks before the statutory C4.":["El resto de las 4 semanas se solicita antes de los C4 legales.","O remanescente das 4 semanas marca-se antes dos C4 legais.","Il residuo delle 4 settimane si prenota prima dei C4 legali.","Plan eerst het resterende deel van de 4 weken, dan de wettelijke C4.","Den Rest der 4 Wochen vor den gesetzlichen C4 buchen."],"Take C4 before the following 31 May; from age 55 they can go to the CET.":["Los C4 se toman antes del 31 de mayo siguiente; a partir de los 55 años pueden ir al CET.","Gozar os C4 antes de 31 de maio seguinte; a partir dos 55 anos podem ir para o CET.","I C4 vanno presi entro il 31 maggio successivo; dai 55 anni possono andare sul CET.","C4 opnemen vóór de volgende 31 mei; vanaf 55 jaar kunnen ze naar de CET.","C4 bis zum folgenden 31. Mai nehmen; ab 55 können sie aufs CET."],"Sex":["Sexo","Sexo","Sesso","Geslacht","Geschlecht"],"Job title":["Puesto","Função","Mansione","Functie","Stelle"],"This week (no. {0})":["Esta semana (n.º {0})","Esta semana (n.º {0})","Questa settimana (n. {0})","Deze week (nr. {0})","Diese Woche (Nr. {0})"],"{0} working days · {1} rest days":["{0} días de trabajo · {1} de descanso","{0} dias de trabalho · {1} de descanso","{0} giorni di lavoro · {1} di riposo","{0} werkdagen · {1} rustdagen","{0} Arbeitstage · {1} Ruhetage"],"Next six weeks":["Las próximas seis semanas","As próximas seis semanas","Le prossime sei settimane","De volgende zes weken","Die nächsten sechs Wochen"],"No special week saved.":["Ninguna semana especial guardada.","Nenhuma semana especial guardada.","Nessuna settimana speciale salvata.","Geen speciale week opgeslagen.","Keine Sonderwoche gespeichert."],"Previous period":["Periodo anterior","Período anterior","Periodo precedente","Vorige periode","Voriger Zeitraum"],"booked or taken":["solicitados o disfrutados","marcados ou gozados","prenotati o goduti","gepland of opgenomen","gebucht oder genommen"],"C4 left / earned":["C4 restantes / adquiridos","C4 restantes / adquiridos","C4 residui / maturati","C4 over / opgebouwd","C4 übrig / erworben"],"Tap days to book":["Toco los días para solicitar","Toco nos dias para marcar","Tocco i giorni per prenotare","Tik op dagen om te plannen","Tage antippen zum Buchen"],"3rd C4 excluded window":["Periodo de exclusión del 3.er C4","Período de exclusão do 3.º C4","Periodo escluso per il 3º C4","Uitgesloten periode 3e C4","Ausschlusszeitraum 3. C4"],"Excluded window":["Periodo de exclusión","Período de exclusão","Periodo di esclusione","Uitsluitingsperiode","Ausschlusszeitraum"],"Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.":["Lo fija la norma y no se puede modificar. Se pueden tomar días sueltos: solo unas vacaciones principales de 10 días seguidos dentro no cuentan para el 3.er C4.","É fixado pela regra e não se altera. Dias soltos são possíveis: só férias principais de 10 dias seguidos nesse período não contam para o 3.º C4.","È fissato dalla regola e non si modifica. I giorni sparsi sono possibili: solo un congedo principale di 10 giorni di fila al suo interno non conta per il 3º C4.","Vastgelegd door de regel en niet aanpasbaar. Losse dagen kunnen: alleen hoofdverlof van 10 dagen achter elkaar daarbinnen telt niet voor de 3e C4.","Durch die Regel festgelegt und nicht änderbar. Einzelne Tage sind möglich: nur ein Haupturlaub von 10 Tagen am Stück darin zählt nicht für das 3. C4."],"The excluded dates for this period are not published yet.":["Las fechas de exclusión de este periodo aún no se han comunicado.","As datas de exclusão deste período ainda não foram comunicadas.","Le date di esclusione di questo periodo non sono ancora comunicate.","De uitsluitingsdata voor deze periode zijn nog niet bekend.","Die Ausschlussdaten für diesen Zeitraum sind noch nicht bekannt."],"Undated days and payslip":["Días sin fecha y nómina","Dias sem data e recibo de vencimento","Giorni senza data e busta paga","Dagen zonder datum en loonstrook","Tage ohne Datum und Gehaltsabrechnung"],"Remove this approved leave?":["¿Quitar estas vacaciones aprobadas?","Retirar estas férias aprovadas?","Rimuovere queste ferie approvate?","Dit goedgekeurde verlof verwijderen?","Diesen genehmigten Urlaub entfernen?"],"No C4 day available for this period.":["No hay días C4 disponibles en este periodo.","Não há dias C4 disponíveis neste período.","Nessun giorno C4 disponibile in questo periodo.","Geen C4-dag beschikbaar in deze periode.","Kein C4-Tag in diesem Zeitraum verfügbar."],"Replace this day?":["¿Sustituir este día?","Substituir este dia?","Sostituire questo giorno?","Deze dag vervangen?","Diesen Tag ersetzen?"],"Careful: you are over your paid leave balance.":["Atención: supera su saldo de vacaciones.","Atenção: ultrapassa o seu saldo de férias.","Attenzione: supera il saldo ferie.","Let op: u overschrijdt uw verlofsaldo.","Achtung: Ihr Urlaubssaldo ist überschritten."],"Hours worked":["Horas trabajadas","Horas trabalhadas","Ore lavorate","Gewerkte uren","Gearbeitete Stunden"],"Job":["Puesto","Função","Mansione","Functie","Stelle"]});
 Object.assign(TR, {"Later paydays":["Pagas siguientes","Pagamentos seguintes","Stipendi successivi","Volgende uitbetalingen","Weitere Zahlungen"],"See later paydays":["Ver las pagas siguientes","Ver os pagamentos seguintes","Vedi gli stipendi successivi","Latere uitbetalingen tonen","Spätere Zahlungen anzeigen"],"13th month":["13.ª paga","13.º mês","13ª mensilità","13e maand","13. Monatsgehalt"],"with June pay":["con la paga de junio","com o salário de junho","con lo stipendio di giugno","bij het loon van juni","mit dem Juni-Gehalt"],"as an advance on 10 December":["como anticipo el 10 de diciembre","como adiantamento a 10 de dezembro","come acconto il 10 dicembre","als voorschot op 10 december","als Vorschuss am 10. Dezember"],"the balance with December pay":["el saldo con la paga de diciembre","o saldo com o salário de dezembro","il saldo con lo stipendio di dicembre","het saldo bij het loon van december","der Rest mit dem Dezember-Gehalt"],"You become eligible on {0}, after one year of service.":["El derecho se abre el {0}, tras un año de antigüedad.","O direito começa a {0}, após um ano de antiguidade.","Il diritto si apre il {0}, dopo un anno di anzianità.","Uw recht begint op {0}, na één dienstjaar.","Anspruch ab dem {0}, nach einem Jahr Betriebszugehörigkeit."],"Paid automatically, nothing to do.":["Se abona automáticamente, sin trámites.","Pago automaticamente, sem diligências.","Versata automaticamente, nulla da fare.","Wordt automatisch uitbetaald, u hoeft niets te doen.","Wird automatisch gezahlt, nichts zu tun."],"Pay":["Paga","Salário","Paga","Loon","Gehalt"]});
 Object.assign(TR, {"pick the end time":["elija la hora de fin","escolha a hora de fim","scelga l’ora di fine","kies de eindtijd","Endzeit wählen"]});
+Object.assign(TR, {
+  'A “holiday off” is not leave: nothing is taken from your balance.': [
+    'Un festivo libre no son vacaciones: no se descuenta nada de tu saldo.',
+    'Um feriado de folga não são férias: nada é descontado do seu saldo.',
+    'Un festivo non lavorato non è un giorno di ferie: il saldo non cambia.',
+    'Een vrije feestdag is geen verlof: er gaat niets van je saldo af.',
+    'Ein freier Feiertag ist kein Urlaub: Von deinem Guthaben wird nichts abgezogen.'],
+  'Remove this approved holiday off?': [
+    '¿Quitar este festivo libre aprobado?',
+    'Remover este feriado de folga aprovado?',
+    'Rimuovere questo festivo non lavorato approvato?',
+    'Deze goedgekeurde vrije feestdag verwijderen?',
+    'Diesen genehmigten freien Feiertag entfernen?']
+});
+Object.assign(TR, {"Holiday off saved, nothing is deducted. Paid leave still has to be booked on {0}.": ["Festivo libre anotado, no se descuenta nada. Falta pedir un día de vacaciones el {0}.", "Feriado de folga registado, nada é descontado. Falta marcar um dia de férias em {0}.", "Festivo non lavorato registrato, non viene scalato nulla. Resta da richiedere un giorno di ferie il {0}.", "Vrije feestdag genoteerd, er wordt niets afgetrokken. Er moet nog een verlofdag op {0} worden opgenomen.", "Freier Feiertag notiert, nichts wird abgezogen. Für {0} ist noch ein Urlaubstag einzutragen."], "Paid leave booked on {0}.": ["Vacaciones anotadas el {0}.", "Férias marcadas em {0}.", "Ferie inserite il {0}.", "Verlof ingevoerd op {0}.", "Urlaub am {0} eingetragen."], "Paid leave still has to be booked on {0}. It is only deducted then.": ["Falta pedir un día de vacaciones el {0}. Solo se descontará entonces.", "Falta marcar um dia de férias em {0}. Só será descontado nessa altura.", "Resta da richiedere un giorno di ferie il {0}. Sarà scalato solo allora.", "Er moet nog een verlofdag op {0} worden opgenomen. Die wordt pas dan afgetrokken.", "Für {0} ist noch ein Urlaubstag einzutragen. Erst dann wird er abgezogen."], "Book this paid leave": ["Pedir este día", "Marcar este dia", "Inserisci questo giorno", "Deze verlofdag opnemen", "Diesen Urlaubstag eintragen"]});
+Object.assign(TR, {"{0} day(s) were just removed by syncing (another device or tab).": ["La sincronización acaba de quitar {0} día(s) (otro dispositivo u otra pestaña).", "A sincronização acabou de retirar {0} dia(s) (outro aparelho ou outro separador).", "La sincronizzazione ha appena tolto {0} giorno/i (altro dispositivo o altra scheda).", "De synchronisatie heeft zojuist {0} dag(en) verwijderd (ander apparaat of tabblad).", "Die Synchronisierung hat gerade {0} Tag(e) entfernt (anderes Gerät oder anderer Tab)."], "Put them back": ["Recuperarlos", "Repô-los", "Rimettili", "Terugzetten", "Wiederherstellen"], "That was intended": ["Era a propósito", "Foi intencional", "Era voluto", "Dat was bedoeld", "Das war gewollt"], "This device, {0}": ["Este dispositivo, {0}", "Este aparelho, {0}", "Questo dispositivo, {0}", "Dit apparaat, {0}", "Dieses Gerät, {0}"], "Old version of the app": ["Versión antigua de la aplicación", "Versão antiga da aplicação", "Vecchia versione dell’app", "Oude versie van de app", "Alte Version der App"], "Searching…": ["Buscando…", "A procurar…", "Ricerca in corso…", "Zoeken…", "Suche läuft…"], "Firebase history could not be read (code {0}).": ["No se pudo leer el historial de Firebase (código {0}).", "Não foi possível ler o histórico do Firebase (código {0}).", "Impossibile leggere la cronologia di Firebase (codice {0}).", "De Firebase-geschiedenis kon niet worden gelezen (code {0}).", "Der Firebase-Verlauf konnte nicht gelesen werden (Code {0})."], "Recover the {0} missing day(s)": ["Recuperar los {0} día(s) que faltan", "Recuperar os {0} dia(s) em falta", "Recupera i {0} giorno/i mancanti", "De {0} ontbrekende dag(en) herstellen", "Die {0} fehlenden Tage wiederherstellen"], "{0} missing today, {1} different": ["{0} que faltan hoy, {1} distintos", "{0} em falta hoje, {1} diferentes", "{0} mancanti oggi, {1} diversi", "{0} ontbreken nu, {1} anders", "{0} fehlen heute, {1} abweichend"], "Restore this version": ["Volver a esta versión", "Repor esta versão", "Ripristina questa versione", "Deze versie terugzetten", "Diese Version wiederherstellen"], "No copy holds a day that you are missing today.": ["Ninguna copia contiene un día que te falte hoy.", "Nenhuma cópia contém um dia que lhe falte hoje.", "Nessuna copia contiene un giorno che ti manca oggi.", "Geen enkele kopie bevat een dag die nu ontbreekt.", "Keine Kopie enthält einen Tag, der dir heute fehlt."], "Find lost days": ["Recuperar días perdidos", "Recuperar dias perdidos", "Ritrova i giorni persi", "Verloren dagen terugvinden", "Verlorene Tage wiederfinden"], "Searches the copies kept on this device.": ["Busca en las copias guardadas en este dispositivo.", "Procura nas cópias guardadas neste aparelho.", "Cerca nelle copie conservate su questo dispositivo.", "Zoekt in de kopieën op dit apparaat.", "Sucht in den Kopien auf diesem Gerät."], "Searches the copies on this device and the versions Firebase keeps for one hour.": ["Busca en las copias de este dispositivo y en las versiones que Firebase conserva durante una hora.", "Procura nas cópias deste aparelho e nas versões que o Firebase conserva durante uma hora.", "Cerca nelle copie di questo dispositivo e nelle versioni che Firebase conserva per un’ora.", "Zoekt in de kopieën op dit apparaat en in de versies die Firebase een uur bewaart.", "Sucht in den Kopien auf diesem Gerät und in den Versionen, die Firebase eine Stunde lang aufbewahrt."], "Search": ["Buscar", "Procurar", "Cerca", "Zoeken", "Suchen"], "Restore this version?": ["¿Volver a esta versión?", "Repor esta versão?", "Ripristinare questa versione?", "Deze versie terugzetten?", "Diese Version wiederherstellen?"], "{0} missing day(s) will be added and {1} day(s) replaced. Other days stay as they are.": ["Se añadirán {0} día(s) que faltan y se sustituirán {1}. Los demás no cambian.", "Serão adicionados {0} dia(s) em falta e substituídos {1}. Os outros não mudam.", "Verranno aggiunti {0} giorno/i mancanti e sostituiti {1}. Gli altri restano invariati.", "{0} ontbrekende dag(en) worden toegevoegd en {1} vervangen. De andere blijven zoals ze zijn.", "{0} fehlende Tage werden ergänzt und {1} ersetzt. Die anderen bleiben unverändert."], "Restore": ["Restaurar", "Repor", "Ripristina", "Terugzetten", "Wiederherstellen"]});
 
 /* ===== Moteur de règles (pur, sans interface) ===== */
 const R = (() => {
@@ -1252,7 +1268,9 @@ const R = (() => {
   }
 
   /* ---- Statut d'un jour ---- */
-  const LEAVE = ['cx', 'c4', 'fc', 'cet', 'css'];
+  /* Le férié chômé n'est pas un congé : jour non travaillé, qui se demande mais ne se décompte pas. */
+  const LEAVE = ['cx', 'c4', 'cet', 'css'];
+  const REQUESTS = [...LEAVE, 'fc'];
   function statusOf(date, data, cfg) {
     const e = data[date];
     if (e && e.status) return e.status;
@@ -1271,7 +1289,8 @@ const R = (() => {
     return n >= rhythmFor(ws, cfg).workdays;
   }
   const stateOf = (date, data) => (data[date] && data[date].state) || 'tosend';
-  const isLeave = (date, data) => !!data[date] && LEAVE.includes(data[date].status) && data[date].state !== 'rejected';
+  const has = list => (date, data) => !!data[date] && list.includes(data[date].status) && data[date].state !== 'rejected';
+  const isLeave = has(LEAVE), isRequest = has(REQUESTS);
 
   /* Le lendemain d'un férié chômé, hors dimanche et fériés : un congé payé y est obligatoire. */
   function afterHoliday(d) {
@@ -1280,7 +1299,7 @@ const R = (() => {
     return n;
   }
 
-  /* ---- Contrôle d'une semaine : congés mal posés ---- */
+  /* ---- Contrôle d'une semaine : jours mal posés ---- */
   function validateWeek(anyDate, data, cfg) {
     const ws = weekStart(anyDate), out = {};
     const flag = (d, code) => { (out[d] = out[d] || []).push(code); };
@@ -1292,7 +1311,7 @@ const R = (() => {
       const e = data[d];
       if (!e || !e.status) continue;
       if (e.status === 'work' && dow(d) !== 0) worked++;
-      if (!isLeave(d, data) || e.status === 'css') continue;
+      if (!isRequest(d, data) || e.status === 'css') continue;
       const s = e.status;
       if (dow(d) === 0) { flag(d, 'sunday'); continue; }
       if (holiday(d) && (s === 'cx' || s === 'c4' || s === 'cet')) flag(d, 'holidayCx');
@@ -1313,7 +1332,7 @@ const R = (() => {
   const warningsFor = (date, data, cfg) => validateWeek(date, data, cfg)[date] || [];
 
   function allWarnings(data, cfg, from) {
-    const weeks = new Set(Object.keys(data).filter(d => isLeave(d, data) && (!from || d >= from)).map(weekStart));
+    const weeks = new Set(Object.keys(data).filter(d => isRequest(d, data) && (!from || d >= from)).map(weekStart));
     const res = [];
     [...weeks].sort().forEach(w => Object.entries(validateWeek(w, data, cfg)).forEach(([date, codes]) => {
       if (!from || date >= from) res.push({ date, codes });
@@ -1516,7 +1535,7 @@ const R = (() => {
     return null;
   }
 
-  return { seniorityMonths, pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, LEAVE, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
+  return { seniorityMonths, pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, isRequest, LEAVE, REQUESTS, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
 })();
 
 /* ===== Données : modèle, reprise de l'ancienne version, sauvegarde ===== */
@@ -1617,18 +1636,32 @@ const Store = (() => {
     return out;
   }
 
-  /* Fusion à trois : ce qui a changé ici depuis la dernière synchro l'emporte, le reste vient du serveur. */
-  function merge3(base, local, remote) {
+  /* Comparaison sans tenir compte de l'ordre des champs : Firestore ne les rend pas dans l'ordre de saisie. */
+  const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, n) => { o[n] = x[n]; return o; }, {}) : x);
+  const same = (a, b) => canon(a) === canon(b);
+
+  /* Fusion à trois : ce qui a changé ici depuis la dernière synchro (ou attend d'être confirmé) l'emporte, le reste vient du serveur. */
+  function merge3(base, local, remote, sending) {
     const out = {};
     for (const k of new Set([...Object.keys(local || {}), ...Object.keys(remote || {})])) {
-      const mine = JSON.stringify((local || {})[k]) !== JSON.stringify((base || {})[k]);
+      const mine = (sending && sending.has(k)) || !same((local || {})[k], (base || {})[k]);
       const v = mine ? (local || {})[k] : (remote || {})[k];
       if (v !== undefined) out[k] = v;
     }
     return out;
   }
+  /* Les seuls champs à écrire : [clé, valeur], valeur absente = effacé ici. */
+  function changes(known, local) {
+    return [...new Set([...Object.keys(known || {}), ...Object.keys(local || {})])]
+      .filter(k => !same((known || {})[k], (local || {})[k])).map(k => [k, (local || {})[k]]);
+  }
+  function apply(obj, list) {
+    const out = { ...obj };
+    for (const [k, v] of list) if (v === undefined) delete out[k]; else out[k] = v;
+    return out;
+  }
 
-  return { defaults, parseShift, migrateEntry, migrateData, legacySettings, uid, cleanSettings, merge3 };
+  return { defaults, parseShift, migrateEntry, migrateData, legacySettings, uid, cleanSettings, merge3, canon, same, changes, apply };
 })();
 
 /* ===== Firebase : connexion, synchronisation, documents, IA ===== */
@@ -1684,7 +1717,38 @@ const Cloud = (() => {
   const signOut = () => A.signOut(auth);
 
   const planRef = id => F.doc(db, 'plannings', id);
-  const subscribe = (id, next, err) => F.onSnapshot(planRef(id), s => { if (!s.metadata.hasPendingWrites) next(s.exists() ? s.data() : null, s.metadata.fromCache); }, err);
+  /* includeMetadataChanges : sans lui, la confirmation d'une écriture faite par un autre onglet n'arrive jamais. */
+  const subscribe = (id, next, err) => F.onSnapshot(planRef(id), { includeMetadataChanges: true }, s => next(s.exists() ? s.data() : null, { fromCache: s.metadata.fromCache, pending: s.metadata.hasPendingWrites }), err);
+  /* On n'écrit que les jours et les réglages modifiés : une copie pas à jour ne peut plus effacer le reste. */
+  function patch(id, data, settings) {
+    const payload = { version: 2, updatedAt: new Date().toISOString() }, fields = ['version', 'updatedAt'];
+    for (const [name, list] of [['data', data], ['settings', settings]]) for (const [k, v] of list) {
+      (payload[name] = payload[name] || {})[k] = v === undefined ? F.deleteField() : v;
+      fields.push(new F.FieldPath(name, k));
+    }
+    return F.setDoc(planRef(id), payload, { mergeFields: fields });
+  }
+  const read = async id => { const s = await F.getDocFromServer(planRef(id)); return s.exists() ? s.data() : null; };
+
+  /* Firestore garde les anciennes versions pendant une heure : on les relit minute par minute (API REST). */
+  const fromFields = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, fromRest(v)]));
+  const fromRest = v => v.mapValue ? fromFields(v.mapValue.fields) : v.arrayValue ? (v.arrayValue.values || []).map(fromRest)
+    : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue : v.stringValue ?? v.timestampValue ?? null;
+  async function past(id) {
+    const token = await auth.currentUser.getIdToken();
+    const url = `https://firestore.googleapis.com/v1/projects/${CONFIG.projectId}/databases/(default)/documents/plannings/${encodeURIComponent(id)}`;
+    const now = Math.floor(Date.now() / 60000) * 60000, versions = [], errors = new Set();
+    const one = async m => {
+      const at = now - m * 60000;
+      try {
+        const r = await fetch(`${url}?readTime=${encodeURIComponent(new Date(at).toISOString().replace('.000Z', 'Z'))}`, { headers: { Authorization: 'Bearer ' + token } });
+        if (r.ok) versions.push({ at, doc: fromFields((await r.json()).fields) });
+        else if (r.status !== 404) errors.add(r.status);
+      } catch (e) { errors.add('network'); }
+    };
+    for (let m = 0; m < 59; m += 10) await Promise.all([...Array(10)].map((_, i) => m + i + 1).filter(x => x <= 59).map(one));
+    return { versions, errors: [...errors] };
+  }
   /* mergeFields remplace entièrement « data » : un jour effacé le reste après rechargement. */
   const write = (id, payload) => F.setDoc(planRef(id), payload, { mergeFields: Object.keys(payload) });
 
@@ -1722,7 +1786,7 @@ const Cloud = (() => {
     return JSON.parse(r.response.text());
   }
 
-  return { init, watchSeats, writeSeats, isAdmin, signIn, emailSignIn, emailSignUp, reset, signOut, subscribe, write, listDocs, putDoc, getBlob, delDoc, aiReady, analyze, get ready() { return ready; } };
+  return { init, watchSeats, writeSeats, isAdmin, signIn, emailSignIn, emailSignUp, reset, signOut, subscribe, write, patch, read, past, listDocs, putDoc, getBlob, delDoc, aiReady, analyze, get ready() { return ready; } };
 })();
 
 /* ===== Interface : socle ===== */
@@ -1779,8 +1843,8 @@ function dayInfo(d) {
   const e = S.data[d] || {};
   let st = R.statusOf(d, S.data, cfg());
   const kind = st === 'work' ? (e.mode === 'remote' ? 'remote' : 'office') : st;
-  const isLv = R.LEAVE.includes(st);
-  return { d, e, st, kind, isLv, state: isLv ? R.stateOf(d, S.data) : '', planned: !e.status, acts: e.activities || [], hours: R.effectiveHours(e), warn: R.warningsFor(d, S.data, cfg()), hol: hName(d), pay: payOn(d) };
+  const isLv = R.LEAVE.includes(st), isReq = R.REQUESTS.includes(st);
+  return { d, e, st, kind, isLv, state: isReq ? R.stateOf(d, S.data) : '', planned: !e.status, acts: e.activities || [], hours: R.effectiveHours(e), warn: R.warningsFor(d, S.data, cfg()), hol: hName(d), pay: payOn(d) };
 }
 const kindLabel = k => k ? t(k) : L('Non planifié', 'Not planned');
 function chip(info, compact) {
@@ -1813,13 +1877,28 @@ function persist() {
   clearTimeout(saveTimer);
   if (!S.local && S.user && S.canWrite) saveTimer = setTimeout(flush, 500);
 }
+/* Envois pas encore confirmés par le serveur : clé → { v, n }. */
+const sending = { data: new Map(), settings: new Map() };
+let sentNo = 0;
+const clearSending = () => { sending.data.clear(); sending.settings.clear(); };
+const toSend = (part, local) => Store.changes(Store.apply(S.full ? {} : S.base?.[part], [...sending[part]].map(([k, x]) => [k, x.v])), local);
 function flush() {
   clearTimeout(saveTimer); saveTimer = null;
   if (S.local || !S.user || !S.canWrite) return Promise.resolve();
-  const sent = clean({ data: S.data, settings: S.settings });
-  return Cloud.write(S.user.uid, { ...sent, version: 2, updatedAt: new Date().toISOString() })
-    .then(() => { S.base = sent; cache(); })
-    .catch(e => toast(L('Synchronisation impossible : ', 'Sync failed: ') + (e.code || e.message), true));
+  const now = clean({ data: S.data, settings: S.settings });
+  const data = toSend('data', now.data), settings = toSend('settings', now.settings);
+  if (!data.length && !settings.length) return Promise.resolve();
+  const uid = S.user.uid, n = ++sentNo, full = S.full, parts = [['data', data], ['settings', settings]];
+  S.full = false;
+  parts.forEach(([p, list]) => list.forEach(([k, v]) => sending[p].set(k, { v, n })));
+  const done = () => parts.forEach(([p, list]) => list.forEach(([k]) => { if (sending[p].get(k)?.n === n) sending[p].delete(k); }));
+  return Cloud.patch(uid, data, settings)
+    .then(() => {
+      if (S.user?.uid !== uid) return;
+      S.base = { data: Store.apply(S.base?.data, data), settings: Store.apply(S.base?.settings, settings) };
+      done(); cache();
+    })
+    .catch(e => { if (full) S.full = true; done(); toast(L('Synchronisation impossible : ', 'Sync failed: ') + (e.code || e.message), true); });
 }
 const clean = o => JSON.parse(JSON.stringify(o));
 function commit() { persist(); applyLook(); render(); }
@@ -1953,7 +2032,7 @@ function render() {
     <nav>${out}</nav>`;
   $('#burger').setAttribute('aria-label', L('Menu', 'Menu'));
   renderStrip();
-  $('#view').innerHTML = (S.error ? `<div class="alert bad"><i class="fa-solid fa-cloud-bolt"></i><div><p>${esc(S.error)}</p></div></div>` : '') + VIEWS[S.view]();
+  $('#view').innerHTML = (S.error ? `<div class="alert bad"><i class="fa-solid fa-cloud-bolt"></i><div><p>${esc(S.error)}</p></div></div>` : '') + lostBanner() + VIEWS[S.view]();
   renderPanel();
 }
 function drawer(open) {
@@ -2443,7 +2522,7 @@ A.resetMonth = async () => {
   const m = S.cursor.slice(0, 7), keys = Object.keys(S.data).filter(d => d.startsWith(m));
   if (!keys.length) return toast(L('Ce mois est déjà vide.', 'This month is already empty.'));
   if (!await confirmBox(L('Vider le mois ?', 'Clear month?'), L(`${keys.length} jour(s) enregistrés en ${monthName(m + '-01')} seront effacés (horaires, congés, activités, comptes rendus).`, `${keys.length} saved day(s) in ${monthName(m + '-01')} will be erased.`, "{0} saved day(s) in {1} will be erased.", [keys.length, monthName(m + '-01')]), t('del'), 'danger')) return;
-  keys.forEach(k => delete S.data[k]); commit();
+  Vault.keep(); keys.forEach(k => delete S.data[k]); commit();
 };
 
 /* ===== Panneau latéral de planification, comptes rendus ===== */
@@ -2544,10 +2623,11 @@ function renderPanel() {
   if (!S.panel) { p.hidden = true; p.innerHTML = ''; return; }
   const d = S.panel.date, i = dayInfo(d), e = i.e, c = cfg();
   const r = R.rhythmFor(d, c);
-  const cat = i.st === 'work' ? 'work' : i.st === 'rest' || i.st === 'holiday' ? 'rest' : i.isLv ? 'leave' : ABSENCES.includes(i.st) ? 'absence' : '';
+  const cat = i.st === 'work' ? 'work' : ['rest', 'holiday', 'fc'].includes(i.st) ? 'rest' : i.isLv ? 'leave' : ABSENCES.includes(i.st) ? 'absence' : '';
   const tab = S.panel.tab || cat;
   const keep = p.querySelector('.panel-scroll')?.scrollTop || 0, same = p.dataset.d === d;
   let body = '';
+  const follow = `<label>${L('Suivi de la demande', 'Request status')}</label><div class="seg wide">${['tosend', 'pending', 'approved', 'rejected'].map(s => `<button data-a="leaveState" data-s="${s}" class="${i.state === s ? 'on' : ''}">${esc(t(s))}</button>`).join('')}</div>`;
   if (tab === 'work') {
     const sh = e.shift || {};
     body = `${shiftPicker(sh)}
@@ -2557,11 +2637,16 @@ function renderPanel() {
       ${i.st === 'work' && e.mode !== 'remote' ? `<div class="row wrap"><button class="btn small" data-a="go" data-v="desks"><i class="fa-solid fa-map-location-dot"></i> ${L('Ouvrir le plan', 'Open the map')}</button>${flexoButton('small primary')}</div>` : ''}`;
   } else if (tab === 'leave') {
     body = `<div class="choices">${R.LEAVE.map(k => `<button class="choice ${i.st === k ? 'on' : ''}" data-a="setLeave" data-k="${k}"><i class="fa-solid ${ICON[k]}"></i><small>${esc(t(k))}</small></button>`).join('')}</div>
-      ${i.isLv ? `<label>${L('Suivi de la demande', 'Request status')}</label><div class="seg wide">${['tosend', 'pending', 'approved', 'rejected'].map(s => `<button data-a="leaveState" data-s="${s}" class="${i.state === s ? 'on' : ''}">${esc(t(s))}</button>`).join('')}</div>` : ''}`;
+      ${i.isLv ? follow : ''}`;
   } else if (tab === 'absence') {
     body = `<div class="choices">${ABSENCES.map(k => `<button class="choice ${i.st === k ? 'on' : ''}" data-a="setStatus" data-k="${k}"><i class="fa-solid ${ICON[k]}"></i><small>${esc(t(k))}</small></button>`).join('')}</div>`;
   } else if (tab === 'rest') {
-    body = `<p class="muted">${i.hol ? esc(i.hol) + '. ' : ''}${L('Journée de repos.', 'Rest day.')}</p>${i.st !== 'rest' ? `<button class="btn" data-a="setStatus" data-k="rest">${L('Mettre en repos', 'Set as rest day')}</button>` : ''}`;
+    /* Sur un jour férié (hors dimanche), on choisit entre repos et férié chômé. */
+    const off = (k, a) => `<button class="choice ${i.st === k ? 'on' : ''}" data-a="${a}" data-k="${k}"><i class="fa-solid ${ICON[k]}"></i><small>${esc(t(k))}</small></button>`;
+    body = (i.hol && R.dow(d) !== 0) || i.st === 'fc'
+      ? `<div class="choices two">${off('rest', 'setStatus')}${off('fc', 'setLeave')}</div>
+      <p class="muted">${L('Un férié chômé n’est pas un congé : rien n’est décompté de votre solde.', 'A “holiday off” is not leave: nothing is taken from your balance.')}</p>${i.st === 'fc' ? fcNext(d) + follow : ''}`
+      : `<p class="muted">${i.hol ? esc(i.hol) + '. ' : ''}${L('Journée de repos.', 'Rest day.')}</p>${i.st !== 'rest' ? `<button class="btn" data-a="setStatus" data-k="rest">${L('Mettre en repos', 'Set as rest day')}</button>` : ''}`;
   }
   p.hidden = false; p.dataset.d = d;
   p.innerHTML = `<header class="panel-head">
@@ -2570,7 +2655,7 @@ function renderPanel() {
       <button class="icon-btn" data-a="panelDay" data-n="1" aria-label="${L('Jour suivant', 'Next day')}"><i class="fa-solid fa-chevron-right"></i></button>
       <button class="icon-btn" data-a="panelClose" aria-label="${t('close')}"><i class="fa-solid fa-xmark"></i></button></header>
     <div class="panel-scroll">
-      ${i.hol ? `<div class="alert tip"><i class="fa-solid fa-star"></i><div><p>${L('Jour férié', 'Public holiday')} : ${esc(i.hol)}</p></div></div>` : ''}${warnBox(i.warn)}
+      ${i.hol ? `<div class="alert tip"><i class="fa-solid fa-star"></i><div><p>${L('Jour férié', 'Public holiday')} : ${esc(i.hol)}</p></div></div>` : ''}${warnBox(tab === 'rest' && i.st === 'fc' ? i.warn.filter(w => w !== 'fcNoCx') : i.warn)}
       <div class="seg wide tabs">${[['work', 'work', 'fa-briefcase'], ['rest', 'rest', 'fa-couch'], ['leave', 'leave', 'fa-umbrella-beach'], ['absence', 'absence', 'fa-briefcase-medical']].map(([k, lb, ic]) => `<button data-a="tab" data-k="${k}" class="${tab === k ? 'on' : ''}"><i class="fa-solid ${ic}"></i><span>${esc(t(lb))}</span></button>`).join('')}</div>
       ${body}
       <h3>${L('Au programme', 'Agenda')}</h3>
@@ -2647,27 +2732,30 @@ A.setLeave = async el => {
       : bal.taken < Math.min(20, bal.available) ? L('Vous devez poser votre reliquat de 4 semaines de CP acquis avant vos C4.', 'Book your remaining 4 weeks of paid leave before using C4.') : '';
     if (msg && !await confirmBox('C4', msg, L('Poser quand même', 'Book anyway'))) return;
   }
-  let next = '', nextStatus = 'cx';
-  if (k === 'fc' && R.holiday(d)) {
-    next = R.afterHoliday(d);
-    const there = S.data[next]?.status;
-    if (there === 'cx') next = '';
-    else if (there && there !== 'rest') {
-      if (!await confirmBox(L('Congé payé obligatoire le lendemain', 'Paid leave required the next day'),
-        L(`Un jour est déjà saisi le ${fLong(next)}. Le remplacer par un congé payé ?`, `Something is already entered on ${fLong(next)}. Replace it with paid leave?`, "Something is already entered on {0}. Replace it with paid leave?", [fLong(next)]), L('Remplacer', 'Replace'))) next = '';
-    }
-    if (next && R.balance(R.takingYear(next), S.data, c).remaining < 1) {
-      nextStatus = await overQuota(1);
-      if (!nextStatus) return;
-      if (nextStatus === 'next') nextStatus = 'cx';
-    }
-  }
   setDay(x => { x.status = k; x.state = x.state || 'tosend'; delete x.mode; delete x.shift; delete x.desk; });
-  if (next) {
-    S.data[next] = { activities: S.data[next]?.activities || [], status: nextStatus, state: 'tosend' };
-    commit();
-    if (nextStatus === 'cx') toast(L(`Congé payé ajouté le ${fLong(next)} : il est obligatoire après un férié chômé.`, `Paid leave added on ${fLong(next)}: it is required after a holiday off.`, "Paid leave added on {0}: it is required after a holiday off.", [fLong(next)]));
+  /* Le férié chômé ne décompte rien : le congé du lendemain n’est compté que lorsqu’on le pose soi-même. */
+  if (k === 'fc' && R.holiday(d) && !hasCx(R.afterHoliday(d))) toast(fcReminder(R.afterHoliday(d)));
+};
+const hasCx = d => S.data[d]?.status === 'cx' && S.data[d].state !== 'rejected';
+const fcReminder = d => L(`Férié chômé noté, rien n’est décompté. Il reste à poser un congé payé le ${fLong(d)}.`, `Holiday off saved, nothing is deducted. Paid leave still has to be booked on ${fLong(d)}.`, "Holiday off saved, nothing is deducted. Paid leave still has to be booked on {0}.", [fLong(d)]);
+/* Sous le férié chômé : le congé payé du lendemain, posé d’un seul geste. */
+function fcNext(d) {
+  const n = R.afterHoliday(d);
+  return hasCx(n) ? `<div class="alert tip"><i class="fa-solid fa-circle-check"></i><div><p>${L(`Congé payé posé le ${fLong(n)}.`, `Paid leave booked on ${fLong(n)}.`, "Paid leave booked on {0}.", [fLong(n)])}</p></div></div>`
+    : `<div class="alert tip"><i class="fa-solid fa-umbrella-beach"></i><div><p>${L(`Il reste à poser un congé payé le ${fLong(n)}. Il sera décompté seulement à ce moment-là.`, `Paid leave still has to be booked on ${fLong(n)}. It is only deducted then.`, "Paid leave still has to be booked on {0}. It is only deducted then.", [fLong(n)])}</p></div></div>
+      <button class="btn primary" data-a="fcCx"><i class="fa-solid fa-plus"></i> ${L('Poser ce congé payé', 'Book this paid leave')}</button>`;
+}
+A.fcCx = async () => {
+  const c = cfg(), n = R.afterHoliday(S.panel.date), there = S.data[n]?.status;
+  if (there && !['rest', 'cx'].includes(there) && !await confirmBox(L('Remplacer cette journée ?', 'Replace this day?'), `${fFull(n)} · ${t(there)}`, L('Remplacer', 'Replace'))) return;
+  let status = 'cx';
+  if (R.balance(R.takingYear(n), S.data, c).remaining < 1) {
+    const choice = await overQuota(1);
+    if (!choice) return;
+    if (choice === 'css') status = 'css';
   }
+  S.data[n] = { activities: S.data[n]?.activities || [], status, state: 'tosend' };
+  commit();
 };
 const overQuota = n => ask(L('Solde de congés dépassé', 'Leave balance exceeded'),
   `<p>${L(`Il manque ${fmtN(n)} jour(s) de congé payé acquis. Préférez-vous un congé sans solde, ou prendre sur la période suivante (anticipation) ?`, `You are ${fmtN(n)} paid leave day(s) short. Unpaid leave, or borrow from the next period?`, "You are {0} paid leave day(s) short. Unpaid leave, or borrow from the next period?", [fmtN(n)])}</p><p class="muted">${L('L’anticipation doit être acceptée par votre responsable. Le sans solde peut réduire les jours acquis.', 'Anticipation needs manager approval. Unpaid leave may reduce accrual.')}</p>`,
@@ -2784,7 +2872,7 @@ A.minutesTxt = () => {
 const stat = (label, value, hint) => `<div class="stat"><small>${esc(label)}</small><b>${esc(value)}</b>${hint ? `<em>${esc(hint)}</em>` : ''}</div>`;
 
 function requests() {
-  const days = Object.keys(S.data).filter(d => R.LEAVE.includes(S.data[d].status)).sort(), out = [];
+  const days = Object.keys(S.data).filter(d => R.REQUESTS.includes(S.data[d].status)).sort(), out = [];
   for (const d of days) {
     const st = R.stateOf(d, S.data), last = out[out.length - 1];
     let joined = false;
@@ -2926,7 +3014,7 @@ function recap() {
   }).join('');
   const c4Left = R.c4(R.takingYear(P.from), S.data, c).remaining;
   const added = P.days.filter(x => x.added);
-  return `<div class="recap">${n('c4') > c4Left ? `<div class="alert bad"><i class="fa-solid fa-gift"></i><div><p>${L(`Vous posez ${n('c4')} jour(s) C4 mais votre planning n’en fait apparaître que ${c4Left} disponible(s).`, `You are booking ${n('c4')} C4 but only ${c4Left} are available.`, "You are booking {0} C4 but only {1} are available.", [n('c4'), c4Left])}</p></div></div>` : ''}<p><b>${L('À poser', 'To book')} : ${[['cx', n('cx')], ['fc', n('fc')], ['c4', n('c4')]].filter(x => x[1] || x[0] === 'cx').map(([k, v]) => nDays(k, v)).join(' · ')}</b> · ${nDays('rest', n('rest'))} ${L('(non décomptés)', '(not counted)')}</p>
+  return `<div class="recap">${n('c4') > c4Left ? `<div class="alert bad"><i class="fa-solid fa-gift"></i><div><p>${L(`Vous posez ${n('c4')} jour(s) C4 mais votre planning n’en fait apparaître que ${c4Left} disponible(s).`, `You are booking ${n('c4')} C4 but only ${c4Left} are available.`, "You are booking {0} C4 but only {1} are available.", [n('c4'), c4Left])}</p></div></div>` : ''}<p><b>${L('À poser', 'To book')} : ${[['cx', n('cx')], ['c4', n('c4')]].filter(x => x[1] || x[0] === 'cx').map(([k, v]) => nDays(k, v)).join(' · ')}</b> · ${[['fc', n('fc')], ['rest', n('rest')]].filter(x => x[1] || x[0] === 'rest').map(([k, v]) => nDays(k, v)).join(' · ')} ${L('(non décomptés)', '(not counted)')}</p>
     ${added.length ? `<div class="alert tip"><i class="fa-solid fa-circle-plus"></i><div>${added.map(x => `<p>${L(`Congé payé ajouté le ${fLong(x.date)} : il est obligatoire après un férié chômé.`, `Paid leave added on ${fLong(x.date)}: it is required after a holiday off.`, "Paid leave added on {0}: it is required after a holiday off.", [fLong(x.date)])}</p>`).join('')}</div></div>` : ''}
     ${html}<p class="muted">${L('Les repos sont des propositions. Touchez une case pour changer : Repos → Congé payé → Férié chômé → C4.', 'Rest days are suggestions. Tap a tile to change: Rest → Paid leave → Holiday off → C4.')}${P.days.length && (R.dow(P.days[0].date) > 1 || R.dow(P.days[P.days.length - 1].date) < 6) ? ' ' + L('Semaine incomplète : les jours hors de la période sont comptés comme libres. Si vous y travaillez, passez un congé en repos.', 'Partial week: days outside the range are treated as free. If you work them, switch a leave day to rest.') : ''}</p>
     ${problems.length ? `<div class="alert bad"><i class="fa-solid fa-triangle-exclamation"></i><div>${problems.map(([d, codes]) => `<p><b>${esc(fShort(d))}</b> : ${codes.map(k => esc(WARN[k]())).join(' ')}</p>`).join('')}</div></div>` : ''}
@@ -3119,10 +3207,10 @@ function miniMonth(first, P) {
   let cells = [0, 1, 2, 3, 4, 5, 6].map(i => `<span class="pd-h">${esc(dayName(i).slice(0, 2))}</span>`).join('') + '<span></span>'.repeat(R.dow(first));
   for (let d = first; d <= last; d = R.add(d, 1)) {
     const e = S.data[d] || {}, st = e.status && e.state !== 'rejected' ? e.status : '';
-    const leave = R.LEAVE.includes(st), hol = R.holiday(d), sun = R.dow(d) === 0;
-    const bad = leave && R.warningsFor(d, S.data, cfg()).length;
-    const cls = [leave ? 'leave s-' + st : st === 'work' ? 'busy' : '', hol ? 'ferie' : '', sun ? 'sun' : '', a && d >= a && d <= b ? 'excl' : '', d === td ? 'today' : '', bad ? 'bad' : ''].join(' ');
-    cells += `<button type="button" class="${cls}" data-a="pickDay" data-d="${d}" ${sun && !leave ? 'disabled' : ''} aria-pressed="${leave}" aria-label="${esc(fLong(d) + (leave ? ', ' + longLabel(st) : hol ? ', ' + hName(d) : ''))}">${+d.slice(8)}</button>`;
+    const leave = R.LEAVE.includes(st), off = st === 'fc', booked = leave || off, hol = R.holiday(d), sun = R.dow(d) === 0;
+    const bad = booked && R.warningsFor(d, S.data, cfg()).length;
+    const cls = [leave ? 'leave s-' + st : off ? 'chome' : st === 'work' ? 'busy' : '', hol ? 'ferie' : '', sun ? 'sun' : '', a && d >= a && d <= b ? 'excl' : '', d === td ? 'today' : '', bad ? 'bad' : ''].join(' ');
+    cells += `<button type="button" class="${cls}" data-a="pickDay" data-d="${d}" ${sun && !booked ? 'disabled' : ''} aria-pressed="${booked}" aria-label="${esc(fLong(d) + (booked ? ', ' + longLabel(st) : hol ? ', ' + hName(d) : ''))}">${+d.slice(8)}</button>`;
   }
   return `<div class="pm"><h4>${esc(monthName(first))}</h4><div class="pm-grid">${cells}</div></div>`;
 }
@@ -3142,7 +3230,7 @@ function leaveCard() {
     <div class="pm-months">${months.map(m => `<button type="button" data-a="pickMonth" data-m="${m}" class="${m === P.month ? 'on' : ''}">${esc(fmt(m, { month: 'short' }))}${count(m) ? `<b>${count(m)}</b>` : ''}</button>`).join('')}</div>
     <div class="row between"><button class="btn small" data-a="pickStep" data-n="-1" ${months.indexOf(P.month) === 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> ${L('Précédent', 'Previous')}</button><button class="btn small" data-a="pickStep" data-n="1" ${months.indexOf(P.month) === 11 ? 'disabled' : ''}>${L('Suivant', 'Next')} <i class="fa-solid fa-chevron-right"></i></button></div>
     <div class="pm-row" data-pos="${months.indexOf(P.month) - start}">${months.slice(start, start + 2).map(m => miniMonth(m, P)).join('')}</div>
-    <ul class="pm-key"><li><i class="k-cx"></i>${longLabel('cx')}</li><li><i class="k-c4"></i>C4</li><li><i class="k-fc"></i>${t('fc')}</li><li><i class="k-excl"></i>${L('Période d’exclusion du 3e C4', '3rd C4 excluded window')}</li><li><i class="k-ferie"></i>${t('holidays')}</li></ul>
+    <ul class="pm-key"><li><i class="k-cx"></i>${longLabel('cx')}</li><li><i class="k-c4"></i>C4</li><li><i class="k-excl"></i>${L('Période d’exclusion du 3e C4', '3rd C4 excluded window')}</li><li><i class="k-ferie"></i>${t('holidays')}</li><li><i class="k-fc"></i>${t('fc')}</li></ul>
     <div class="excl-box"><i class="fa-solid fa-lock"></i><div>${win
       ? `<p><b>${L('Période d’exclusion', 'Excluded window')}${colon()}${range(win)}</b></p><p>${L('Elle est fixée par la règle et ne se modifie pas. Des congés épars y restent possibles : seul un congé principal de 10 jours d’affilée posé dedans ne compte pas pour le 3e C4.', 'Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.')}</p>`
       : `<p>${L('Les dates d’exclusion de cette période ne sont pas encore communiquées.', 'The excluded dates for this period are not published yet.')}</p>`}</div></div>
@@ -3161,8 +3249,8 @@ function clearDay(d) {
 }
 A.pickDay = async el => {
   const d = el.dataset.d, P = pickState(), old = S.data[d] || {}, c = cfg();
-  if (old.status && R.LEAVE.includes(old.status) && old.state !== 'rejected') {
-    if (old.state === 'approved' && !await confirmBox(L('Retirer ce congé validé ?', 'Remove this approved leave?'), fFull(d), t('del'), 'danger')) return;
+  if (old.status && R.REQUESTS.includes(old.status) && old.state !== 'rejected') {
+    if (old.state === 'approved' && !await confirmBox(old.status === 'fc' ? L('Retirer ce férié chômé validé ?', 'Remove this approved holiday off?') : L('Retirer ce congé validé ?', 'Remove this approved leave?'), fFull(d), t('del'), 'danger')) return;
     clearDay(d); return commit();
   }
   if (R.dow(d) === 0) return;
@@ -3171,7 +3259,7 @@ A.pickDay = async el => {
   if (['work', 'sick', 'stop'].includes(old.status) && !await confirmBox(L('Remplacer cette journée ?', 'Replace this day?'), `${fFull(d)} · ${t(old.status)}`, L('Remplacer', 'Replace'))) return;
   S.data[d] = { activities: old.activities || [], status, state: d < today() ? 'approved' : 'tosend' };
   commit();
-  if (holidayDay) toast(L('Férié chômé posé : ajoutez un congé payé le lendemain.', '“Holiday off” booked: add paid leave the next day.'));
+  if (holidayDay) { if (!hasCx(R.afterHoliday(d))) toast(fcReminder(R.afterHoliday(d))); }
   else if (status === 'cx' && R.balance(R.takingYear(d), S.data, c).remaining < 0) toast(L('Attention : vous dépassez votre solde de congés payés.', 'Careful: you are over your paid leave balance.'), true);
 };
 
@@ -3208,6 +3296,7 @@ A.specialDel = el => { cfg().specials.splice(+el.dataset.i, 1); commit(); };
 VIEWS.account = () => {
   const old = legacyLocal();
   return `<h1>${esc(t('account'))}</h1>
+  ${rescueCard()}
   ${card(L('Sauvegarde', 'Backup'), 'fa-database', `<p class="muted">${S.local ? L('Mode local : les données restent dans ce navigateur. Exportez une copie de temps en temps.', 'Local mode: data stays in this browser. Export a copy now and then.') : L('Synchronisé avec votre compte.', 'Synced with your account.')}</p>
     <div class="row wrap"><button class="btn" data-a="exportAll"><i class="fa-solid fa-download"></i> ${L('Exporter mon planning', 'Export my planning')}</button>
     <label class="btn"><i class="fa-solid fa-upload"></i> ${L('Importer une copie', 'Import a copy')}<input type="file" accept=".json" data-c="importAll" hidden></label></div>`)}
@@ -3236,12 +3325,112 @@ C.importAll = async el => {
     const j = JSON.parse(await el.files[0].text());
     if (j.app !== 'playcrc' || !j.data) throw 0;
     if (!await confirmBox(L('Importer cette copie ?', 'Import this copy?'), L(`${Object.keys(j.data).length} jour(s). Les jours en commun et vos réglages seront remplacés.`, `${Object.keys(j.data).length} day(s). Matching days and settings are replaced.`, "{0} day(s). Matching days and settings are replaced.", [Object.keys(j.data).length]), L('Importer', 'Import'))) return;
-    Object.assign(S.data, Store.migrateData(j.data, today())); S.settings = Store.cleanSettings(j.settings); commit();
+    Vault.keep(); Object.assign(S.data, Store.migrateData(j.data, today())); S.settings = Store.cleanSettings(j.settings); commit();
   } catch (e) { toast(L('Fichier non reconnu.', 'Unrecognised file.'), true); }
 };
 A.wipe = async () => {
   if (!await confirmBox(L('Tout effacer ?', 'Erase everything?'), L('Tous les jours, activités et comptes rendus seront supprimés définitivement. Exportez d’abord une copie si besoin.', 'All days, activities and minutes will be permanently deleted.'), t('del'), 'danger')) return;
-  S.data = {}; cfg().manualCx = {}; cfg().manualC4 = {}; cfg().ttOk = {}; commit();
+  Vault.keep(); S.data = {}; cfg().manualCx = {}; cfg().manualC4 = {}; cfg().ttOk = {}; commit();
+};
+
+/* ===== Filet de sécurité : copies automatiques sur l'appareil et récupération de jours perdus ===== */
+const Vault = (() => {
+  const key = k => `playcrc2:${k}:${S.user && !S.local ? S.user.uid : 'local'}`;
+  const read = k => { try { return JSON.parse(localStorage.getItem(key(k))); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(key(k), JSON.stringify(v)); return true; } catch (e) { return false; } };
+  /* Les 12 derniers états, plus le plus complet jamais vu sur cet appareil. */
+  function keep(data = S.data) {
+    const n = Object.keys(data).length;
+    if (!n) return;
+    const copy = { at: Date.now(), data: clean(data) }, best = read('best');
+    if (!best || n >= Object.keys(best.data).length) write('best', copy);
+    const list = read('hist') || [];
+    if (list[0] && Store.same(list[0].data, data)) return;
+    list.unshift(copy);
+    list.length = Math.min(list.length, 12);
+    while (list.length && !write('hist', list)) list.pop();
+  }
+  /* Avant d'appliquer une synchro : garde une copie, et note les jours qu'elle retirerait. */
+  function guard(next) {
+    if (Object.keys(S.data).some(d => !Store.same(S.data[d], next[d]))) keep();
+    const gone = Object.keys(S.data).filter(d => !(d in next));
+    if (gone.length) write('lost', { ...read('lost'), ...Object.fromEntries(gone.map(d => [d, S.data[d]])) });
+    return gone.length > 0;
+  }
+  const lost = () => Object.entries(read('lost') || {}).filter(([d]) => !S.data[d]);
+  const forget = () => { try { localStorage.removeItem(key('lost')); } catch (e) { /* stockage indisponible */ } };
+  const copies = () => [read('best'), ...(read('hist') || [])].filter(Boolean);
+  return { keep, guard, lost, forget, copies };
+})();
+
+const recovered = n => toast(L(`${n} jour(s) récupéré(s).`, `${n} day(s) recovered.`, "{0} day(s) recovered.", [n]));
+function lostBanner() {
+  const n = S.local || !S.user ? 0 : Vault.lost().length;
+  return n ? `<div class="alert bad" role="alert"><i class="fa-solid fa-triangle-exclamation"></i><div><p>${L(`${n} jour(s) viennent d’être retirés par la synchronisation (autre appareil ou autre onglet).`, `${n} day(s) were just removed by syncing (another device or tab).`, "{0} day(s) were just removed by syncing (another device or tab).", [n])}</p>
+    <div class="row wrap"><button class="btn small primary" data-a="lostBack">${L('Les remettre', 'Put them back')}</button><button class="btn small" data-a="lostDrop">${L('C’était voulu', 'That was intended')}</button></div></div></div>` : '';
+}
+A.lostBack = () => { const list = Vault.lost(); list.forEach(([d, e]) => { S.data[d] = e; }); Vault.forget(); commit(); recovered(list.length); };
+A.lostDrop = () => { Vault.forget(); render(); };
+
+/* ---- Recherche dans toutes les copies ---- */
+const RESCUE = { busy: false, sources: null, errors: [] };
+const when = at => new Intl.DateTimeFormat(LOCALES[lang()], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(at);
+function compare(src) {
+  const missing = Object.keys(src.data).filter(d => !S.data[d]);
+  const differ = Object.keys(src.data).filter(d => S.data[d] && !Store.same(S.data[d], src.data[d]));
+  return { ...src, missing, differ };
+}
+/* Une seule ligne par contenu, les plus complètes puis les plus récentes d'abord. */
+function candidates() {
+  const seen = new Set();
+  return (RESCUE.sources || []).slice().sort((a, b) => (b.at || 0) - (a.at || 0)).map(compare)
+    .filter(x => x.missing.length || x.differ.length)
+    .filter(x => { const k = Store.canon(x.missing.concat(x.differ).sort().map(d => [d, x.data[d]])); return !seen.has(k) && seen.add(k); })
+    .sort((a, b) => b.missing.length - a.missing.length || (b.at || 0) - (a.at || 0));
+}
+const allMissing = list => list.slice().sort((a, b) => (a.at || 0) - (b.at || 0)).reduce((out, x) => { x.missing.forEach(d => { out[d] = x.data[d]; }); return out; }, {});
+const sourceName = x => x.kind === 'device' ? L(`Cet appareil, ${when(x.at)}`, `This device, ${when(x.at)}`, "This device, {0}", [when(x.at)])
+  : x.kind === 'server' ? `Firebase, ${when(x.at)}` : L('Ancienne version de l’application', 'Old version of the app');
+
+function rescueCard() {
+  let out = '';
+  if (RESCUE.busy) out = `<p class="muted" role="status"><i class="fa-solid fa-spinner fa-spin"></i> ${L('Recherche en cours…', 'Searching…')}</p>`;
+  else if (RESCUE.sources) {
+    const list = candidates(), n = Object.keys(allMissing(list)).length;
+    out = (RESCUE.errors.length ? `<div class="alert bad"><i class="fa-solid fa-plug-circle-xmark"></i><div><p>${L(`L’historique Firebase n’a pas pu être lu (code ${RESCUE.errors.join(', ')}).`, `Firebase history could not be read (code ${RESCUE.errors.join(', ')}).`, "Firebase history could not be read (code {0}).", [RESCUE.errors.join(', ')])}</p></div></div>` : '')
+      + (n ? `<button class="btn primary wide" data-a="rescueAll"><i class="fa-solid fa-life-ring"></i> ${L(`Récupérer les ${n} jour(s) absents`, `Recover the ${n} missing day(s)`, "Recover the {0} missing day(s)", [n])}</button>` : '')
+      + (list.length ? `<ul class="plain facts">${list.slice(0, 8).map((x, i) => `<li><span><b>${esc(sourceName(x))}</b><br><small class="muted">${L(`${x.missing.length} absent(s) aujourd’hui, ${x.differ.length} différent(s)`, `${x.missing.length} missing today, ${x.differ.length} different`, "{0} missing today, {1} different", [x.missing.length, x.differ.length])}</small></span><button class="btn small" data-a="rescueOne" data-i="${i}">${L('Remettre cette version', 'Restore this version')}</button></li>`).join('')}</ul>`
+        : `<p class="muted">${L('Aucune copie ne contient un jour qui vous manque aujourd’hui.', 'No copy holds a day that you are missing today.')}</p>`);
+  }
+  return card(L('Retrouver des jours perdus', 'Find lost days'), 'fa-clock-rotate-left', `<p class="muted">${S.local ? L('Cherche dans les copies gardées sur cet appareil.', 'Searches the copies kept on this device.') : L('Cherche dans les copies de cet appareil et dans les versions que Firebase garde pendant une heure.', 'Searches the copies on this device and the versions Firebase keeps for one hour.')}</p>
+    <button class="btn" data-a="rescue" ${RESCUE.busy ? 'disabled' : ''}><i class="fa-solid fa-magnifying-glass"></i> ${L('Chercher', 'Search')}</button>${out}`);
+}
+
+A.rescue = async () => {
+  if (RESCUE.busy) return;
+  Object.assign(RESCUE, { busy: true, sources: null, errors: [] }); render();
+  const found = [], add = (kind, at, raw) => { const data = Store.migrateData(raw, today()); if (Object.keys(data).length) found.push({ kind, at, data }); };
+  Vault.copies().forEach(c => add('device', c.at, c.data));
+  legacyLocal().forEach(raw => add('old', 0, raw));
+  if (!S.local && S.user && Cloud.ready) {
+    try { const doc = await Cloud.read(S.user.uid); if (doc?.backupV1) add('old', 0, doc.backupV1); } catch (e) { RESCUE.errors.push(e.code || 'network'); }
+    try {
+      const h = await Cloud.past(S.user.uid);
+      h.versions.forEach(v => add('server', v.at, v.doc.data));
+      if (!h.versions.length) RESCUE.errors.push(...h.errors);
+    } catch (e) { RESCUE.errors.push(e.code || 'network'); }
+  }
+  Object.assign(RESCUE, { busy: false, sources: found }); render();
+};
+A.rescueAll = () => {
+  const days = allMissing(candidates());
+  Vault.keep(); Object.assign(S.data, clean(days)); Vault.forget(); commit(); recovered(Object.keys(days).length);
+};
+A.rescueOne = async el => {
+  const x = candidates()[+el.dataset.i];
+  if (!x) return;
+  if (!await confirmBox(L('Remettre cette version ?', 'Restore this version?'), L(`${x.missing.length} jour(s) absents seront ajoutés et ${x.differ.length} jour(s) remplacés. Les autres jours ne changent pas.`, `${x.missing.length} missing day(s) will be added and ${x.differ.length} day(s) replaced. Other days stay as they are.`, "{0} missing day(s) will be added and {1} day(s) replaced. Other days stay as they are.", [x.missing.length, x.differ.length]), L('Remettre', 'Restore'))) return;
+  Vault.keep(); x.missing.concat(x.differ).forEach(d => { S.data[d] = clean(x.data[d]); }); commit(); recovered(x.missing.length + x.differ.length);
 };
 
 /* ===== Mon rapport : mois, période de congés (juin → mai) ou année civile ===== */
@@ -3309,7 +3498,9 @@ VIEWS.report = () => {
           .concat(`<tr class="total"><th>Total</th><td>${s.office}</td><td>${s.remote}</td><td>${leave}</td><td>${s.fc}</td><td>${Math.round(s.minutes / 60)}</td></tr>`))}`, 'full');
   }
 
-  const groups = requests().filter(q => q.to >= r.from && q.from <= r.to);
+  /* « Mes congés » ne liste que de vrais congés : les fériés chômés sont comptés à part. */
+  const groups = requests().map(q => { const days = q.days.filter(d => R.LEAVE.includes(S.data[d].status)); return { ...q, days, from: days[0], to: days[days.length - 1] }; })
+    .filter(q => q.days.length && q.to >= r.from && q.from <= r.to);
   const warns = R.allWarnings(S.data, c, r.from).filter(w => w.date <= r.to);
   const weeks = rangeDays(r.from, r.to).filter(d => R.dow(d) === 0).map(d => R.rhythmFor(d, c).type);
   const absTxt = absent ? L(`, <b>${absent}</b> jour(s) d’absence`, `, <b>${absent}</b> day(s) of absence`, ", <b>{0}</b> day(s) of absence", [absent]) : '';
@@ -4102,9 +4293,10 @@ const onbRanges = () => onb.periods.filter(p => p.from && p.to);
 function onbDays(settings) {
   const data = { ...S.data }, out = [];
   for (const p of onbRanges()) for (const x of R.plan(p.from, p.to, data, settings).days) {
-    if (data[x.date]?.status) continue;
+    /* On note les congés réellement pris : rien n’est ajouté hors des dates saisies. */
+    if (x.added || data[x.date]?.status) continue;
     const e = { activities: [], ...data[x.date], status: x.status };
-    if (R.LEAVE.includes(x.status)) e.state = x.date < today() ? 'approved' : 'tosend';
+    if (R.REQUESTS.includes(x.status)) e.state = x.date < today() ? 'approved' : 'tosend';
     data[x.date] = e; out.push([x.date, e]);
   }
   return out;
@@ -4461,7 +4653,8 @@ A.signout = async () => {
   localStorage.removeItem('playcrc2:mode');
   const wasLocal = S.local;
   closeOnboarding(); drawer(false);
-  Object.assign(S, { user: null, local: false, admin: false, canWrite: false, data: {}, base: null, panel: null, view: 'home', extra: {} });
+  clearSending();
+  Object.assign(S, { user: null, local: false, admin: false, canWrite: false, full: false, data: {}, base: null, panel: null, view: 'home', extra: {} });
   S.settings = { ...Store.defaults(), lang: savedLang() || browserLang() }; S.langChosen = ''; resetDocs();
   if (!wasLocal && Cloud.ready) await Cloud.signOut();
   showLogin();
@@ -4483,7 +4676,7 @@ let unsubscribe = null;
 function start() {
   $('#login').hidden = true; $('#app').hidden = false;
   S.error = ''; S.canWrite = false;
-  initialState(); S.cursor = today(); applyLook(); render();
+  initialState(); clearSending(); S.full = false; Vault.keep(); S.cursor = today(); applyLook(); render();
   if (S.local) return;                       // l'assistant de départ n'est proposé qu'avec un compte
   const uid = S.user.uid, adminKey = 'playcrc2:admin:' + uid;
   S.admin = localStorage.getItem(adminKey) === '1';
@@ -4492,34 +4685,39 @@ function start() {
     S.admin = yes; localStorage.setItem(adminKey, yes ? '1' : '');
     if (['desks', 'account', 'settings'].includes(S.view) && !document.activeElement?.matches('input,textarea,select')) render();
   });
-  unsubscribe = Cloud.subscribe(S.user.uid, (doc, fromCache) => {
-    if (!doc && fromCache) return;            // on attend le serveur avant d'écrire quoi que ce soit
+  unsubscribe = Cloud.subscribe(uid, (doc, meta) => {
+    /* On n'agit que sur un état confirmé par le serveur : une copie gardée en cache peut dater. */
+    if (meta.fromCache || meta.pending) return;
+    const hadError = !!S.error, before = Store.canon([S.data, S.settings]);
     S.canWrite = true; S.error = '';
-    if (!doc) { persist(); maybeOnboard(); return; }
+    if (!doc) { S.base = null; persist(); maybeOnboard(); if (hadError) render(); return; }
     const legacy = doc.version !== 2;
     const remote = clean({ data: Store.migrateData(doc.data, today()), settings: legacy ? {} : Store.cleanSettings(doc.settings) });
+    let data, settings = S.settings;
     if (S.base) {
-      S.data = Store.merge3(S.base.data, S.data, remote.data);
-      if (!legacy) S.settings = Store.cleanSettings(Store.merge3(S.base.settings, S.settings, remote.settings));
+      data = Store.merge3(S.base.data, S.data, remote.data, sending.data);
+      if (!legacy) settings = Store.cleanSettings(Store.merge3(S.base.settings, S.settings, remote.settings, sending.settings));
     } else {
-      S.data = { ...S.data, ...remote.data };
-      if (!legacy) S.settings = remote.settings;
+      data = { ...S.data, ...remote.data };
+      if (!legacy) settings = remote.settings;
     }
+    const removed = Vault.guard(data);      // copie gardée sur l'appareil si la synchro retire des jours
+    S.data = data; S.settings = settings;
     if (S.langChosen) S.settings.lang = S.langChosen;   // la langue choisie à l'ouverture l'emporte
-    const unsent = legacy || JSON.stringify(S.data) !== JSON.stringify(remote.data) || JSON.stringify(S.settings) !== JSON.stringify(remote.settings);
     S.base = remote;
     cache();
+    if (legacy) S.full = true;
     if (legacy && !doc.backupV1) {
       /* Ancien format : on garde une copie intacte avant d'écrire le nouveau. */
       S.canWrite = false;
-      Cloud.write(S.user.uid, clean({ backupV1: doc.data || {} }))
+      Cloud.write(uid, clean({ backupV1: doc.data || {} }))
         .then(() => { S.canWrite = true; persist(); })
         .catch(() => { S.error = L('Impossible de sauvegarder une copie de l’ancien planning : rien n’a été modifié sur le serveur.', 'Could not back up the old planning: nothing changed on the server.'); render(); });
-    } else if (unsent) persist();
+    } else persist();                       // n'envoie rien s'il n'y a aucune différence
     applyLook();
-    if (!fromCache) maybeOnboard();
+    maybeOnboard();
     if (document.activeElement?.matches('input,textarea,select') || !$('#minutes').hidden) return;
-    render();
+    if (hadError || removed || Store.canon([S.data, S.settings]) !== before) render();
   }, err => {
     S.canWrite = false;
     S.error = L('Lecture du serveur impossible, la synchronisation est suspendue pour ne rien écraser : ', 'Cannot read the server; sync paused: ') + err.code;
