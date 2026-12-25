@@ -406,6 +406,18 @@ details.more>summary{padding:.7rem 0;font-weight:600;cursor:pointer}details.more
 .shift-ends{display:flex;flex-direction:column;gap:.6rem;padding:.8rem;border-radius:14px;background:var(--soft)}.shift-ends p{margin:0;font-size:.82rem;font-weight:600}
 .shift-ends>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 .shift-ends button{padding:.75rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:1.2rem}.shift-ends button.on{background:var(--primary);border-color:var(--primary);color:var(--on)}
+:root{--swap:#d98e00}:root[data-mode=dark]{--swap:#ffc247}
+.swap-wait,.cell.swap-wait,.mcell.swap-wait,.mcell.sel.swap-wait,.wrow.swap-wait,.daystrip button.swap-wait{box-shadow:0 0 0 2px var(--swap),0 0 10px 2px color-mix(in srgb,var(--swap) 55%,transparent);animation:swapGlow 1.8s ease-in-out infinite}
+@keyframes swapGlow{50%{box-shadow:0 0 0 2px var(--swap),0 0 18px 6px color-mix(in srgb,var(--swap) 65%,transparent)}}
+.swap-tag{display:inline-flex;align-items:baseline;gap:.3rem;align-self:flex-start;max-width:100%;padding:.18rem .45rem;border-radius:8px;font-size:.68rem;font-weight:600;line-height:1.25;text-align:left}
+.swap-tag span{min-width:0;overflow-wrap:anywhere}
+.swap-tag.wait{background:color-mix(in srgb,var(--swap) 20%,var(--surface));color:color-mix(in srgb,var(--swap) 45%,var(--ink))}
+.swap-tag.done{background:color-mix(in srgb,var(--primary) 14%,var(--surface));color:var(--primary)}
+.col-head .swap-tag{align-self:center}
+.mcell .sw{position:absolute;right:3px;bottom:3px;font-size:.55rem;color:var(--primary)}.mcell.swap-wait .sw{color:var(--swap)}
+.wrow .sw{color:var(--primary)}.wrow.swap-wait .sw{color:var(--swap)}
+.swap-card small{display:block}.swap-card.is-pending{border-color:var(--swap)}.swap-card.is-rejected b{text-decoration:line-through;opacity:.65}
+@media(max-width:1100px){.cell .swap-tag span,.col-head .swap-tag span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{:root,:root[data-mode=dark]{--surface:#fff;--ink:#222;--bg:#fff;--soft:#f4f0f1;--line:#ddd;--muted:#555;--shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:inline}.card,.kpi{break-inside:avoid}.card.full{break-inside:auto}#nav,#top,#strip,#panel,.no-print,.cal-bar,#drawer,#drawerShade,#toasts{display:none!important}body{background:#fff}#view{padding:0;margin:0}#minutes:not([hidden]){position:static}#minutes:not([hidden])~*{display:none}body:has(#minutes:not([hidden])) #app{display:none}}
 /* Lieu de travail « À définir » : contour en pointillés partout. */
@@ -469,6 +481,7 @@ const I18N = {
   documents: 'Mes documents|My documents|Mis documentos|Os meus documentos|I miei documenti|Mijn documenten|Meine Dokumente',
   account: 'Compte et données|Account & data|Cuenta y datos|Conta e dados|Account e dati|Account en gegevens|Konto & Daten',
   signout: 'Se déconnecter|Sign out|Cerrar sesión|Terminar sessão|Esci|Uitloggen|Abmelden',
+  swap: 'Shift swap|Shift swap|Cambio de turno|Troca de turno|Cambio turno|Dienstruil|Schichttausch',
   work: 'En service|On shift|De turno|De serviço|In turno|Aan het werk|Im Dienst',
   rest: 'Repos|Day off|Descanso|Folga|Riposo|Vrij|Frei',
   leave: 'Congé|Leave|Permiso|Licença|Congedo|Verlof|Urlaub',
@@ -760,7 +773,7 @@ Object.assign(TR, {
 '10 consecutive paid days between 1 May and 31 October {0} (now: {1})': ['10 días de vacaciones seguidos entre el 1 de mayo y el 31 de octubre de {0} (ahora: {1})', '10 dias de férias seguidos entre 1 de maio e 31 de outubro de {0} (atual: {1})', '10 giorni di ferie consecutivi tra il 1° maggio e il 31 ottobre {0} (ora: {1})', '10 verlofdagen aaneengesloten tussen 1 mei en 31 oktober {0} (nu: {1})', '10 Urlaubstage am Stück zwischen 1. Mai und 31. Oktober {0} (jetzt: {1})'],
 'Balance on 31 October: {0} (8–9 → 1 C4; 10+ → 2)': ['Saldo a 31 de octubre: {0} (8–9 → 1 C4; 10 o más → 2)', 'Saldo a 31 de outubro: {0} (8–9 → 1 C4; 10 ou mais → 2)', 'Saldo al 31 ottobre: {0} (8–9 → 1 C4; 10 o più → 2)', 'Saldo op 31 oktober: {0} (8–9 → 1 C4; 10+ → 2)', 'Saldo am 31. Oktober: {0} (8–9 → 1 C4; ab 10 → 2)'],
 'Paid days between 1 November and 30 April: {0} (3 for 1 C4, 5 for 2)': ['Vacaciones entre el 1 de noviembre y el 30 de abril: {0} (3 para 1 C4, 5 para 2)', 'Férias entre 1 de novembro e 30 de abril: {0} (3 para 1 C4, 5 para 2)', 'Ferie tra il 1° novembre e il 30 aprile: {0} (3 per 1 C4, 5 per 2)', 'Verlof tussen 1 november en 30 april: {0} (3 voor 1 C4, 5 voor 2)', 'Urlaubstage zwischen 1. November und 30. April: {0} (3 für 1 C4, 5 für 2)'],
-'3rd C4: main leave of 10+ days outside {0} → {1}': ['3.er C4: vacaciones principales de 10 días o más fuera del periodo {0} → {1}', '3.º C4: férias principais de 10 dias ou mais fora do período {0} → {1}', '3° C4: ferie principali di almeno 10 giorni fuori dal periodo {0} → {1}', '3e C4: hoofdverlof van minstens 10 dagen buiten {0} → {1}', '3. C4: Haupturlaub ab 10 Tagen außerhalb von {0} → {1}'],
+
 
 
 'statutory': ['legales', 'legais', 'di legge', 'wettelijk', 'gesetzlich'],
@@ -1188,7 +1201,7 @@ Object.assign(TR, {
   'File for GitHub': ['Archivo para GitHub', 'Ficheiro para o GitHub', 'File per GitHub', 'Bestand voor GitHub', 'Datei für GitHub'],
   'Upload it to GitHub next to index.html. After each change, download it again and replace the old one.': ['Súbelo a GitHub junto a index.html. Después de cada cambio, vuelve a descargarlo y sustituye el anterior.', 'Carregue-o no GitHub junto de index.html. Depois de cada alteração, descarregue-o novamente e substitua o anterior.', 'Caricalo su GitHub accanto a index.html. Dopo ogni modifica, scaricalo di nuovo e sostituisci quello vecchio.', 'Zet het op GitHub naast index.html. Download het na elke wijziging opnieuw en vervang het oude.', 'Laden Sie sie neben index.html auf GitHub hoch. Laden Sie sie nach jeder Änderung erneut herunter und ersetzen Sie die alte.']
 });
-Object.assign(TR, {"Woman":["Mujer","Mulher","Donna","Vrouw","Frau"],"Man":["Hombre","Homem","Uomo","Man","Mann"],"Your coefficient":["Su coeficiente","O seu coeficiente","Il suo coefficiente","Uw coëfficiënt","Ihr Koeffizient"],"Upcoming contract: starts {0}.":["Contrato próximo: empieza el {0}.","Contrato futuro: começa a {0}.","Contratto futuro: inizia il {0}.","Toekomstig contract: start op {0}.","Künftiger Vertrag: Beginn am {0}."],"Length of service: under a month":["Antigüedad: menos de un mes","Antiguidade: menos de um mês","Anzianità: meno di un mese","Dienstjaren: minder dan een maand","Betriebszugehörigkeit: unter einem Monat"],"{0} years":["{0} años","{0} anos","{0} anni","{0} jaar","{0} Jahre"],"1 year":["1 año","1 ano","1 anno","1 jaar","1 Jahr"],"{0} mo.":["{0} meses","{0} meses","{0} mesi","{0} mnd.","{0} Mon."],"Length of service: {0}":["Antigüedad: {0}","Antiguidade: {0}","Anzianità: {0}","Dienstjaren: {0}","Betriebszugehörigkeit: {0}"],"days":["días","dias","giorni","dagen","Tage"],"Next payday":["Próxima paga","Próximo pagamento","Prossimo stipendio","Volgende uitbetaling","Nächste Zahlung"],"worked":["trabajadas","trabalhadas","lavorate","gewerkt","gearbeitet"],"of planned work":["de trabajo previstas","de trabalho planeadas","di lavoro previste","gepland werk","geplante Arbeit"],"Start of day":["Inicio de la jornada","Início do dia","Inizio giornata","Begin van de dag","Arbeitsbeginn"],"End of day":["Fin de la jornada","Fim do dia","Fine giornata","Einde van de dag","Arbeitsende"],"Day timeline":["Desarrollo del día","Desenrolar do dia","Svolgimento della giornata","Verloop van de dag","Tagesablauf"],"3rd C4: window not published for this year.":["3.er C4: periodo no publicado para este año.","3.º C4: período não publicado para este ano.","3º C4: periodo non pubblicato per quest’anno.","3e C4: periode voor dit jaar niet gepubliceerd.","3. C4: Zeitraum für dieses Jahr nicht veröffentlicht."],"Main leave: at least 10 days in a row between 1 May and 31 October.":["Vacaciones principales: al menos 10 días seguidos entre el 1 de mayo y el 31 de octubre.","Férias principais: pelo menos 10 dias seguidos entre 1 de maio e 31 de outubro.","Ferie principali: almeno 10 giorni consecutivi tra il 1º maggio e il 31 ottobre.","Hoofdverlof: minstens 10 dagen achter elkaar tussen 1 mei en 31 oktober.","Haupturlaub: mindestens 10 Tage am Stück zwischen 1. Mai und 31. Oktober."],"Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.":["Saldo a 31 de octubre de 8 o 9 días: 1 C4; 10 o más: 2 C4.","Saldo a 31 de outubro de 8 ou 9 dias: 1 C4; 10 ou mais: 2 C4.","Saldo al 31 ottobre di 8 o 9 giorni: 1 C4; 10 o più: 2 C4.","Saldo op 31 oktober van 8 of 9 dagen: 1 C4; 10 of meer: 2 C4.","Saldo am 31. Oktober von 8 oder 9 Tagen: 1 C4; ab 10: 2 C4."],"Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.":["Entre el 1 de noviembre y el 30 de abril, haber tomado 3 días para usar 1 C4, 5 para usar 2.","Entre 1 de novembro e 30 de abril, gozar 3 dias para usar 1 C4, 5 para usar 2.","Tra il 1º novembre e il 30 aprile, aver preso 3 giorni per usare 1 C4, 5 per usarne 2.","Tussen 1 november en 30 april 3 dagen opnemen voor 1 C4, 5 dagen voor 2.","Zwischen 1. November und 30. April 3 Tage nehmen für 1 C4, 5 Tage für 2."],"3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.":["3.er C4: vacaciones principales de 10 días a 4 semanas fuera del periodo de exclusión del verano.","3.º C4: férias principais de 10 dias a 4 semanas fora do período de exclusão do verão.","3º C4: ferie principali da 10 giorni a 4 settimane fuori dal periodo estivo escluso.","3e C4: hoofdverlof van 10 dagen tot 4 weken buiten de uitgesloten zomerperiode.","3. C4: Haupturlaub von 10 Tagen bis 4 Wochen außerhalb des ausgeschlossenen Sommerzeitraums."],"Book the remaining 4 weeks before the statutory C4.":["El resto de las 4 semanas se solicita antes de los C4 legales.","O remanescente das 4 semanas marca-se antes dos C4 legais.","Il residuo delle 4 settimane si prenota prima dei C4 legali.","Plan eerst het resterende deel van de 4 weken, dan de wettelijke C4.","Den Rest der 4 Wochen vor den gesetzlichen C4 buchen."],"Take C4 before the following 31 May; from age 55 they can go to the CET.":["Los C4 se toman antes del 31 de mayo siguiente; a partir de los 55 años pueden ir al CET.","Gozar os C4 antes de 31 de maio seguinte; a partir dos 55 anos podem ir para o CET.","I C4 vanno presi entro il 31 maggio successivo; dai 55 anni possono andare sul CET.","C4 opnemen vóór de volgende 31 mei; vanaf 55 jaar kunnen ze naar de CET.","C4 bis zum folgenden 31. Mai nehmen; ab 55 können sie aufs CET."],"Sex":["Sexo","Sexo","Sesso","Geslacht","Geschlecht"],"Job title":["Puesto","Função","Mansione","Functie","Stelle"],"This week (no. {0})":["Esta semana (n.º {0})","Esta semana (n.º {0})","Questa settimana (n. {0})","Deze week (nr. {0})","Diese Woche (Nr. {0})"],"{0} working days · {1} rest days":["{0} días de trabajo · {1} de descanso","{0} dias de trabalho · {1} de descanso","{0} giorni di lavoro · {1} di riposo","{0} werkdagen · {1} rustdagen","{0} Arbeitstage · {1} Ruhetage"],"Next six weeks":["Las próximas seis semanas","As próximas seis semanas","Le prossime sei settimane","De volgende zes weken","Die nächsten sechs Wochen"],"No special week saved.":["Ninguna semana especial guardada.","Nenhuma semana especial guardada.","Nessuna settimana speciale salvata.","Geen speciale week opgeslagen.","Keine Sonderwoche gespeichert."],"Previous period":["Periodo anterior","Período anterior","Periodo precedente","Vorige periode","Voriger Zeitraum"],"booked or taken":["solicitados o disfrutados","marcados ou gozados","prenotati o goduti","gepland of opgenomen","gebucht oder genommen"],"C4 left / earned":["C4 restantes / adquiridos","C4 restantes / adquiridos","C4 residui / maturati","C4 over / opgebouwd","C4 übrig / erworben"],"Tap days to book":["Toco los días para solicitar","Toco nos dias para marcar","Tocco i giorni per prenotare","Tik op dagen om te plannen","Tage antippen zum Buchen"],"3rd C4 excluded window":["Periodo de exclusión del 3.er C4","Período de exclusão do 3.º C4","Periodo escluso per il 3º C4","Uitgesloten periode 3e C4","Ausschlusszeitraum 3. C4"],"Excluded window":["Periodo de exclusión","Período de exclusão","Periodo di esclusione","Uitsluitingsperiode","Ausschlusszeitraum"],"Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.":["Lo fija la norma y no se puede modificar. Se pueden tomar días sueltos: solo unas vacaciones principales de 10 días seguidos dentro no cuentan para el 3.er C4.","É fixado pela regra e não se altera. Dias soltos são possíveis: só férias principais de 10 dias seguidos nesse período não contam para o 3.º C4.","È fissato dalla regola e non si modifica. I giorni sparsi sono possibili: solo un congedo principale di 10 giorni di fila al suo interno non conta per il 3º C4.","Vastgelegd door de regel en niet aanpasbaar. Losse dagen kunnen: alleen hoofdverlof van 10 dagen achter elkaar daarbinnen telt niet voor de 3e C4.","Durch die Regel festgelegt und nicht änderbar. Einzelne Tage sind möglich: nur ein Haupturlaub von 10 Tagen am Stück darin zählt nicht für das 3. C4."],"The excluded dates for this period are not published yet.":["Las fechas de exclusión de este periodo aún no se han comunicado.","As datas de exclusão deste período ainda não foram comunicadas.","Le date di esclusione di questo periodo non sono ancora comunicate.","De uitsluitingsdata voor deze periode zijn nog niet bekend.","Die Ausschlussdaten für diesen Zeitraum sind noch nicht bekannt."],"Undated days and payslip":["Días sin fecha y nómina","Dias sem data e recibo de vencimento","Giorni senza data e busta paga","Dagen zonder datum en loonstrook","Tage ohne Datum und Gehaltsabrechnung"],"Remove this approved leave?":["¿Quitar estas vacaciones aprobadas?","Retirar estas férias aprovadas?","Rimuovere queste ferie approvate?","Dit goedgekeurde verlof verwijderen?","Diesen genehmigten Urlaub entfernen?"],"No C4 day available for this period.":["No hay días C4 disponibles en este periodo.","Não há dias C4 disponíveis neste período.","Nessun giorno C4 disponibile in questo periodo.","Geen C4-dag beschikbaar in deze periode.","Kein C4-Tag in diesem Zeitraum verfügbar."],"Replace this day?":["¿Sustituir este día?","Substituir este dia?","Sostituire questo giorno?","Deze dag vervangen?","Diesen Tag ersetzen?"],"Careful: you are over your paid leave balance.":["Atención: supera su saldo de vacaciones.","Atenção: ultrapassa o seu saldo de férias.","Attenzione: supera il saldo ferie.","Let op: u overschrijdt uw verlofsaldo.","Achtung: Ihr Urlaubssaldo ist überschritten."],"Hours worked":["Horas trabajadas","Horas trabalhadas","Ore lavorate","Gewerkte uren","Gearbeitete Stunden"],"Job":["Puesto","Função","Mansione","Functie","Stelle"]});
+Object.assign(TR, {"Woman":["Mujer","Mulher","Donna","Vrouw","Frau"],"Man":["Hombre","Homem","Uomo","Man","Mann"],"Your coefficient":["Su coeficiente","O seu coeficiente","Il suo coefficiente","Uw coëfficiënt","Ihr Koeffizient"],"Upcoming contract: starts {0}.":["Contrato próximo: empieza el {0}.","Contrato futuro: começa a {0}.","Contratto futuro: inizia il {0}.","Toekomstig contract: start op {0}.","Künftiger Vertrag: Beginn am {0}."],"Length of service: under a month":["Antigüedad: menos de un mes","Antiguidade: menos de um mês","Anzianità: meno di un mese","Dienstjaren: minder dan een maand","Betriebszugehörigkeit: unter einem Monat"],"{0} years":["{0} años","{0} anos","{0} anni","{0} jaar","{0} Jahre"],"1 year":["1 año","1 ano","1 anno","1 jaar","1 Jahr"],"{0} mo.":["{0} meses","{0} meses","{0} mesi","{0} mnd.","{0} Mon."],"Length of service: {0}":["Antigüedad: {0}","Antiguidade: {0}","Anzianità: {0}","Dienstjaren: {0}","Betriebszugehörigkeit: {0}"],"days":["días","dias","giorni","dagen","Tage"],"Next payday":["Próxima paga","Próximo pagamento","Prossimo stipendio","Volgende uitbetaling","Nächste Zahlung"],"worked":["trabajadas","trabalhadas","lavorate","gewerkt","gearbeitet"],"of planned work":["de trabajo previstas","de trabalho planeadas","di lavoro previste","gepland werk","geplante Arbeit"],"Start of day":["Inicio de la jornada","Início do dia","Inizio giornata","Begin van de dag","Arbeitsbeginn"],"End of day":["Fin de la jornada","Fim do dia","Fine giornata","Einde van de dag","Arbeitsende"],"Day timeline":["Desarrollo del día","Desenrolar do dia","Svolgimento della giornata","Verloop van de dag","Tagesablauf"],"3rd C4: window not published for this year.":["3.er C4: periodo no publicado para este año.","3.º C4: período não publicado para este ano.","3º C4: periodo non pubblicato per quest’anno.","3e C4: periode voor dit jaar niet gepubliceerd.","3. C4: Zeitraum für dieses Jahr nicht veröffentlicht."],"Main leave: at least 10 days in a row between 1 May and 31 October.":["Vacaciones principales: al menos 10 días seguidos entre el 1 de mayo y el 31 de octubre.","Férias principais: pelo menos 10 dias seguidos entre 1 de maio e 31 de outubro.","Ferie principali: almeno 10 giorni consecutivi tra il 1º maggio e il 31 ottobre.","Hoofdverlof: minstens 10 dagen achter elkaar tussen 1 mei en 31 oktober.","Haupturlaub: mindestens 10 Tage am Stück zwischen 1. Mai und 31. Oktober."],"Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.":["Saldo a 31 de octubre de 8 o 9 días: 1 C4; 10 o más: 2 C4.","Saldo a 31 de outubro de 8 ou 9 dias: 1 C4; 10 ou mais: 2 C4.","Saldo al 31 ottobre di 8 o 9 giorni: 1 C4; 10 o più: 2 C4.","Saldo op 31 oktober van 8 of 9 dagen: 1 C4; 10 of meer: 2 C4.","Saldo am 31. Oktober von 8 oder 9 Tagen: 1 C4; ab 10: 2 C4."],"Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.":["Entre el 1 de noviembre y el 30 de abril, haber tomado 3 días para usar 1 C4, 5 para usar 2.","Entre 1 de novembro e 30 de abril, gozar 3 dias para usar 1 C4, 5 para usar 2.","Tra il 1º novembre e il 30 aprile, aver preso 3 giorni per usare 1 C4, 5 per usarne 2.","Tussen 1 november en 30 april 3 dagen opnemen voor 1 C4, 5 dagen voor 2.","Zwischen 1. November und 30. April 3 Tage nehmen für 1 C4, 5 Tage für 2."],"Book the remaining 4 weeks before the statutory C4.":["El resto de las 4 semanas se solicita antes de los C4 legales.","O remanescente das 4 semanas marca-se antes dos C4 legais.","Il residuo delle 4 settimane si prenota prima dei C4 legali.","Plan eerst het resterende deel van de 4 weken, dan de wettelijke C4.","Den Rest der 4 Wochen vor den gesetzlichen C4 buchen."],"Take C4 before the following 31 May; from age 55 they can go to the CET.":["Los C4 se toman antes del 31 de mayo siguiente; a partir de los 55 años pueden ir al CET.","Gozar os C4 antes de 31 de maio seguinte; a partir dos 55 anos podem ir para o CET.","I C4 vanno presi entro il 31 maggio successivo; dai 55 anni possono andare sul CET.","C4 opnemen vóór de volgende 31 mei; vanaf 55 jaar kunnen ze naar de CET.","C4 bis zum folgenden 31. Mai nehmen; ab 55 können sie aufs CET."],"Sex":["Sexo","Sexo","Sesso","Geslacht","Geschlecht"],"Job title":["Puesto","Função","Mansione","Functie","Stelle"],"This week (no. {0})":["Esta semana (n.º {0})","Esta semana (n.º {0})","Questa settimana (n. {0})","Deze week (nr. {0})","Diese Woche (Nr. {0})"],"{0} working days · {1} rest days":["{0} días de trabajo · {1} de descanso","{0} dias de trabalho · {1} de descanso","{0} giorni di lavoro · {1} di riposo","{0} werkdagen · {1} rustdagen","{0} Arbeitstage · {1} Ruhetage"],"Next six weeks":["Las próximas seis semanas","As próximas seis semanas","Le prossime sei settimane","De volgende zes weken","Die nächsten sechs Wochen"],"No special week saved.":["Ninguna semana especial guardada.","Nenhuma semana especial guardada.","Nessuna settimana speciale salvata.","Geen speciale week opgeslagen.","Keine Sonderwoche gespeichert."],"Previous period":["Periodo anterior","Período anterior","Periodo precedente","Vorige periode","Voriger Zeitraum"],"booked or taken":["solicitados o disfrutados","marcados ou gozados","prenotati o goduti","gepland of opgenomen","gebucht oder genommen"],"C4 left / earned":["C4 restantes / adquiridos","C4 restantes / adquiridos","C4 residui / maturati","C4 over / opgebouwd","C4 übrig / erworben"],"Tap days to book":["Toco los días para solicitar","Toco nos dias para marcar","Tocco i giorni per prenotare","Tik op dagen om te plannen","Tage antippen zum Buchen"],"3rd C4 excluded window":["Periodo de exclusión del 3.er C4","Período de exclusão do 3.º C4","Periodo escluso per il 3º C4","Uitgesloten periode 3e C4","Ausschlusszeitraum 3. C4"],"Excluded window":["Periodo de exclusión","Período de exclusão","Periodo di esclusione","Uitsluitingsperiode","Ausschlusszeitraum"],"Set by the rule, it cannot be edited. Scattered days are fine: only a main leave of 10 days in a row inside it does not count for the 3rd C4.":["Lo fija la norma y no se puede modificar. Se pueden tomar días sueltos: solo unas vacaciones principales de 10 días seguidos dentro no cuentan para el 3.er C4.","É fixado pela regra e não se altera. Dias soltos são possíveis: só férias principais de 10 dias seguidos nesse período não contam para o 3.º C4.","È fissato dalla regola e non si modifica. I giorni sparsi sono possibili: solo un congedo principale di 10 giorni di fila al suo interno non conta per il 3º C4.","Vastgelegd door de regel en niet aanpasbaar. Losse dagen kunnen: alleen hoofdverlof van 10 dagen achter elkaar daarbinnen telt niet voor de 3e C4.","Durch die Regel festgelegt und nicht änderbar. Einzelne Tage sind möglich: nur ein Haupturlaub von 10 Tagen am Stück darin zählt nicht für das 3. C4."],"The excluded dates for this period are not published yet.":["Las fechas de exclusión de este periodo aún no se han comunicado.","As datas de exclusão deste período ainda não foram comunicadas.","Le date di esclusione di questo periodo non sono ancora comunicate.","De uitsluitingsdata voor deze periode zijn nog niet bekend.","Die Ausschlussdaten für diesen Zeitraum sind noch nicht bekannt."],"Undated days and payslip":["Días sin fecha y nómina","Dias sem data e recibo de vencimento","Giorni senza data e busta paga","Dagen zonder datum en loonstrook","Tage ohne Datum und Gehaltsabrechnung"],"Remove this approved leave?":["¿Quitar estas vacaciones aprobadas?","Retirar estas férias aprovadas?","Rimuovere queste ferie approvate?","Dit goedgekeurde verlof verwijderen?","Diesen genehmigten Urlaub entfernen?"],"No C4 day available for this period.":["No hay días C4 disponibles en este periodo.","Não há dias C4 disponíveis neste período.","Nessun giorno C4 disponibile in questo periodo.","Geen C4-dag beschikbaar in deze periode.","Kein C4-Tag in diesem Zeitraum verfügbar."],"Replace this day?":["¿Sustituir este día?","Substituir este dia?","Sostituire questo giorno?","Deze dag vervangen?","Diesen Tag ersetzen?"],"Careful: you are over your paid leave balance.":["Atención: supera su saldo de vacaciones.","Atenção: ultrapassa o seu saldo de férias.","Attenzione: supera il saldo ferie.","Let op: u overschrijdt uw verlofsaldo.","Achtung: Ihr Urlaubssaldo ist überschritten."],"Hours worked":["Horas trabajadas","Horas trabalhadas","Ore lavorate","Gewerkte uren","Gearbeitete Stunden"],"Job":["Puesto","Função","Mansione","Functie","Stelle"]});
 Object.assign(TR, {"Later paydays":["Pagas siguientes","Pagamentos seguintes","Stipendi successivi","Volgende uitbetalingen","Weitere Zahlungen"],"See later paydays":["Ver las pagas siguientes","Ver os pagamentos seguintes","Vedi gli stipendi successivi","Latere uitbetalingen tonen","Spätere Zahlungen anzeigen"],"13th month":["13.ª paga","13.º mês","13ª mensilità","13e maand","13. Monatsgehalt"],"with June pay":["con la paga de junio","com o salário de junho","con lo stipendio di giugno","bij het loon van juni","mit dem Juni-Gehalt"],"as an advance on 10 December":["como anticipo el 10 de diciembre","como adiantamento a 10 de dezembro","come acconto il 10 dicembre","als voorschot op 10 december","als Vorschuss am 10. Dezember"],"the balance with December pay":["el saldo con la paga de diciembre","o saldo com o salário de dezembro","il saldo con lo stipendio di dicembre","het saldo bij het loon van december","der Rest mit dem Dezember-Gehalt"],"You become eligible on {0}, after one year of service.":["El derecho se abre el {0}, tras un año de antigüedad.","O direito começa a {0}, após um ano de antiguidade.","Il diritto si apre il {0}, dopo un anno di anzianità.","Uw recht begint op {0}, na één dienstjaar.","Anspruch ab dem {0}, nach einem Jahr Betriebszugehörigkeit."],"Paid automatically, nothing to do.":["Se abona automáticamente, sin trámites.","Pago automaticamente, sem diligências.","Versata automaticamente, nulla da fare.","Wordt automatisch uitbetaald, u hoeft niets te doen.","Wird automatisch gezahlt, nichts zu tun."],"Pay":["Paga","Salário","Paga","Loon","Gehalt"]});
 Object.assign(TR, {"pick the end time":["elija la hora de fin","escolha a hora de fim","scelga l’ora di fine","kies de eindtijd","Endzeit wählen"]});
 Object.assign(TR, {
@@ -1210,6 +1223,8 @@ Object.assign(TR, {"{0} day(s) were just removed by syncing (another device or t
 Object.assign(TR, {"Add a document":["Añadir un documento","Adicionar um documento","Aggiungi un documento","Een document toevoegen","Dokument hinzufügen"],"Document month":["Mes del documento","Mês do documento","Mese del documento","Maand van het document","Monat des Dokuments"]});
 Object.assign(TR, {"from the {0} payslip": ["según la nómina de {0}", "segundo o recibo de {0}", "dalla busta paga di {0}", "volgens de loonstrook van {0}", "laut Abrechnung {0}"], "per HR": ["según RR. HH.", "segundo os RH", "secondo le HR", "volgens HR", "laut HR"], "estimate": ["estimación", "estimativa", "stima", "schatting", "Schätzung"], "from the payslip": ["según la nómina", "segundo o recibo", "dalla busta paga", "volgens de loonstrook", "laut Abrechnung"], "Granted by HR": ["Concedidos por RR. HH.", "Atribuídos pelos RH", "Riconosciuti dalle HR", "Toegekend door HR", "Von HR gewährt"], "Estimate from the rule": ["Estimación según la regla", "Estimativa segundo a regra", "Stima secondo la regola", "Schatting volgens de regel", "Schätzung nach der Regel"], "estimate from the rule": ["estimación según la regla", "estimativa segundo a regra", "stima secondo la regola", "schatting volgens de regel", "Schätzung nach der Regel"], "C4 granted by HR (empty = estimate)": ["C4 concedidos por RR. HH. (vacío = estimación)", "C4 atribuídos pelos RH (vazio = estimativa)", "C4 riconosciuti dalle HR (vuoto = stima)", "C4 toegekend door HR (leeg = schatting)", "Von HR gewährte C4 (leer = Schätzung)"], "This is an estimate, not an official counter: rights are fixed on 31 October and only HR grants them.": ["Es una estimación, no un contador oficial: los derechos se fijan el 31 de octubre y solo RR. HH. los concede.", "É uma estimativa, não um contador oficial: os direitos fixam-se a 31 de outubro e só os RH os atribuem.", "È una stima, non un contatore ufficiale: i diritti si fissano al 31 ottobre e solo le HR li riconoscono.", "Dit is een schatting, geen officiële teller: de rechten liggen vast op 31 oktober en alleen HR kent ze toe.", "Dies ist eine Schätzung, kein offizieller Zähler: Die Ansprüche stehen am 31. Oktober fest und nur HR gewährt sie."], "“CP acquis” balance on my payslip": ["Saldo «CP acquis» de mi nómina", "Saldo «CP acquis» do meu recibo", "Saldo «CP acquis» della mia busta paga", "Saldo “CP acquis” op mijn loonstrook", "Saldo „CP acquis“ auf meiner Abrechnung"], "Month of that payslip": ["Mes de esa nómina", "Mês desse recibo", "Mese di quella busta paga", "Maand van die loonstrook", "Monat dieser Abrechnung"], "Old “days acquired” entry (clear it)": ["Dato antiguo «días generados» (bórralo)", "Registo antigo «dias adquiridos» (apague-o)", "Vecchio dato «giorni maturati» (da cancellare)", "Oude invoer “opgebouwde dagen” (wissen)", "Alte Eingabe „erworbene Tage“ (bitte leeren)"], "{0} payslip balance": ["Saldo de la nómina de {0}", "Saldo do recibo de {0}", "Saldo busta paga di {0}", "Saldo loonstrook {0}", "Saldo Abrechnung {0}"], "“CP acquis” balance on my latest payslip (optional)": ["Saldo «CP acquis» de mi última nómina (opcional)", "Saldo «CP acquis» do meu último recibo (opcional)", "Saldo «CP acquis» dell’ultima busta paga (facoltativo)", "Saldo “CP acquis” op mijn laatste loonstrook (optioneel)", "Saldo „CP acquis“ auf meiner letzten Abrechnung (optional)"]});
 Object.assign(TR, {"TBD": ["Por def.", "A def.", "Da def.", "N.t.b.", "Offen"], ", location still to be decided for <b>{0}</b> shift day(s)": [", lugar por definir en <b>{0}</b> día(s) de turno", ", local a definir em <b>{0}</b> dia(s) de serviço", ", luogo da definire per <b>{0}</b> giorno/i in turno", ", werkplek nog te bepalen voor <b>{0}</b> werkdag(en)", ", Arbeitsort noch offen für <b>{0}</b> Diensttag(e)"]});
+Object.assign(TR, {"3rd C4: main leave of 10+ days in a row outside the summer school holidays ({0} → {1})": ["3.er C4: vacaciones principales de 10 días seguidos o más fuera de las vacaciones escolares de verano (del {0} al {1})", "3.º C4: férias principais de 10 dias seguidos ou mais fora das férias escolares de verão (de {0} a {1})", "3° C4: ferie principali di almeno 10 giorni consecutivi fuori dalle vacanze scolastiche estive (dal {0} al {1})", "3e C4: hoofdverlof van minstens 10 dagen op rij buiten de zomerschoolvakantie ({0} t/m {1})", "3. C4: Haupturlaub von mindestens 10 Tagen am Stück außerhalb der Sommerschulferien ({0} bis {1})"], "Statutory C4 cancelled: your 31 October balance is in the CET.": ["C4 legales anulados: tu saldo del 31 de octubre está en el CET.", "C4 legais anulados: o seu saldo de 31 de outubro está no CET.", "C4 di legge annullati: il saldo del 31 ottobre è nel CET.", "Wettelijke C4 vervallen: je saldo van 31 oktober staat op de CET.", "Gesetzliche C4 entfallen: Ihr Saldo vom 31. Oktober liegt im CET."], "Statutory C4 cancelled: your paid leave is carried over to next year.": ["C4 legales anulados: tus vacaciones pasan al año siguiente.", "C4 legais anulados: as suas férias transitam para o ano seguinte.", "C4 di legge annullati: le ferie sono riportate all’anno successivo.", "Wettelijke C4 vervallen: je verlof gaat mee naar volgend jaar.", "Gesetzliche C4 entfallen: Ihr Urlaub wird ins nächste Jahr übertragen."], "Putting your whole 31 October balance in the CET cancels your statutory C4.": ["Ingresar en el CET todo tu saldo del 31 de octubre anula tus C4 legales.", "Depositar no CET todo o saldo de 31 de outubro anula os C4 legais.", "Versare nel CET tutto il saldo del 31 ottobre annulla i C4 di legge.", "Je hele saldo van 31 oktober op de CET zetten doet je wettelijke C4 vervallen.", "Wer den gesamten Saldo vom 31. Oktober ins CET einzahlt, verliert die gesetzlichen C4."], "3rd C4: main leave of 10 days to 4 weeks, outside the summer school holidays.": ["3.er C4: vacaciones principales de 10 días a 4 semanas, fuera de las vacaciones escolares de verano.", "3.º C4: férias principais de 10 dias a 4 semanas, fora das férias escolares de verão.", "3° C4: ferie principali da 10 giorni a 4 settimane, fuori dalle vacanze scolastiche estive.", "3e C4: hoofdverlof van 10 dagen tot 4 weken, buiten de zomerschoolvakantie.", "3. C4: Haupturlaub von 10 Tagen bis 4 Wochen außerhalb der Sommerschulferien."], "Statutory C4 are cancelled if the 31 October balance goes to the CET, or if paid leave is carried over to next year.": ["Los C4 legales se anulan si el saldo del 31 de octubre va al CET o si las vacaciones pasan al año siguiente.", "Os C4 legais são anulados se o saldo de 31 de outubro for para o CET ou se as férias transitarem para o ano seguinte.", "I C4 di legge si annullano se il saldo del 31 ottobre va nel CET o se le ferie sono riportate all’anno successivo.", "Wettelijke C4 vervallen als het saldo van 31 oktober naar de CET gaat of het verlof meegaat naar volgend jaar.", "Die gesetzlichen C4 entfallen, wenn der Saldo vom 31. Oktober ins CET geht oder der Urlaub ins nächste Jahr übertragen wird."]});
+Object.assign(TR, {"Pick the date or dates.": ["Elige la fecha o las fechas.", "Escolha a data ou as datas.", "Scegli la data o le date.", "Kies de datum of data.", "Wählen Sie das Datum oder die Daten."], "Pick two different dates.": ["Elige dos fechas distintas.", "Escolha duas datas diferentes.", "Scegli due date diverse.", "Kies twee verschillende data.", "Wählen Sie zwei verschiedene Daten."], "Sunday is always a day off.": ["El domingo siempre es descanso.", "O domingo é sempre folga.", "La domenica è sempre riposo.", "Zondag is altijd vrij.", "Sonntag ist immer frei."], "One of these days is leave or an absence.": ["Uno de estos días es un permiso o una ausencia.", "Um destes dias é uma licença ou ausência.", "Uno di questi giorni è un congedo o un’assenza.", "Een van deze dagen is verlof of afwezigheid.", "Einer dieser Tage ist Urlaub oder Abwesenheit."], "The first date is already a day off.": ["La primera fecha ya es un descanso.", "A primeira data já é folga.", "La prima data è già un riposo.", "De eerste datum is al vrij.", "Das erste Datum ist bereits frei."], "You already work on the second date.": ["Ya trabajas en la segunda fecha.", "Já trabalha na segunda data.", "Lavori già nella seconda data.", "Je werkt al op de tweede datum.", "Am zweiten Datum arbeiten Sie bereits."], "This is a day off: choose “Swap a day off”.": ["Es un día de descanso: elige «Cambiar un descanso».", "É dia de folga: escolha «Trocar uma folga».", "È un giorno di riposo: scegli «Scambia un riposo».", "Dit is een vrije dag: kies ‘Vrije dag ruilen’.", "Das ist ein freier Tag: Wählen Sie „Freien Tag tauschen“."], "That is already your shift that day.": ["Ese ya es tu turno ese día.", "Esse já é o seu turno nesse dia.", "È già il tuo turno quel giorno.", "Dat is al je dienst die dag.", "Das ist an diesem Tag bereits Ihre Schicht."], "A request is already pending on this date.": ["Ya hay una solicitud pendiente en esa fecha.", "Já há um pedido pendente nessa data.", "C’è già una richiesta in attesa per questa data.", "Er staat al een aanvraag open op deze datum.", "Für dieses Datum ist bereits eine Anfrage offen."], "Shift request sent": ["Solicitud de turno enviada", "Pedido de turno enviado", "Richiesta di turno inviata", "Dienstaanvraag verzonden", "Schichtanfrage gesendet"], "Shift request received": ["Solicitud de turno recibida", "Pedido de turno recebido", "Richiesta di turno ricevuta", "Dienstaanvraag ontvangen", "Schichtanfrage erhalten"], "Sent by me": ["Enviada por mí", "Enviado por mim", "Inviata da me", "Door mij verzonden", "Von mir gesendet"], "From a colleague": ["De un compañero", "De um colega", "Da un collega", "Van een collega", "Von Kollegen"], "New request": ["Nueva solicitud", "Novo pedido", "Nuova richiesta", "Nieuwe aanvraag", "Neue Anfrage"], "Change shift": ["Cambiar de turno", "Mudar de turno", "Cambia turno", "Dienst wijzigen", "Schicht ändern"], "Swap a day off": ["Cambiar un descanso", "Trocar uma folga", "Scambia un riposo", "Vrije dag ruilen", "Freien Tag tauschen"], "My current day off (I will work it)": ["Mi descanso actual (lo trabajaré)", "A minha folga atual (vou trabalhar)", "Il mio riposo attuale (lo lavorerò)", "Mijn huidige vrije dag (ik ga werken)", "Mein jetziger freier Tag (ich arbeite dann)"], "My new day off": ["Mi nuevo descanso", "A minha nova folga", "Il mio nuovo riposo", "Mijn nieuwe vrije dag", "Mein neuer freier Tag"], "Requested shift": ["Turno solicitado", "Turno pedido", "Turno richiesto", "Gevraagde dienst", "Gewünschte Schicht"], "Colleague (optional)": ["Compañero (opcional)", "Colega (opcional)", "Collega (facoltativo)", "Collega (optioneel)", "Kollege/Kollegin (optional)"], "Request a swap": ["Pedir un cambio", "Pedir uma troca", "Richiedi un cambio", "Ruil aanvragen", "Tausch anfragen"], "Request saved.": ["Solicitud guardada.", "Pedido guardado.", "Richiesta salvata.", "Aanvraag opgeslagen.", "Anfrage gespeichert."], "Swap applied to your calendar.": ["Cambio aplicado a tu calendario.", "Troca aplicada ao seu calendário.", "Cambio applicato al calendario.", "Ruil verwerkt in je agenda.", "Tausch in den Kalender übernommen."], "A day changed since then was left as it is.": ["Un día modificado desde entonces se deja como está.", "Um dia alterado entretanto fica como está.", "Un giorno modificato nel frattempo resta com’è.", "Een sindsdien gewijzigde dag blijft zoals hij is.", "Ein seither geänderter Tag bleibt unverändert."], "Original schedule restored.": ["Horario original restablecido.", "Horário original reposto.", "Orario originale ripristinato.", "Oorspronkelijk rooster hersteld.", "Ursprünglicher Plan wiederhergestellt."], "Your calendar stays as it is. To undo the swap, set the request to “Rejected” first.": ["El calendario queda como está. Para deshacer el cambio, marca antes la solicitud como «Rechazado».", "O calendário fica como está. Para anular a troca, marque primeiro o pedido como «Recusado».", "Il calendario resta com’è. Per annullare lo scambio, imposta prima la richiesta su «Rifiutato».", "Je agenda blijft zoals ze is. Zet de aanvraag eerst op ‘Afgewezen’ om de ruil terug te draaien.", "Der Kalender bleibt unverändert. Um den Tausch rückgängig zu machen, setzen Sie die Anfrage zuerst auf „Abgelehnt“."], "Record requests sent to HR or received from a colleague. The calendar changes once a request is marked “Approved”. The app sends nothing to HR.": ["Anota las solicitudes enviadas a RR. HH. o recibidas de un compañero. El calendario cambia cuando la solicitud pasa a «Aprobado». La aplicación no envía nada a RR. HH.", "Registe os pedidos enviados aos RH ou recebidos de um colega. O calendário muda quando o pedido passa a «Aprovado». A aplicação não envia nada aos RH.", "Annota le richieste inviate alle HR o ricevute da un collega. Il calendario cambia quando la richiesta passa a «Approvato». L’app non invia nulla alle HR.", "Noteer aanvragen die je naar HR stuurde of van een collega kreeg. De agenda verandert zodra de aanvraag op ‘Goedgekeurd’ staat. De app stuurt niets naar HR.", "Erfassen Sie Anfragen an die Personalabteilung oder von Kollegen. Der Kalender ändert sich, sobald die Anfrage auf „Genehmigt“ steht. Die App sendet nichts an die Personalabteilung."], "No request yet.": ["Aún no hay solicitudes.", "Ainda não há pedidos.", "Ancora nessuna richiesta.", "Nog geen aanvragen.", "Noch keine Anfragen."]});
 
 /* ===== Moteur de règles (pur, sans interface) ===== */
 const R = (() => {
@@ -1507,9 +1522,11 @@ const R = (() => {
     const count = (a, b) => cpDays(a, b, data);
     const oct = mk(T, 10, 31), p = bal.payslip;
     const atOct31 = !p ? bal.available - count(mk(T, 6, 1), oct) - ((cfg.manualCx || {})[T] || 0)
-      : p.cut >= oct ? p.days + count(add(oct, 1), p.cut) : p.days - count(add(p.cut, 1), oct);
+      : p.cut >= oct ? p.days + count(add(oct, 1), p.cut) + (p.cut > oct ? p.cet || 0 : 0) : p.days - count(add(p.cut, 1), oct);
     const winter = count(mk(T, 11, 1), mk(T + 1, 4, 30));
-    const potential = longest >= 10 && !cfg.carriedOver ? (atOct31 >= 10 ? 2 : atOct31 >= 8 ? 1 : 0) : 0;
+    const saved = (cfg.cetDays || {})[T] || 0;
+    const cancelled = cfg.carriedOver ? 'report' : saved > 0 && saved >= atOct31 ? 'cet' : null;
+    const potential = longest >= 10 && !cancelled ? (atOct31 >= 10 ? 2 : atOct31 >= 8 ? 1 : 0) : 0;
     let legal = 0;
     if (potential === 2 && winter >= 5) legal = 2;
     else if (potential >= 1 && winter >= 3) legal = 1;
@@ -1522,7 +1539,7 @@ const R = (() => {
     }
     const estimate = legal + conv, hr = (cfg.c4Credited || {})[T];
     const total = hr ?? estimate;
-    return { ...empty, legal, conv, estimate, hr, total, remaining: Math.max(0, total - empty.used), longest, atOct31, winter, potential };
+    return { ...empty, cancelled, legal, conv, estimate, hr, total, remaining: Math.max(0, total - empty.used), longest, atOct31, winter, potential };
   }
 
   /* ---- Compte Épargne Temps ---- */
@@ -1571,7 +1588,22 @@ const R = (() => {
     return null;
   }
 
-  return { seniorityMonths, pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, isRequest, LEAVE, REQUESTS, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, payslipCut, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
+  /* Pourquoi un échange de shift n'est pas possible (null = rien à redire). */
+  function swapError(x, data, cfg) {
+    const dates = x.kind === 'day' ? [x.date, x.date2] : [x.date];
+    if (dates.some(d => !/^\d{4}-\d\d-\d\d$/.test(d || ''))) return 'date';
+    if (x.kind === 'day' && x.date === x.date2) return 'same';
+    if (dates.some(d => dow(d) === 0)) return 'sunday';
+    const st = d => statusOf(d, data, cfg);
+    if (dates.some(d => [...LEAVE, 'fc', 'sick', 'stop'].includes(st(d)))) return 'away';
+    const off = d => ['rest', 'holiday'].includes(st(d));
+    if (x.kind === 'day') return off(x.date) ? 'off' : st(x.date2) === 'work' ? 'busy' : null;
+    if (off(x.date)) return 'rest';
+    const sh = st(x.date) === 'work' && data[x.date].shift;
+    return sh && sh.type === x.shift.type && sh.end === x.shift.end ? 'current' : null;
+  }
+
+  return { swapError, seniorityMonths, pad, toDate, iso, mk, add, addMonths, dow, diff, weekStart, weekComplete, weekInfo, easter, holidays, holiday, rhythmFor, statusOf, stateOf, isLeave, isRequest, LEAVE, REQUESTS, afterHoliday, validateWeek, warningsFor, allWarnings, plan, takingYear, acquired, accruing, takenDays, balance, payslipCut, blocks, c4, C4_WINDOWS, seniorityMonths, cet, remoteDays, effectiveHours, isOff, nextDayOff };
 })();
 
 /* ===== Données : modèle, reprise de l'ancienne version, sauvegarde ===== */
@@ -1660,9 +1692,74 @@ const Store = (() => {
   /* Anciens noms des secteurs. */
   const SECTOR_RENAMES = { Markets: 'S&CC Markets', Digital: 'S&CC Digital', EPE: 'S&CC EPE', 'Leisure Groups': 'S&CC Leisure Groups' };
   const isDate = v => /^\d{4}-\d\d-\d\d$/.test(v);
+  /* ---- Shift swap ---- */
+  const SWAP_KEY = /^swap_[a-z0-9]+$/;
+  const isSwap = x => !!x && typeof x === 'object' && /^[a-z0-9]+$/.test(x.id) && ['shift', 'day'].includes(x.kind) && ['me', 'colleague'].includes(x.by)
+    && ['pending', 'approved', 'rejected'].includes(x.status) && isDate(x.date) && (x.kind === 'shift' || isDate(x.date2))
+    && !!x.shift && ['open', 'close'].includes(x.shift.type) && !!hhmm(x.shift.start) && !!hhmm(x.shift.end) && typeof (x.colleague || '') === 'string';
+  const swapList = s => Object.keys(s).filter(k => SWAP_KEY.test(k)).map(k => s[k]).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const swapDates = x => x.kind === 'day' ? [x.date, x.date2] : [x.date];
+  /* Les champs d'une journée qu'un échange modifie ; les activités ne bougent jamais. */
+  const CORE = ['status', 'mode', 'state', 'shift', 'desk'];
+  const copy = v => JSON.parse(JSON.stringify(v));
+  const core = e => e && CORE.some(k => e[k] !== undefined) ? CORE.reduce((o, k) => { if (e[k] !== undefined) o[k] = copy(e[k]); return o; }, {}) : null;
+
+  function swapDays(x, data) {
+    const get = d => data[d] ? copy(data[d]) : { activities: [] };
+    const work = (e, from, mode) => {
+      const old = from.shift || {}, nine = x.shift.start === '09:15', hp = nine && !!old.hp;
+      e.status = 'work'; e.mode = mode; delete e.state;
+      e.shift = { type: x.shift.type, start: hp ? '09:00' : x.shift.start, end: x.shift.end, c6: !!old.c6, hp };
+    };
+    if (x.kind === 'shift') {
+      const e = get(x.date);
+      work(e, e, e.status === 'work' ? e.mode || 'office' : 'tbd');
+      return { [x.date]: e };
+    }
+    const give = get(x.date), take = get(x.date2);
+    work(take, give, 'tbd');                          // nouveau jour travaillé : lieu à définir
+    delete take.desk;
+    CORE.forEach(k => delete give[k]); give.status = 'rest';
+    return { [x.date]: give, [x.date2]: take };
+  }
+  /* La journée correspond-elle encore à ce que l'échange avait écrit ? */
+  const stillSwapped = (x, d, data) => {
+    const a = x.after && x.after[d], e = data[d];
+    return !!(a && e && e.status === a.status && (a.status !== 'work' || (e.shift || {}).type === (a.shift || {}).type));
+  };
+  /* Ce que le calendrier signale sur une date : demande en attente, sinon échange fait. */
+  function swapMark(d, s, data) {
+    let done = null;
+    for (const x of swapList(s)) {
+      if (!swapDates(x).includes(d)) continue;
+      if (x.status === 'pending') return { x, wait: true };
+      if (x.status === 'approved' && stillSwapped(x, d, data)) done = { x, wait: false };
+    }
+    return done;
+  }
+  function swapApply(x, data) {
+    const days = swapDays(x, data), before = {}, after = {};
+    for (const d of Object.keys(days)) { before[d] = core(data[d]); after[d] = core(days[d]); }
+    return { days, swap: { ...x, status: 'approved', before, after } };
+  }
+  /* Retour en arrière, sans toucher à une journée modifiée entre-temps. Une journée vide vaut null. */
+  function swapRevert(x, data, status) {
+    const days = {}, kept = [];
+    for (const d of Object.keys(x.after || {})) {
+      if (!stillSwapped(x, d, data)) { kept.push(d); continue; }
+      const e = copy(data[d]);
+      CORE.forEach(k => delete e[k]);
+      Object.assign(e, (x.before || {})[d] || {});
+      days[d] = e.status || (e.activities || []).length ? e : null;
+    }
+    const swap = { ...x, status };
+    delete swap.before; delete swap.after;
+    return { days, kept, swap };
+  }
+
   function cleanSettings(s) {
     const d = defaults(), out = { ...d };
-    for (const [k, v] of Object.entries(s || {})) if (k in d && typeof v === typeof d[k] && Array.isArray(v) === Array.isArray(d[k])) out[k] = v;
+    for (const [k, v] of Object.entries(s || {})) if (k in d ? typeof v === typeof d[k] && Array.isArray(v) === Array.isArray(d[k]) : SWAP_KEY.test(k) && isSwap(v) && k === 'swap_' + v.id) out[k] = v;
     if (!isDate(out.contractStart)) out.contractStart = d.contractStart;
     out.sector = SECTOR_RENAMES[out.sector] || out.sector;
     if (out.intern && !out.contractType) out.contractType = 'stage';
@@ -1697,7 +1794,7 @@ const Store = (() => {
     return out;
   }
 
-  return { defaults, parseShift, migrateEntry, migrateData, legacySettings, uid, cleanSettings, merge3, canon, same, changes, apply };
+  return { swapList, swapDates, swapMark, swapApply, swapRevert, defaults, parseShift, migrateEntry, migrateData, legacySettings, uid, cleanSettings, merge3, canon, same, changes, apply };
 })();
 
 /* ===== Firebase : connexion, synchronisation, documents ===== */
@@ -1863,7 +1960,7 @@ function dayInfo(d) {
   let st = R.statusOf(d, S.data, cfg());
   const kind = st === 'work' ? (e.mode === 'remote' || e.mode === 'tbd' ? e.mode : 'office') : st;
   const isLv = R.LEAVE.includes(st), isReq = R.REQUESTS.includes(st);
-  return { d, e, st, kind, isLv, state: isReq ? R.stateOf(d, S.data) : '', planned: !e.status, acts: e.activities || [], hours: R.effectiveHours(e), warn: R.warningsFor(d, S.data, cfg()), hol: hName(d), pay: payOn(d) };
+  return { d, e, st, kind, isLv, state: isReq ? R.stateOf(d, S.data) : '', planned: !e.status, acts: e.activities || [], hours: R.effectiveHours(e), warn: R.warningsFor(d, S.data, cfg()), hol: hName(d), pay: payOn(d), swap: Store.swapMark(d, cfg(), S.data) };
 }
 const kindLabel = k => k ? t(k) : L('Non planifié', 'Not planned');
 function chip(info, compact) {
@@ -2027,7 +2124,7 @@ document.addEventListener('keydown', ev => {
 
 /* ---- Rendu général ---- */
 const VIEWS = {};
-const MAIN_VIEWS = [['home', 'fa-house'], ['calendar', 'fa-calendar-days'], ['leaves', 'fa-umbrella-beach'], ['desks', 'fa-chair']];
+const MAIN_VIEWS = [['home', 'fa-house'], ['calendar', 'fa-calendar-days'], ['swap', 'fa-right-left'], ['leaves', 'fa-umbrella-beach'], ['desks', 'fa-chair']];
 const ME_VIEWS = [['situation', 'fa-id-card'], ['report', 'fa-chart-pie'], ['documents', 'fa-folder-closed'], ['account', 'fa-database'], ['settings', 'fa-gear']];
 const navButtons = list => list.map(([v, i]) => `<button data-a="go" data-v="${v}" class="${S.view === v ? 'on' : ''}" ${S.view === v ? 'aria-current="page"' : ''}><i class="fa-solid ${i}"></i><span>${esc(t(v))}</span></button>`).join('');
 function render() {
@@ -2074,7 +2171,7 @@ function renderStrip() {
   $('#strip').innerHTML = `<div><i class="fa-solid fa-hourglass-half"></i> ${main}</div>${pay ? `<div class="hide-s"><i class="fa-solid fa-circle-dollar-to-slot"></i> ${esc(t('payday'))}${colon()}<b>${esc(fShort(pay.date))}</b></div>` : ''}`;
 }
 
-A.go = el => { S.view = el.dataset.v; S.panel = null; $('#profileMenu').hidden = true; drawer(false); render(); window.scrollTo(0, 0); };
+A.go = el => { S.view = el.dataset.v; S.panel = null; S.swapForm = null; $('#profileMenu').hidden = true; drawer(false); render(); window.scrollTo(0, 0); };
 A.menu = () => { const m = $('#profileMenu'); m.hidden = !m.hidden; };
 A.plan = () => openPanel(S.view === 'calendar' ? S.cursor : today());
 A.open = el => openPanel(el.dataset.d);
@@ -2236,14 +2333,14 @@ const nActs = n => n === 1 ? L('1 activité', '1 activity') : L(`${n} activités
 /* Une journée en une ligne : date, statut, horaires. Sert à « Ma semaine » et à la semaine sur téléphone. */
 function dayRow(x, td, extra = '') {
   const kind = x.kind || 'none';
-  const sub = [x.st === 'work' && x.hours ? `${x.hours.start} – ${x.hours.end}` : '', x.kind === 'holiday' ? '' : x.hol, x.state ? t(x.state) : '', x.acts.length && !extra ? nActs(x.acts.length) : ''].filter(Boolean).join(' · ');
+  const sub = [x.st === 'work' && x.hours ? `${x.hours.start} – ${x.hours.end}` : '', x.kind === 'holiday' ? '' : x.hol, x.state ? t(x.state) : '', x.swap ? swapText(x.swap) : '', x.acts.length && !extra ? nActs(x.acts.length) : ''].filter(Boolean).join(' · ');
   const title = x.kind === 'holiday' ? x.hol : x.kind ? longLabel(x.kind) : L('À planifier', 'To plan');
-  return `<li class="wrow s-${kind} ${x.d === td ? 'today' : ''} ${x.d < td ? 'past' : ''}">
+  return `<li class="wrow s-${kind} ${swapCls(x.swap)} ${x.d === td ? 'today' : ''} ${x.d < td ? 'past' : ''}">
     <button data-a="open" data-d="${x.d}" aria-label="${esc(fLong(x.d) + ', ' + kindLabel(x.kind))}">
       <span class="wdate"><small>${esc(dayName(R.dow(x.d)))}</small><b class="num ${x.pay ? 'pay' : ''}">${+x.d.slice(8)}</b></span>
       <span class="wico"><i class="fa-solid ${x.kind ? ICON[x.kind] : 'fa-plus'}"></i></span>
       <span class="wmain"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>
-      ${x.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}<i class="fa-solid fa-chevron-right go"></i>
+      ${x.swap ? `<i class="fa-solid fa-right-left sw"></i>` : ''}${x.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}<i class="fa-solid fa-chevron-right go"></i>
     </button>${extra}</li>`;
 }
 
@@ -2265,6 +2362,8 @@ function deadlines(d, bal, cet, T) {
     const soon = typeof n === 'number';
     rows.push(`<li><${date ? `button type="button" data-a="open" data-d="${date}"` : 'div'} class="memo-row"><span class="memo-when">${!soon ? `<i class="fa-solid ${icon}"></i>` : n > 1 ? `<b>${n}</b><small>${L('jours', 'days')}</small>` : `<small>${esc(inDays(n))}</small>`}</span><span class="memo-txt"><b><i class="fa-solid ${icon}"></i> ${esc(title)}</b><small>${esc(sub)}</small></span></${date ? 'button' : 'div'}></li>`);
   };
+  swapList().filter(x => x.status === 'pending').map(x => [x, Store.swapDates(x).filter(k => k >= d).sort()[0]]).filter(([, when]) => when).slice(0, 3).forEach(([x, when]) =>
+    row('fa-right-left', swapText({ x, wait: true }), x.kind === 'day' ? `${fShort(x.date2)} ⇄ ${fShort(x.date)}` : `${fLong(x.date)} · ${shiftName(x.shift.type)}`, R.diff(d, when), when));
   const lv = Object.keys(S.data).filter(x => x > d && R.isLeave(x, S.data)).sort();
   if (lv.length) {
     let end = lv[0];
@@ -2307,7 +2406,7 @@ VIEWS.home = () => {
     ${weekStrip(d)}
     ${card(L('Mon programme du jour', 'My day'), 'fa-sun', `
       <div class="row between">${chip(i) || '<span class="muted">' + kindLabel('') + '</span>'}</div>
-      ${shiftTxt}${warnBox(i.warn)}
+      ${swapTag(i.swap)}${shiftTxt}${warnBox(i.warn)}
       ${acts.length ? `<ul class="acts">${acts.map(a => actLine(d, a)).join('')}</ul>` : `<p class="muted">${L('Aucune réunion ni activité prévue.', 'No meetings or activities.')}</p>`}
       ${DEVICE.phone && i.kind === 'office' ? Object.keys(SITES).map(b => routeMenu(b, `${L('S’y rendre', 'Directions')} · ${L('Bâtiment', 'Building')} ${b.toUpperCase()}`)).join('') : ''}
       <div class="row wrap"><button class="btn primary" data-a="open" data-d="${d}"><i class="fa-solid fa-pen"></i> ${L('Modifier ma journée', 'Edit my day')}</button>${i.st === 'work' && h ? exportButtons(d, 'shift') : ''}</div>`, 'span2')}
@@ -2378,10 +2477,10 @@ function phoneMonth() {
     rows += `<div class="mwk"><b>${r.week}</b><em class="h${r.type}">${typeLabel(r.type)}</em></div>`;
     for (let k = 0; k < 7; k++) {
       const d = R.add(ws, k), i = dayInfo(d);
-      const cls = ['mcell', 's-' + (i.kind || 'none'), d.slice(0, 7) !== first.slice(0, 7) ? 'other' : '', d === td ? 'today' : '', d === S.cursor ? 'sel' : '', i.hol ? 'isHol' : '', i.state ? 'st-' + i.state : '', i.planned ? 'auto' : ''].join(' ');
-      rows += `<button class="${cls}" data-a="cell" data-d="${d}" aria-pressed="${d === S.cursor}" aria-label="${esc(fLong(d) + ', ' + kindLabel(i.kind))}">
+      const cls = ['mcell', 's-' + (i.kind || 'none'), d.slice(0, 7) !== first.slice(0, 7) ? 'other' : '', d === td ? 'today' : '', d === S.cursor ? 'sel' : '', i.hol ? 'isHol' : '', i.state ? 'st-' + i.state : '', i.planned ? 'auto' : '', swapCls(i.swap)].join(' ');
+      rows += `<button class="${cls}" data-a="cell" data-d="${d}" aria-pressed="${d === S.cursor}" aria-label="${esc(fLong(d) + ', ' + kindLabel(i.kind) + (i.swap ? ', ' + swapText(i.swap) : ''))}">
         <b class="${i.pay ? 'pay' : ''}">${+d.slice(8)}</b><span>${i.kind ? `<i class="fa-solid ${ICON[i.kind]}"></i>` : ''}</span>
-        ${i.acts.length ? '<u></u>' : ''}${i.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}</button>`;
+        ${i.acts.length ? '<u></u>' : ''}${i.swap ? '<i class="fa-solid fa-right-left sw"></i>' : ''}${i.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}</button>`;
     }
   }
   return `<div class="mgrid"><div></div>${[0, 1, 2, 3, 4, 5, 6].map(i => `<div class="dow">${esc(dayName(i))}</div>`).join('')}${rows}</div>${daySummary(S.cursor)}`;
@@ -2391,6 +2490,7 @@ function daySummary(d) {
   return `<section class="card day-card">
     <div class="row between wrap"><h2>${esc(fLong(d))}</h2>${chip(i) || `<span class="muted">${esc(kindLabel(''))}</span>`}</div>
     ${i.st === 'work' && h ? `<p class="big">${h.start} – ${h.end}</p>` : ''}${i.hol ? `<p class="hol">${esc(i.hol)}</p>` : ''}${i.pay ? `<p class="muted"><i class="fa-solid fa-circle-dollar-to-slot"></i> ${esc(payTitle(i.pay))}</p>` : ''}${warnBox(i.warn)}
+    ${i.swap?.wait ? swapCard(i.swap.x) : swapTag(i.swap)}
     ${i.acts.length ? `<ul class="acts">${i.acts.map(a => actLine(d, a)).join('')}</ul>` : ''}
     <button class="btn primary wide" data-a="open" data-d="${d}"><i class="fa-solid ${i.kind ? 'fa-pen' : 'fa-plus'}"></i> ${i.kind ? L('Modifier ma journée', 'Edit my day') : t('plan')}</button></section>`;
 }
@@ -2425,11 +2525,11 @@ function monthView() {
     rows += `<div class="wk"><small>${t('wk')}</small><b>${r.week}</b><em class="h${r.type}">${typeLabel(r.type)}</em></div>`;
     for (let k = 0; k < 7; k++) {
       const d = R.add(ws, k), i = dayInfo(d), h = i.hours;
-      const cls = ['cell', d.slice(0, 7) !== first.slice(0, 7) ? 'other' : '', d === td ? 'today' : '', S.panel?.date === d ? 'sel' : '', i.kind ? 'b-' + i.kind : '', i.state ? 'st-' + i.state : '', i.planned ? 'auto' : ''].join(' ');
+      const cls = ['cell', d.slice(0, 7) !== first.slice(0, 7) ? 'other' : '', d === td ? 'today' : '', S.panel?.date === d ? 'sel' : '', i.kind ? 'b-' + i.kind : '', i.state ? 'st-' + i.state : '', i.planned ? 'auto' : '', swapCls(i.swap)].join(' ');
       rows += `<div class="${cls}" role="button" tabindex="0" data-a="cell" data-d="${d}" aria-label="${esc(fLong(d) + ', ' + kindLabel(i.kind))}">
         <div class="cell-top"><span class="num ${i.pay ? 'pay' : ''}" ${i.pay ? `title="${esc(payTitle(i.pay))}"` : ''}>${+d.slice(8)}</span>${i.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}</div>
         ${i.hol ? `<div class="hol">${esc(i.hol)}</div>` : ''}
-        ${chip(i)}
+        ${chip(i)}${swapTag(i.swap)}
         ${i.st === 'work' && h ? `<div class="hrs ${h.hatched.length ? 'hatched' : ''}">${h.start}<span>–${h.end}</span>${i.e.shift.c6 ? ' <u>6C</u>' : ''}</div>` : ''}
         <div class="dots">${i.acts.slice(0, 3).map(a => `<span title="${esc(actTitle(a))}"><i class="fa-solid ${actIcon(a)}"></i><em>${esc((a.start ? a.start + ' ' : '') + actTitle(a))}</em></span>`).join('')}${i.acts.length > 3 ? `<span>+${i.acts.length - 3}</span>` : ''}</div>
       </div>`;
@@ -2464,7 +2564,7 @@ function column(d) {
 const hoursCol = () => `<div class="hours">${[...Array(H1 - H0)].map((_, i) => `<span>${H0 + i}h</span>`).join('')}</div>`;
 function colHead(d) {
   const i = dayInfo(d);
-  return `<div class="col-head ${d === today() ? 'today' : ''}" role="button" tabindex="0" data-a="open" data-d="${d}"><small>${esc(dayName(R.dow(d)))}</small><b class="num ${i.pay ? 'pay' : ''}">${+d.slice(8)}</b>${chip(i)}${i.hol ? `<em class="hol">${esc(i.hol)}</em>` : ''}${i.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}${i.acts.filter(a => a.allDay).map(a => `<em>${esc(actTitle(a))}</em>`).join('')}</div>`;
+  return `<div class="col-head ${d === today() ? 'today' : ''} ${swapCls(i.swap)}" role="button" tabindex="0" data-a="open" data-d="${d}"><small>${esc(dayName(R.dow(d)))}</small><b class="num ${i.pay ? 'pay' : ''}">${+d.slice(8)}</b>${chip(i)}${swapTag(i.swap)}${i.hol ? `<em class="hol">${esc(i.hol)}</em>` : ''}${i.warn.length ? '<i class="fa-solid fa-triangle-exclamation warn"></i>' : ''}${i.acts.filter(a => a.allDay).map(a => `<em>${esc(actTitle(a))}</em>`).join('')}</div>`;
 }
 function weekView(days) {
   const banner = periodBanner(days[0]);
@@ -2480,7 +2580,7 @@ function dayStrip(d) {
   const ws = R.weekStart(d), td = today();
   return `<div class="daystrip">${[0, 1, 2, 3, 4, 5, 6].map(k => {
     const x = dayInfo(R.add(ws, k));
-    return `<button type="button" data-a="dayPick" data-d="${x.d}" class="s-${x.kind || 'none'} ${x.d === d ? 'on' : ''} ${x.d === td ? 'today' : ''}" aria-pressed="${x.d === d}" aria-label="${esc(fLong(x.d) + ', ' + kindLabel(x.kind))}">
+    return `<button type="button" data-a="dayPick" data-d="${x.d}" class="s-${x.kind || 'none'} ${swapCls(x.swap)} ${x.d === d ? 'on' : ''} ${x.d === td ? 'today' : ''}" aria-pressed="${x.d === d}" aria-label="${esc(fLong(x.d) + ', ' + kindLabel(x.kind))}">
       <small>${esc(dayName(k))}</small><b>${+x.d.slice(8)}</b><i class="fa-solid ${x.kind ? ICON[x.kind] : 'fa-plus'}"></i></button>`;
   }).join('')}</div>`;
 }
@@ -2508,8 +2608,9 @@ function dayView(d) {
   const i = dayInfo(d), h = i.st === 'work' ? i.hours : null, r = R.rhythmFor(d, cfg());
   const title = h ? '' : i.hol && i.st !== 'work' ? i.hol : i.st === 'work' ? L('Horaire à préciser', 'Hours to set') : kindLabel(i.kind);
   return `${dayStrip(d)}<div class="day-wrap">
-    <section class="card day-hero s-${i.kind || 'none'}">
+    <section class="card day-hero s-${i.kind || 'none'} ${swapCls(i.swap)}">
       <div class="row between wrap">${chip(i) || `<span class="muted">${esc(kindLabel(''))}</span>`}<span class="tag">${t('week')} ${r.week} · ${typeLabel(r.type)}</span></div>
+      ${swapTag(i.swap)}
       ${h ? `<div class="hero-stats"><div><small>${L('Début', 'Start')}</small><b>${h.start}</b></div><div><small>${L('Fin', 'End')}</small><b>${h.end}</b></div><div class="net"><small>${L('Travaillé', 'Worked')}</small><b>${hm(span(h))}</b></div></div>`
         : `<p class="big">${esc(title)}</p>`}
       ${i.pay ? `<p class="muted"><i class="fa-solid fa-circle-dollar-to-slot"></i> ${esc(payTitle(i.pay))}</p>` : ''}${i.hol && i.st === 'work' ? `<p class="hol">${esc(i.hol)}</p>` : ''}${warnBox(i.warn)}
@@ -2632,8 +2733,8 @@ function shiftPicker(sh) {
 }
 const ABSENCES = ['sick', 'stop'];
 
-function openPanel(d) { S.panel = { date: d }; S.form = null; render(); }
-A.panelClose = () => { S.panel = null; S.form = null; render(); };
+function openPanel(d) { S.panel = { date: d }; S.form = null; if (S.swapForm?.where === 'panel') S.swapForm = null; render(); }
+A.panelClose = () => { S.panel = null; S.form = null; if (S.swapForm?.where === 'panel') S.swapForm = null; render(); };
 A.panelDay = el => openPanel(R.add(S.panel.date, +el.dataset.n));
 
 function renderPanel() {
@@ -2668,6 +2769,8 @@ function renderPanel() {
       <p class="muted">${L('Un férié chômé n’est pas un congé : rien n’est décompté de votre solde.', 'A “holiday off” is not leave: nothing is taken from your balance.')}</p>${i.st === 'fc' ? fcNext(d) + follow : ''}`
       : `<p class="muted">${i.hol ? esc(i.hol) + '. ' : ''}${L('Journée de repos.', 'Rest day.')}</p>${i.st !== 'rest' ? `<button class="btn" data-a="setStatus" data-k="rest">${L('Mettre en repos', 'Set as rest day')}</button>` : ''}`;
   }
+  /* Une demande en attente se traite en haut du panneau ; sinon le swap vient après la journée. */
+  const swaps = swapPanel(d, cat !== 'leave' && cat !== 'absence' && R.dow(d) !== 0), waiting = i.swap?.wait;
   p.hidden = false; p.dataset.d = d;
   p.innerHTML = `<header class="panel-head">
       <button class="icon-btn" data-a="panelDay" data-n="-1" aria-label="${L('Jour précédent', 'Previous day')}"><i class="fa-solid fa-chevron-left"></i></button>
@@ -2676,8 +2779,10 @@ function renderPanel() {
       <button class="icon-btn" data-a="panelClose" aria-label="${t('close')}"><i class="fa-solid fa-xmark"></i></button></header>
     <div class="panel-scroll">
       ${i.hol ? `<div class="alert tip"><i class="fa-solid fa-star"></i><div><p>${L('Jour férié', 'Public holiday')} : ${esc(i.hol)}</p></div></div>` : ''}${warnBox(tab === 'rest' && i.st === 'fc' ? i.warn.filter(w => w !== 'fcNoCx') : i.warn)}
+      ${waiting ? swaps : ''}
       <div class="seg wide tabs">${[['work', 'work', 'fa-briefcase'], ['rest', 'rest', 'fa-couch'], ['leave', 'leave', 'fa-umbrella-beach'], ['absence', 'absence', 'fa-briefcase-medical']].map(([k, lb, ic]) => `<button data-a="tab" data-k="${k}" class="${tab === k ? 'on' : ''}"><i class="fa-solid ${ic}"></i><span>${esc(t(lb))}</span></button>`).join('')}</div>
       ${body}
+      ${waiting ? '' : swaps}
       <h3>${L('Au programme', 'Agenda')}</h3>
       ${i.acts.length ? i.acts.map(a => actCard(d, a)).join('') : `<p class="muted">${L('Rien pour le moment.', 'Nothing yet.')}</p>`}
       ${S.form ? actForm() : `<button class="btn primary wide" data-a="actPick"><i class="fa-solid fa-plus"></i> ${L('Planifier ou ajouter un évènement', 'Plan or add an event')}</button>`}
@@ -2888,6 +2993,119 @@ A.minutesTxt = () => {
   download(`compte-rendu ${minutesRef.d}.txt`, `${actTitle(a)} - ${minutesRef.d}\n\n` + MINUTES.map(([k, fr, en]) => `${L(fr, en).toUpperCase()}\n${m[k] || '-'}\n`).join('\n'), 'text/plain;charset=utf-8');
 };
 
+/* ===== Shift swap : demandes entre collègues, notées ici et appliquées au calendrier une fois validées ===== */
+const SWAP_ERR = {
+  date: () => L('Choisissez la ou les dates.', 'Pick the date or dates.'),
+  same: () => L('Choisissez deux dates différentes.', 'Pick two different dates.'),
+  sunday: () => L('Le dimanche est toujours un repos.', 'Sunday is always a day off.'),
+  away: () => L('Une de ces journées est un congé ou une absence.', 'One of these days is leave or an absence.'),
+  off: () => L('La première date est déjà un repos.', 'The first date is already a day off.'),
+  busy: () => L('Vous travaillez déjà à la seconde date.', 'You already work on the second date.'),
+  rest: () => L('C’est un jour de repos : choisissez « Échanger un repos ».', 'This is a day off: choose “Swap a day off”.'),
+  current: () => L('C’est déjà votre shift ce jour-là.', 'That is already your shift that day.'),
+  pending: () => L('Une demande est déjà en attente sur cette date.', 'A request is already pending on this date.')
+};
+const shiftName = k => (SHIFTS.find(x => x[0] === k) || [k, k])[1];
+const swapList = () => Store.swapList(cfg());
+const swapOn = d => swapList().filter(x => Store.swapDates(x).includes(d));
+const swapText = m => !m.wait ? 'Swap' : m.x.by === 'me' ? L('Demande de shift envoyée', 'Shift request sent') : L('Demande de shift reçue', 'Shift request received');
+const swapCls = m => m ? (m.wait ? 'swap-wait' : 'swap-done') : '';
+const swapTag = m => m ? `<span class="swap-tag ${m.wait ? 'wait' : 'done'}" title="${esc(swapText(m))}"><i class="fa-solid fa-right-left"></i><span>${esc(swapText(m))}</span></span>` : '';
+const sentBy = v => v === 'me' ? L('Envoyée par moi', 'Sent by me') : L('Reçue d’un collègue', 'From a colleague');
+
+function swapCard(x) {
+  const hours = `${shiftName(x.shift.type)} ${x.shift.start} – ${x.shift.end}`;
+  const title = x.kind === 'day' ? `${t('rest')}${colon()}${fShort(x.date2)} → ${fShort(x.date)}` : `${fShort(x.date)} · ${x.from ? shiftName(x.from) + ' → ' : ''}${shiftName(x.shift.type)}`;
+  const detail = x.kind === 'day' ? `${fShort(x.date)}${colon()}${t('rest')} · ${fShort(x.date2)}${colon()}${hours}` : hours;
+  return `<article class="act-card swap-card is-${x.status}"><div class="row"><span class="act-ico"><i class="fa-solid fa-right-left"></i></span>
+    <div class="grow"><b>${esc(title)}</b><small>${esc(detail)}</small><small>${esc([sentBy(x.by), x.colleague].filter(Boolean).join(' · '))}</small></div>
+    <button type="button" class="icon-btn" data-a="swapDel" data-id="${x.id}" aria-label="${t('del')}"><i class="fa-solid fa-trash"></i></button></div>
+    <div class="seg wide">${['pending', 'approved', 'rejected'].map(s => `<button type="button" data-a="swapState" data-id="${x.id}" data-s="${s}" class="${x.status === s ? 'on' : ''}" aria-pressed="${x.status === s}">${esc(t(s))}</button>`).join('')}</div></article>`;
+}
+
+function swapForm() {
+  const f = S.swapForm, day = f.kind === 'day';
+  const seg = (k, v, label) => `<button type="button" data-a="swapSet" data-k="${k}" data-v="${v}" class="${f[k] === v ? 'on' : ''}" aria-pressed="${f[k] === v}">${esc(label)}</button>`;
+  const options = SHIFTS.filter(x => x[0] !== 'training').flatMap(([ty, name, , start, ends]) => ends.map(end => `<option value="${ty} ${end}" ${f.shift === `${ty} ${end}` ? 'selected' : ''}>${name} · ${start} – ${end}</option>`)).join('');
+  const date = (k, label) => `<label>${esc(label)}<input type="date" name="${k}" value="${esc(f[k])}"></label>`;
+  return `<form id="swapForm" class="act-card" onsubmit="return false"><h4><i class="fa-solid fa-right-left"></i> ${L('Nouvelle demande', 'New request')}</h4>
+    <div class="seg wide">${seg('kind', 'shift', L('Changer de shift', 'Change shift'))}${seg('kind', 'day', L('Échanger un repos', 'Swap a day off'))}</div>
+    <div class="seg wide">${seg('by', 'me', sentBy('me'))}${seg('by', 'colleague', sentBy('colleague'))}</div>
+    ${day ? date('date2', L('Mon jour de repos actuel (je le travaillerai)', 'My current day off (I will work it)')) + date('date', L('Mon nouveau jour de repos', 'My new day off')) : date('date', t('day'))}
+    <label>${L('Shift demandé', 'Requested shift')}<select name="shift">${options}</select></label>
+    <label>${L('Collègue (facultatif)', 'Colleague (optional)')}<input type="text" name="colleague" maxlength="40" autocomplete="off" value="${esc(f.colleague)}"></label>
+    <div class="row end"><button type="button" class="btn" data-a="swapCancel">${t('cancel')}</button><button type="button" class="btn primary" data-a="swapSave">${t('save')}</button></div></form>`;
+}
+/* Ce qui est saisi est gardé au fur et à mesure : un réaffichage ne l'efface pas. */
+['input', 'change'].forEach(type => document.addEventListener(type, ev => {
+  if (S.swapForm && ev.target.closest?.('#swapForm') && ev.target.name) S.swapForm[ev.target.name] = ev.target.value;
+}));
+
+/* Dans le panneau d'une journée : les demandes de la date, puis le bouton ou le formulaire. */
+function swapPanel(d, canAsk) {
+  const list = swapOn(d), form = S.swapForm?.where === 'panel';
+  const button = canAsk && !list.some(x => x.status === 'pending') ? `<button class="btn wide" data-a="swapNew" data-d="${d}" data-w="panel"><i class="fa-solid fa-right-left"></i> ${L('Demander un swap', 'Request a swap')}</button>` : '';
+  if (!list.length && !form) return button;
+  return `<h3>Shift swap</h3>${list.map(swapCard).join('')}${form ? swapForm() : button}`;
+}
+
+A.swapNew = el => {
+  const d = el.dataset.d || today(), i = dayInfo(d), off = ['rest', 'holiday'].includes(i.st);
+  const cur = i.st === 'work' ? i.e.shift?.type : '';
+  S.swapForm = { where: el.dataset.w, kind: off ? 'day' : 'shift', by: 'me', date: off ? '' : d, date2: off ? d : '', shift: cur === 'open' ? 'close 19:40' : 'open 18:00', colleague: '' };
+  S.form = null; render();
+  $('#swapForm')?.scrollIntoView({ block: 'nearest' });
+};
+A.swapSet = el => { S.swapForm[el.dataset.k] = el.dataset.v; render(); };
+A.swapCancel = () => { S.swapForm = null; render(); };
+A.swapSave = () => {
+  const f = S.swapForm, [type, end] = f.shift.split(' '), start = SHIFTS.find(x => x[0] === type)[3];
+  const x = { id: Store.uid(), kind: f.kind, by: f.by, status: 'pending', date: f.date, shift: { type, start, end }, colleague: f.colleague.trim().slice(0, 40) };
+  if (f.kind === 'day') x.date2 = f.date2;
+  else { const old = S.data[f.date]?.status === 'work' && S.data[f.date].shift?.type; if (old && old !== 'custom') x.from = old; }
+  const taken = () => swapList().some(y => y.status === 'pending' && Store.swapDates(y).some(d => Store.swapDates(x).includes(d)));
+  const err = R.swapError(x, S.data, cfg()) || (taken() ? 'pending' : null);
+  if (err) return toast(SWAP_ERR[err](), true);
+  const inPanel = f.where === 'panel';
+  cfg()['swap_' + x.id] = x; S.swapForm = null; commit();
+  if (inPanel) $('#panel .panel-scroll')?.scrollTo(0, 0);
+  toast(L('Demande enregistrée.', 'Request saved.'));
+};
+const writeDays = days => Object.entries(days).forEach(([d, e]) => { if (e) S.data[d] = e; else delete S.data[d]; });
+A.swapState = el => {
+  const x = cfg()['swap_' + el.dataset.id], s = el.dataset.s;
+  if (!x || x.status === s) return;
+  let msg = '';
+  if (s === 'approved') {
+    const err = R.swapError(x, S.data, cfg());
+    if (err === 'away' || err === 'sunday') return toast(SWAP_ERR[err](), true);
+    const r = Store.swapApply(x, S.data);
+    writeDays(r.days); cfg()['swap_' + x.id] = r.swap;
+    msg = L('Échange appliqué au calendrier.', 'Swap applied to your calendar.');
+  } else if (x.status === 'approved') {
+    const r = Store.swapRevert(x, S.data, s);
+    writeDays(r.days); cfg()['swap_' + x.id] = r.swap;
+    msg = r.kept.length ? L('Une journée modifiée depuis est laissée telle quelle.', 'A day changed since then was left as it is.') : L('Planning d’origine rétabli.', 'Original schedule restored.');
+  } else cfg()['swap_' + x.id] = { ...x, status: s };
+  commit();
+  if (msg) toast(msg);
+};
+A.swapDel = async el => {
+  const x = cfg()['swap_' + el.dataset.id];
+  if (!x) return;
+  const text = x.status === 'approved' ? L('Le calendrier reste tel quel. Pour revenir en arrière, passez d’abord la demande sur « Refusé ».', 'Your calendar stays as it is. To undo the swap, set the request to “Rejected” first.') : fFull(x.date);
+  if (!await confirmBox(L('Supprimer cette demande ?', 'Delete this request?'), text, t('del'), 'danger')) return;
+  delete cfg()['swap_' + x.id]; commit();
+};
+
+VIEWS.swap = () => {
+  const all = swapList(), group = (s, icon) => { const list = all.filter(x => x.status === s); return list.length ? card(`${t(s)} (${list.length})`, icon, list.map(swapCard).join('')) : ''; };
+  return `<h1>Shift swap</h1>
+    <p class="muted">${L('Notez ici les demandes envoyées à la RH ou reçues d’un collègue. Le calendrier change quand la demande passe sur « Validé ». L’application n’envoie rien à la RH.', 'Record requests sent to HR or received from a colleague. The calendar changes once a request is marked “Approved”. The app sends nothing to HR.')}</p>
+    ${S.swapForm?.where === 'view' ? swapForm() : `<button class="btn primary" data-a="swapNew" data-w="view"><i class="fa-solid fa-plus"></i> ${L('Nouvelle demande', 'New request')}</button>`}
+    ${all.length ? group('pending', 'fa-clock') + group('approved', 'fa-circle-check') + group('rejected', 'fa-circle-xmark') : `<p class="muted">${L('Aucune demande pour le moment.', 'No request yet.')}</p>`}`;
+};
+
 /* ===== Congés : soldes, pose assistée, suivi, C4, CET ===== */
 const stat = (label, value, hint) => `<div class="stat"><small>${esc(label)}</small><b>${esc(value)}</b>${hint ? `<em>${esc(hint)}</em>` : ''}</div>`;
 
@@ -2958,8 +3176,9 @@ function c4Body(T, x, bal) {
     <li>${ok(x.longest >= 10)} ${L(`10 congés payés acquis d’affilée entre le 1er mai et le 31 octobre ${T} (actuel : ${x.longest})`, `10 consecutive paid days between 1 May and 31 October ${T} (now: ${x.longest})`, "10 consecutive paid days between 1 May and 31 October {0} (now: {1})", [T, x.longest])}</li>
     <li>${ok(x.atOct31 >= 8)} ${L(`Solde au 31 octobre : ${fmtN(x.atOct31)} (8 ou 9 → 1 C4 ; 10 et plus → 2 C4)`, `Balance on 31 October: ${fmtN(x.atOct31)} (8–9 → 1 C4; 10+ → 2)`, "Balance on 31 October: {0} (8–9 → 1 C4; 10+ → 2)", [fmtN(x.atOct31)])}${bal.payslip ? ' · ' + L('d’après la fiche de paie', 'from the payslip') : ''}</li>
     <li>${ok(x.potential && x.winter >= need)} ${L(`Congés payés entre le 1er novembre et le 30 avril : ${x.winter} (3 pour 1 jour C4, 5 pour 2)`, `Paid days between 1 November and 30 April: ${x.winter} (3 for 1 C4, 5 for 2)`, "Paid days between 1 November and 30 April: {0} (3 for 1 C4, 5 for 2)", [x.winter])}</li>
-    <li>${ok(x.conv)} ${x.win ? L(`3e C4 (conventionnel) : congé principal d’au moins 10 jours hors du ${dm(x.win[0])} au ${dm(x.win[1])}`, `3rd C4: main leave of 10+ days outside ${dm(x.win[0])} → ${dm(x.win[1])}`, "3rd C4: main leave of 10+ days outside {0} → {1}", [dm(x.win[0]), dm(x.win[1])]) : L('3e C4 : dates de la période non communiquées pour cette année.', '3rd C4: window not published for this year.')}</li></ul>
+    <li>${ok(x.conv)} ${x.win ? L(`3e C4 (conventionnel) : congé principal d’au moins 10 jours d’affilée hors vacances scolaires d’été (du ${dm(x.win[0])} au ${dm(x.win[1])})`, `3rd C4: main leave of 10+ days in a row outside the summer school holidays (${dm(x.win[0])} → ${dm(x.win[1])})`, "3rd C4: main leave of 10+ days in a row outside the summer school holidays ({0} → {1})", [dm(x.win[0]), dm(x.win[1])]) : L('3e C4 : dates de la période non communiquées pour cette année.', '3rd C4: window not published for this year.')}</li></ul>
     <p><b>${x.hr != null ? L('Accordés par la RH', 'Granted by HR') : L('Estimation selon la règle', 'Estimate from the rule')}${colon()}${x.total}</b>${x.hr != null ? ` (${L('estimation selon la règle', 'estimate from the rule')}${colon()}${x.estimate})` : ` (${x.legal} ${L('légaux', 'statutory')} + ${x.conv} ${L('conventionnel', 'company')})`} · ${L('pris', 'used')}${colon()}${x.used} · ${L('à prendre avant le', 'take before')} ${esc(fFull(x.deadline))}</p>
+    ${x.cancelled ? `<p class="alert tip"><i class="fa-solid fa-ban"></i><span>${x.cancelled === 'cet' ? L('C4 légaux annulés : votre solde du 31 octobre est déposé au CET.', 'Statutory C4 cancelled: your 31 October balance is in the CET.') : L('C4 légaux annulés : vos congés payés sont reportés sur l’année suivante.', 'Statutory C4 cancelled: your paid leave is carried over to next year.')}</span></p>` : ''}
     ${payslipFields(x.T)}
     <label>${L('C4 accordés par la RH (laisser vide = estimation)', 'C4 granted by HR (empty = estimate)')}<input type="number" min="0" max="10" step="0.5" data-c="yearNum" data-k="c4Credited" data-y="${x.T}" value="${x.hr ?? ''}" placeholder="${x.estimate}"></label>
     ${x.hr == null && x.potential > x.legal ? `<p class="alert tip"><i class="fa-solid fa-lightbulb"></i><span>${L(`Posez encore ${need - x.winter} congé(s) payé(s) entre novembre et avril pour obtenir ${x.potential} C4 légaux.`, `Book ${need - x.winter} more paid days between November and April to earn ${x.potential} statutory C4.`, "Book {0} more paid days between November and April to earn {1} statutory C4.", [need - x.winter, x.potential])}</span></p>` : ''}
@@ -2992,7 +3211,8 @@ function cetCard(x, bal, T) {
       ${step('fa-euro-sign', L('Me faire payer', 'Get paid'), L('Uniquement le compteur « autres » (récupérations), 70 h par an. Jamais les congés payés.', 'Only the “other” counter (RCR), 70 h a year. Never paid leave.'))}</div>
     <h3>${L('Comment faire', 'How')}</h3>
     <p class="muted">${L('Remplissez le formulaire « Soumettre une demande Compte Épargne Temps (CET) ». Ensuite, notez ici le nombre de jours placés : votre solde sera mis à jour.', 'Fill in the CET request form, then record the number of days here.')}</p>
-    <label>${L(`Jours de congé payé mis au CET sur la période ${T}/${T + 1}`, `Paid days saved for ${T}/${T + 1}`, "Paid days saved for {0}/{1}", [T, T + 1])}<input type="number" min="0" max="10" data-c="yearNum" data-k="cetDays" data-y="${T}" value="${deposited || ''}" placeholder="0"></label>`);
+    <label>${L(`Jours de congé payé mis au CET sur la période ${T}/${T + 1}`, `Paid days saved for ${T}/${T + 1}`, "Paid days saved for {0}/{1}", [T, T + 1])}<input type="number" min="0" max="10" data-c="yearNum" data-k="cetDays" data-y="${T}" value="${deposited || ''}" placeholder="0"></label>
+    <p class="alert tip"><i class="fa-solid fa-triangle-exclamation"></i><span>${L('Déposer au CET tout votre solde du 31 octobre annule vos C4 légaux.', 'Putting your whole 31 October balance in the CET cancels your statutory C4.')}</span></p>`);
 }
 function rulesCard() {
   const items = [
@@ -3006,7 +3226,8 @@ function rulesCard() {
       L('Congé principal : au moins 10 jours d’affilée entre le 1er mai et le 31 octobre.', 'Main leave: at least 10 days in a row between 1 May and 31 October.'),
       L('Solde au 31 octobre de 8 ou 9 jours : 1 C4 ; de 10 jours ou plus : 2 C4.', 'Balance on 31 October of 8 or 9 days: 1 C4; 10 or more: 2 C4.'),
       L('Entre le 1er novembre et le 30 avril, avoir pris 3 jours pour poser 1 C4, 5 jours pour en poser 2.', 'Between 1 November and 30 April, take 3 days to use 1 C4, 5 days to use 2.'),
-      L('3e C4 : congé principal de 10 jours à 4 semaines hors de la période d’exclusion de l’été.', '3rd C4: main leave of 10 days to 4 weeks outside the summer excluded window.'),
+      L('3e C4 : congé principal de 10 jours à 4 semaines, hors vacances scolaires d’été.', '3rd C4: main leave of 10 days to 4 weeks, outside the summer school holidays.'),
+      L('C4 légaux annulés si le solde du 31 octobre est déposé au CET, ou si les congés payés sont reportés sur l’année suivante.', 'Statutory C4 are cancelled if the 31 October balance goes to the CET, or if paid leave is carried over to next year.'),
       L('Le reliquat de 4 semaines se pose avant les C4 légaux.', 'Book the remaining 4 weeks before the statutory C4.'),
       L('C4 à prendre avant le 31 mai suivant, sauf à partir de 55 ans (versement au CET possible).', 'Take C4 before the following 31 May; from age 55 they can go to the CET.')]],
     [t('remote'), [
@@ -3382,7 +3603,7 @@ C.importAll = async el => {
 };
 A.wipe = async () => {
   if (!await confirmBox(L('Tout effacer ?', 'Erase everything?'), L('Tous les jours, activités et comptes rendus seront supprimés définitivement. Exportez d’abord une copie si besoin.', 'All days, activities and minutes will be permanently deleted.'), t('del'), 'danger')) return;
-  Vault.keep(); S.data = {}; cfg().manualCx = {}; cfg().manualC4 = {}; cfg().ttOk = {}; commit();
+  Vault.keep(); S.data = {}; Store.swapList(cfg()).forEach(x => delete cfg()['swap_' + x.id]); cfg().manualCx = {}; cfg().manualC4 = {}; cfg().ttOk = {}; commit();
 };
 
 /* ===== Filet de sécurité : copies automatiques sur l'appareil et récupération de jours perdus ===== */
@@ -4729,7 +4950,8 @@ function start() {
       if (!legacy) settings = remote.settings;
     }
     const removed = Vault.guard(data);      // copie gardée sur l'appareil si la synchro retire des jours
-    S.data = data; S.settings = settings;
+    /* Copies indépendantes : un objet partagé avec « base » rendrait une modification invisible, donc jamais envoyée. */
+    S.data = clean(data); S.settings = clean(settings);
     if (S.langChosen) S.settings.lang = S.langChosen;   // la langue choisie à l'ouverture l'emporte
     S.base = remote;
     cache();
