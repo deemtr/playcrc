@@ -2651,7 +2651,8 @@ function renderPanel() {
     const sh = e.shift || {};
     body = `${shiftPicker(sh)}
       <div class="row two"><label>${t('start')}<input type="time" value="${esc(sh.start || '')}" data-c="shiftTime" data-k="start"></label><label>${t('end')}<input type="time" value="${esc(sh.end || '')}" data-c="shiftTime" data-k="end"></label></div>
-      ${sh.start === '09:15' || sh.start === '09:00' ? `<div class="row wrap"><label class="check"><input type="checkbox" data-c="shiftFlag" data-k="c6" ${sh.c6 ? 'checked' : ''}> 6C · ${L('jour supplémentaire', 'extra day')}</label><label class="check"><input type="checkbox" data-c="shiftFlag" data-k="hp" ${sh.hp ? 'checked' : ''}> HP · ${L('début à 9h00', '9:00 start')}</label></div>` : ''}
+      ${(c => { const six = c.type === 'open' || c.type === 'close' || c.c6, nine = c.start === '09:15' || c.start === '09:00';
+        return six || nine ? `<div class="row wrap">${six ? `<label class="check"><input type="checkbox" data-c="shiftFlag" data-k="c6" ${c.c6 ? 'checked' : ''}> 6C · ${L('jour supplémentaire', 'extra day')}</label>` : ''}${nine ? `<label class="check"><input type="checkbox" data-c="shiftFlag" data-k="hp" ${c.hp ? 'checked' : ''}> HP · ${L('début à 9h00', '9:00 start')}</label>` : ''}</div>` : ''; })(sh)}
       <div class="seg wide">${['office', 'remote', 'tbd'].map(m => `<button data-a="mode" data-m="${m}" class="${(e.mode || 'office') === m && i.st === 'work' ? 'on' : ''}"><i class="fa-solid ${ICON[m]}"></i> ${t(m)}</button>`).join('')}</div>
       ${i.kind === 'office' ? `<div class="row wrap"><button class="btn small" data-a="go" data-v="desks"><i class="fa-solid fa-map-location-dot"></i> ${L('Ouvrir le plan', 'Open the map')}</button>${flexoButton('small primary')}</div>` : ''}`;
   } else if (tab === 'leave') {
@@ -2723,7 +2724,7 @@ async function ensureWork(mode) {
 async function setShift(type, end) {
   const start = SHIFTS.find(x => x[0] === type)[3];
   await ensureWork();
-  setDay(x => { const old = x.shift || {}; const nine = start === '09:15'; x.shift = { type, start: nine && old.hp ? '09:00' : start, end, c6: nine && old.c6, hp: nine && old.hp }; });
+  setDay(x => { const old = x.shift || {}; const nine = start === '09:15'; x.shift = { type, start: nine && old.hp ? '09:00' : start, end, c6: type !== 'training' && !!old.c6, hp: nine && !!old.hp }; });
 }
 A.shift = el => setShift(el.dataset.k, el.dataset.e);
 A.shiftType = el => {
